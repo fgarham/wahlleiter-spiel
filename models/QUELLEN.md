@@ -28,3 +28,8 @@ Aus 3D-Modellen von **3moji** (Jeremy Edelblut, CC BY-SA 4.0) gerenderte Bilder:
 ## Software
 
 three.js (MIT-Lizenz) im Ordner `lib/`.
+
+## 3D-Relief und Landschaft (aus dem Projekt „Wolferlschlag“)
+- Baumbilder (Fichte „fir_tree_01“, Laubbaum „jacaranda_tree“), Wiesenboden und Felstexturen: [Poly Haven](https://polyhaven.com), CC0. Für Wolferlschlag umgerechnet und hier als Billboard-Bäume und Geländetexturen verwendet (Ordner `tex/`).
+- Rauschfunktion für die sanften Hügel nach dem Vorbild von Wolferlschlag.
+- Höhen: SRTM 90 m (CGIAR-CSI v4.1), für das Spielbrett kräftig überhöht.
