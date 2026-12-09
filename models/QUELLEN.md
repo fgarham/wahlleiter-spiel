@@ -33,3 +33,18 @@ three.js (MIT-Lizenz) im Ordner `lib/`.
 - Baumbilder (Fichte „fir_tree_01“, Laubbaum „jacaranda_tree“), Wiesenboden und Felstexturen: [Poly Haven](https://polyhaven.com), CC0. Für Wolferlschlag umgerechnet und hier als Billboard-Bäume und Geländetexturen verwendet (Ordner `tex/`).
 - Rauschfunktion für die sanften Hügel nach dem Vorbild von Wolferlschlag.
 - Höhen: SRTM 90 m (CGIAR-CSI v4.1), für das Spielbrett kräftig überhöht.
+
+## Neues Spielbrett (Landschaft, Dörfer, Tiere)
+- Die Landschaft ist frei gestaltet; der Umriss Bayerns (Natural Earth, gemeinfrei) und grobe Höhen (SRTM) dienen nur als Orientierung. Erzeugt mit `tools/gelaende.py`.
+- Wege-, Stein-, Putz-, Dachziegel-, Schindel-, Holz- und Mauertexturen: [Poly Haven](https://polyhaven.com), CC0 (über „Wolferlschlag“).
+- Häuser, Kirchen mit Zwiebelturm, Schloss, Bierzelt, Riesenrad, Tempel, Bergbahn und Boote sind im Spiel aus einfachen Formen gebaut.
+- Tiere (Kuh, Schaf, Ziege, Pferd): Microsoft Rocketbox Library, MIT-Lizenz (über „Wolferlschlag“, Texturen verkleinert). Die Bewegungen werden im Spiel berechnet.
+
+### MIT-Lizenz (Microsoft Rocketbox)
+Copyright (c) Microsoft Corporation.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

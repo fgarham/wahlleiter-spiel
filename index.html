@@ -100,12 +100,42 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .legd{margin-top:18px;background:rgba(9,17,25,.85);border:1px solid #1d4a6b;border-radius:12px;padding:8px 14px}.legd summary{font-size:15px}
 .legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0 4px;font-size:14px;color:var(--mute)}
 .legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:14px;height:14px;border-radius:4px;background:var(--pc);border:1px solid rgba(255,255,255,.3)}
+
+/* ===== Handy: Spielbrett im Vollbild, Bedienung schwebt darüber ===== */
+.menuBtn{display:none}
+@media (max-width:900px){
+  html.map3d,html.map3d body{height:100%;overflow:hidden;overscroll-behavior:none}
+  html.map3d .top,html.map3d footer{display:none}
+  html.map3d .wrap{display:block;padding:0;max-width:none}
+  html.map3d .stage{position:fixed;inset:0;height:100dvh;border-radius:0;z-index:0;background:radial-gradient(ellipse at 50% 40%,rgba(0,128,201,.18),transparent 75%)}
+  html.map3d .camctl{top:calc(62px + env(safe-area-inset-top));right:8px;bottom:auto;flex-direction:row}
+  html.map3d .camctl button{min-height:40px;padding:6px 10px;font-size:13px;backdrop-filter:blur(6px);background:rgba(9,17,25,.72)}
+  html.map3d .camctl button[aria-pressed=true]{background:#0080C9;border-color:#5cc4ff}
+  html.map3d .side{position:fixed;left:0;right:0;top:0;bottom:0;z-index:6;pointer-events:none;display:block;padding:0}
+  html.map3d .side>.card{display:none}
+  html.map3d .side>.card:first-child{display:block;pointer-events:auto;position:absolute;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));padding:10px 12px;background:rgba(9,17,25,.78);backdrop-filter:blur(8px)}
+  html.map3d .side>.card:first-child .turn{gap:10px}
+  html.map3d .side>.card:first-child .die{width:46px;height:46px;padding:6px;border-radius:10px}
+  html.map3d .side>.card:first-child .die b{width:8px;height:8px}
+  html.map3d .side>.card:first-child .turn .who{font-size:18px}
+  html.map3d .side>.card:first-child .leo{margin:6px 0 8px;gap:8px}
+  html.map3d .side>.card:first-child .leo svg{width:40px;height:44px}
+  html.map3d .side>.card:first-child .bub{font-size:13.5px;padding:6px 10px;max-height:3.9em;overflow:hidden}
+  html.map3d #statCard{display:block;pointer-events:auto;position:absolute;left:8px;right:64px;top:calc(8px + env(safe-area-inset-top));padding:8px 12px;background:rgba(9,17,25,.72);backdrop-filter:blur(8px)}
+  html.map3d #statCard h2{display:none}
+  html.map3d #statCard .stat{grid-template-columns:auto 1fr auto auto;gap:4px 8px;font-size:13px}
+  html.map3d #statCard .stat>span:nth-child(5),html.map3d #statCard .stat>span:nth-child(6){display:none}
+  html.map3d #statCard .hearts svg{width:16px;height:16px}
+  html.map3d #statCard .big{font-size:18px}
+  html.map3d .menuBtn{display:grid;place-items:center;position:fixed;z-index:8;right:8px;top:calc(8px + env(safe-area-inset-top));width:48px;height:48px;border-radius:12px;font-size:22px;background:rgba(9,17,25,.78);color:#fff;border:1px solid #1d4a6b;backdrop-filter:blur(8px)}
+  html.map3d .side.open{pointer-events:auto;overflow:auto;background:rgba(5,12,20,.94);padding:68px 10px 24px;display:flex;flex-direction:column;gap:12px}
+  html.map3d .side.open>.card{display:block!important;position:static!important;background:rgba(9,17,25,.9)}
+}
 </style>
 <main class="wrap">
 <section>
   <div class="stage" id="stage"><div class="frame" id="frame"><div class="boardIn" id="boardIn"><img class="mapimg" src="map/bayern.webp" alt="Topografische Karte Bayerns" width="2075" height="2050"><svg id="route" viewBox="0 0 2075 2050" preserveAspectRatio="none"></svg><div class="labels" id="labels"></div><div class="marks" id="marks"></div><div class="board" id="board"></div></div></div>
     <div class="camctl"><button id="camFollow" aria-pressed="true">Spieler folgen</button><button id="camAll" aria-pressed="false">Ganze Karte</button></div></div>
-  <details class="legd"><summary>Legende: Phasen und Felder</summary><div class="legend" id="legend"></div></details>
 </section>
 
 <style>
@@ -139,7 +169,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .log{max-height:170px;overflow:auto;font-size:14px;color:var(--mute);margin:0;padding-left:18px}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 </style>
-<aside class="side">
+<button id="menuBtn" class="menuBtn" aria-expanded="false" aria-controls="side" title="Menü">☰</button>
+<aside class="side" id="side">
   <div class="card">
     <div class="turn"><div class="die" id="die"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
       <div><div style="font-size:13px;color:var(--mute)">Am Zug</div><div class="who" id="who">–</div><div class="role" id="whoRole"></div></div></div>
@@ -156,6 +187,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   </div>
   <div class="card"><h2>Rollen</h2><ul class="team" id="team"></ul></div>
   <div class="card"><h2>Meilensteine</h2><ul class="ms" id="ms"></ul></div>
+  <div class="card legcard"><details class="legd" open><summary>Legende: Phasen und Felder</summary><div class="legend" id="legend"></div></details></div>
   <div class="card"><h2>Protokoll</h2><ol class="log" id="log"></ol>
     <div class="row" style="margin-top:10px"><button class="ghost" id="newBtn">Neues Spiel</button><button class="ghost" id="sndBtn">Ton: an</button></div></div>
 </aside>
@@ -693,7 +725,7 @@ function setup(){
     log("Die Ortshauptversammlung wird vorbereitet.");close();renderBoard();render();save();say("start","happy");burst(60)};
 }
 
-window.OHV={state:()=>S,render:()=>render()};$("rollBtn").onclick=turn;$("camFollow").onclick=()=>setCam("follow");$("camAll").onclick=()=>setCam("all");addEventListener("resize",()=>{if(S)cam(S.pl[S.cur].pos)});$("newBtn").onclick=setup;
+window.OHV={state:()=>S,render:()=>render()};$("menuBtn").onclick=()=>{const o=$("side").classList.toggle("open");$("menuBtn").setAttribute("aria-expanded",o);$("menuBtn").textContent=o?"✕":"☰"};$("rollBtn").onclick=turn;$("camFollow").onclick=()=>setCam("follow");$("camAll").onclick=()=>setCam("all");addEventListener("resize",()=>{if(S)cam(S.pl[S.cur].pos)});$("newBtn").onclick=setup;
 $("sndBtn").onclick=()=>{ac();snd=!snd;try{localStorage.setItem("ohv-snd",snd?"1":"0")}catch(e){}render();if(snd)SFX.ok()};
 addEventListener("resize",()=>{fx.width=innerWidth;fx.height=innerHeight});
 document.addEventListener("keydown",e=>{if(e.key===" "&&$("ov").classList.contains("hidden")&&S&&!busy&&document.activeElement.tagName!=="INPUT"){e.preventDefault();turn()}});
