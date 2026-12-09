@@ -52,6 +52,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .frame{position:absolute;left:50%;top:50%;width:min(880px,94%);padding:12px;border-radius:20px;background:linear-gradient(160deg,#16334c,#0a1622 60%);border:2px solid #0080C9;transform:translate(-50%,-50%) rotateX(var(--tilt)) scale(var(--z)) translate(var(--tx),var(--ty));transform-style:preserve-3d;box-shadow:0 22px 0 #04263d,0 25px 0 #0080C9,0 60px 70px rgba(0,0,0,.9),0 0 60px rgba(0,128,201,.3);transition:transform .9s cubic-bezier(.3,.75,.25,1)}
 .stage.moving .frame{transition-duration:.42s}
 .boardIn{position:relative;aspect-ratio:2075/2050;border-radius:10px;transform-style:preserve-3d;container-type:inline-size}
+.f .tn{display:none}.boardIn{background:radial-gradient(ellipse at 50% 45%,#1c3b2a,#0c1a14 75%)}
 .mapimg{position:absolute;inset:0;width:100%;height:100%;border-radius:10px;display:block;box-shadow:inset 0 0 30px rgba(0,0,0,.8)}
 #route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .board,.marks,.labels{position:absolute;inset:0;transform-style:preserve-3d}
@@ -134,7 +135,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 </style>
 <main class="wrap">
 <section>
-  <div class="stage" id="stage"><div class="frame" id="frame"><div class="boardIn" id="boardIn"><img class="mapimg" src="map/bayern.webp" alt="Topografische Karte Bayerns" width="2075" height="2050"><svg id="route" viewBox="0 0 2075 2050" preserveAspectRatio="none"></svg><div class="labels" id="labels"></div><div class="marks" id="marks"></div><div class="board" id="board"></div></div></div>
+  <div class="stage" id="stage"><div class="frame" id="frame"><div class="boardIn" id="boardIn"><svg id="route" viewBox="0 0 2075 2050" preserveAspectRatio="none"></svg><div class="labels" id="labels"></div><div class="marks" id="marks"></div><div class="board" id="board"></div></div></div>
     <div class="camctl"><button id="camFollow" aria-pressed="true">Spieler folgen</button><button id="camAll" aria-pressed="false">Ganze Karte</button></div></div>
 </section>
 
@@ -561,7 +562,7 @@ function renderBoard(){
   const pt=FPOS.map(([x,y])=>[x*MAP.W/100,y*MAP.H/100]);let d=`M${pt[0][0]} ${pt[0][1]}`;
   for(let i=0;i<pt.length-1;i++){const p0=pt[i-1]||pt[i],p1=pt[i],p2=pt[i+1],p3=pt[i+2]||p2;d+=`C${p1[0]+(p2[0]-p0[0])/6} ${p1[1]+(p2[1]-p0[1])/6} ${p2[0]-(p3[0]-p1[0])/6} ${p2[1]-(p3[1]-p1[1])/6} ${p2[0]} ${p2[1]}`}
   $("route").innerHTML=`<path d="${d}" fill="none" stroke="rgba(0,0,0,.55)" stroke-width="15" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="16 12" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#0080C9" stroke-width="3" stroke-dasharray="16 12" stroke-linecap="round"/>`;
-  $("labels").innerHTML=LABELS.map(([t,lo,la,c])=>{const [x,y]=proj(lo,la);return `<span class="rl ${c}" style="left:${x}%;top:${y}%">${t}</span>`}).join("");
+  if(0)$("labels").innerHTML=LABELS.map(([t,lo,la,c])=>{const [x,y]=proj(lo,la);return `<span class="rl ${c}" style="left:${x}%;top:${y}%">${t}</span>`}).join("");
   // Wahrzeichen so verschieben, dass sie keine Felder und einander nicht verdecken
   const MP=MARKS.map(m=>proj(m[2],m[3]));
   for(let it=0;it<40;it++)MP.forEach((q,i)=>{
@@ -569,7 +570,7 @@ function renderBoard(){
     MP.forEach((o,j)=>{if(j<=i)return;const dx=q[0]-o[0],dy=(q[1]-o[1])*.8,dd=Math.hypot(dx,dy),R=4.2;if(dd<R){const k=(R-dd)/(dd||1)*.25;q[0]+=dx*k;q[1]+=dy*k;o[0]-=dx*k;o[1]-=dy*k}});
     q[0]=Math.min(96,Math.max(4,q[0]));q[1]=Math.min(97,Math.max(8,q[1]))});
   window.OHVDATA={FPOS,TOWNS,LAY,GATES,MARKS,MP,phaseOf};
-  $("marks").innerHTML=MARKS.map(([img,t,lo,la,k],i)=>{const [x,y]=MP[i];return `<div class="lm ${t?"":"deco"}" style="left:${x}%;top:${y}%;--k:${k};z-index:${Math.round(y*10)}" title="${t}"><img src="lm/${img}.webp" alt="${t}" loading="lazy"><span>${t}</span></div>`}).join("");
+  if(0)$("marks").innerHTML=MARKS.map(([img,t,lo,la,k],i)=>{const [x,y]=MP[i];return `<div class="lm ${t?"":"deco"}" style="left:${x}%;top:${y}%;--k:${k};z-index:${Math.round(y*10)}" title="${t}"><img src="lm/${img}.webp" alt="${t}" loading="lazy"><span>${t}</span></div>`}).join("");
   $("legend").innerHTML=Object.values(PH).map(p=>`<span><i style="--pc:var(${p[1]})"></i>${p[0]}</span>`).join("")+`<span><b>?</b> Quiz</span><span><b>§</b> Aufgabe</span><span><b>!</b> Ereignis</span><span><b>☎</b> Joker</span><span><b>✓</b> Meilenstein (Pflichtstopp)</span><span><b>▶</b> Start Aschaffenburg · <b>★</b> Ziel München</span>`;
 }
 function cam(i){
@@ -764,7 +765,8 @@ try{
     holder.visible=false;spin.add(holder);figs[i]=holder}));
   const v=new THREE.Vector3(0,.05,0).project(cam);document.documentElement.style.setProperty("--py",((1-v.y)/2).toFixed(3));
   document.documentElement.classList.add("has3d");
-  try{const {init}=await import("./lib/board3d.js");const holders=figs;window.B3D=await init(THREE,holders,window.OHVDATA);window.OHV&&OHV.render()}catch(e){console.warn("3D-Brett nicht verfügbar:",e)}
+  // Spielwelt wird neu gebaut – bis dahin nur Weg und Felder
+  if(0)try{const {init}=await import("./lib/board3d.js");const holders=figs;window.B3D=await init(THREE,holders,window.OHVDATA);window.OHV&&OHV.render()}catch(e){console.warn("3D-Brett nicht verfügbar:",e)}
   const col=new THREE.Color();let last=0;
   function frame(t){requestAnimationFrame(frame);if(t-last<33)return;last=t;
     fans.forEach(f=>{if(f)f.rotation.z=t/260});
