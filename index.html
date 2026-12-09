@@ -67,15 +67,16 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .f.e .ic{color:#c62e2e}
 .f.hot{outline:3px solid #5cc4ff;outline-offset:1px}
 .f.land{animation:land .6s}@keyframes land{30%{transform:translateZ(20px) scale(1.08)}60%{transform:translateZ(6px)}}
-.pawns{position:absolute;inset:auto 0 4px 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:0 1px;transform-style:preserve-3d}
-.pw{--s:clamp(18px,2.6vw,34px);position:relative;width:var(--s);height:calc(var(--s)*1.5);margin:0 -2px;color:var(--c);transform:translateZ(2px) rotateX(calc(var(--tilt)*-1));transform-origin:50% 92%;transform-style:preserve-3d;filter:drop-shadow(0 3px 2px rgba(0,0,0,.7));transition:transform .2s}
-.pw svg{width:100%;height:100%;display:block;overflow:visible}
-.pw.act{transform:translateZ(4px) rotateX(calc(var(--tilt)*-1)) scale(1.3);animation:sway 3s ease-in-out infinite}
-@keyframes sway{50%{transform:translateZ(4px) rotateX(calc(var(--tilt)*-1)) rotateY(28deg) scale(1.3)}}
-.pw.hop{animation:hop .26s ease-out}@keyframes hop{0%{transform:translateZ(4px) rotateX(calc(var(--tilt)*-1)) scale(1.3)}50%{transform:translateZ(26px) rotateX(calc(var(--tilt)*-1)) rotateY(40deg) scale(1.4)}100%{transform:translateZ(4px) rotateX(calc(var(--tilt)*-1)) scale(1.3)}}
+.pawns{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
+.pw{--s:clamp(26px,3.8vw,50px);position:absolute;left:calc(var(--x,50%) - var(--s)/2);bottom:var(--y,8%);width:var(--s);height:calc(var(--s)*1.33);color:var(--c);transform:translateZ(2px) rotateX(calc(var(--tilt)*-1));transform-origin:50% 92%;transform-style:preserve-3d;transition:transform .2s}
+.pw svg,.fi svg{width:100%;height:100%;display:block;overflow:visible}.f3d{display:none;width:100%;height:100%}.has3d .f3d{display:block}.has3d .pw svg,.has3d .fi svg{display:none}
+.pw svg{filter:drop-shadow(0 3px 2px rgba(0,0,0,.7))}
+.pw.act{transform:translateZ(4px) rotateX(calc(var(--tilt)*-1)) scale(1.35)}
+
+.pw.hop{animation:hop .26s ease-out}@keyframes hop{0%{transform:translateZ(4px) rotateX(calc(var(--tilt)*-1)) scale(1.35)}50%{transform:translateZ(28px) rotateX(calc(var(--tilt)*-1)) translateY(-8px) scale(1.45)}100%{transform:translateZ(4px) rotateX(calc(var(--tilt)*-1)) scale(1.35)}}
 .rotor{transform-origin:20px 15px;animation:spin 2.4s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .flame{transform-origin:20px 46px;animation:fl2 .25s ease-in-out infinite alternate}@keyframes fl2{to{transform:scaleY(1.35)}}
-.fi{display:inline-block;width:26px;height:38px;color:var(--c);flex:none}.fi svg{width:100%;height:100%}
+.fi{display:inline-block;width:34px;height:45px;color:var(--c);flex:none}
 .dot{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;color:#fff;font:700 12px/1 "CSU Schrift",Arial,sans-serif;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c) 35%,white),var(--c) 60%,color-mix(in srgb,var(--c) 55%,black));box-shadow:0 2px 4px rgba(0,0,0,.6)}
 @media(max-width:600px){.f .lb{display:none}.f .n{font-size:9px;top:1px;left:3px}}
 .legd{margin-top:18px;background:rgba(9,17,25,.85);border:1px solid #1d4a6b;border-radius:12px;padding:8px 14px}.legd summary{font-size:15px}
@@ -178,16 +179,16 @@ details{margin-top:14px;font-size:15px}summary{cursor:pointer;font-weight:700;co
 .endLeo{display:flex;justify-content:center}.endLeo svg{width:130px;height:144px;filter:drop-shadow(0 0 16px rgba(0,128,201,.6))}
 #toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-200px);background:var(--ok);color:#fff;font:800 20px "CSU Schrift",Arial,sans-serif;padding:12px 22px;border-radius:14px;z-index:30;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .45s cubic-bezier(.3,1.5,.6,1);display:flex;gap:10px;align-items:center;max-width:92vw}
 #toast.on{transform:translate(-50%,0)}#toast svg{width:42px;height:46px}
-#leoPop{position:fixed;right:18px;bottom:18px;z-index:28;display:flex;align-items:flex-end;gap:8px;pointer-events:none;transform:translateY(160%) rotate(8deg);transition:transform .5s cubic-bezier(.3,1.6,.5,1);max-width:min(420px,92vw)}
-#leoPop.on{transform:none}#leoPop svg{width:96px;height:106px;flex:none;filter:drop-shadow(0 6px 12px rgba(0,0,0,.7)) drop-shadow(0 0 14px rgba(0,128,201,.5))}
-#leoPop .pb{order:-1;background:#fff;color:#0b1621;font-weight:600;font-size:16px;line-height:1.35;padding:10px 14px;border-radius:16px 16px 4px 16px;box-shadow:0 8px 24px rgba(0,0,0,.5);margin-bottom:60px}
-@media(max-width:600px){#leoPop{right:8px;bottom:auto;top:8px;transform:translateY(-160%)}#leoPop.on{transform:none}#leoPop svg{width:70px;height:78px}#leoPop .pb{margin:0 0 0;font-size:15px}}
+#leoPop{position:fixed;inset:0;z-index:28;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .25s}#leoPop::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(0,0,0,.55),transparent 60%)}
+#leoPop.on{opacity:1}#leoPop .lp{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;transform:scale(.3) rotate(-8deg);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}#leoPop.on .lp{transform:none}#leoPop svg{width:clamp(120px,17vw,210px);height:auto;filter:drop-shadow(0 8px 18px rgba(0,0,0,.8)) drop-shadow(0 0 24px rgba(0,128,201,.6))}
+#leoPop .pb{font:800 clamp(30px,5.6vw,68px)/1.05 "CSU Schrift",Arial,sans-serif;color:#fff;text-align:center;max-width:min(92vw,1000px);text-wrap:balance;padding:0 12px;text-shadow:0 4px 18px rgba(0,0,0,.95),0 0 34px rgba(0,128,201,.9),0 2px 0 #004f7d}
+
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:25}
 </style>
 <footer>Inhalte nach dem Leitfaden „Parteiinterne Wahlen 2027 in den CSU-Ortsverbänden“ (Stand November 2026), seinen Anlagen 1–4 und der CSU-Satzung. Paragraphen ohne Zusatz beziehen sich auf die Satzung. Personen in den Ereigniskarten sind erfunden. Das Spiel ersetzt nicht die Rücksprache mit der Bezirks- bzw. BWK-Geschäftsstelle.</footer>
 <div class="ov hidden" id="ov"><div class="dlg" id="dlg"></div></div>
 <div id="toast"></div>
-<div id="leoPop" aria-live="polite"><span id="lpLeo"></span><div class="pb" id="lpTxt"></div></div>
+<div id="leoPop" aria-live="polite"><div class="lp"><span id="lpLeo"></span><div class="pb" id="lpTxt"></div></div></div>
 <canvas id="fx"></canvas>
 
 <script>
@@ -445,7 +446,7 @@ function fig(t){
   return `<svg viewBox="0 0 40 60" aria-hidden="true"><defs>${d}</defs>${base}${b}</svg>`;
 }
 let popT=0;
-function pop(txt,mood){const L=$("lpLeo");L.innerHTML=leo(mood||"happy");$("lpTxt").textContent=txt;const P=$("leoPop");P.classList.remove("on");void P.offsetWidth;P.classList.add("on");L.firstChild.classList.add(mood==="sad"?"sad":"bounce");clearTimeout(popT);popT=setTimeout(()=>P.classList.remove("on"),2600)}
+function pop(txt,mood){const L=$("lpLeo");L.innerHTML=leo(mood||"happy");$("lpTxt").textContent=txt;const P=$("leoPop");P.classList.remove("on");void P.offsetWidth;P.classList.add("on");L.firstChild.classList.add(mood==="sad"?"sad":"bounce");clearTimeout(popT);popT=setTimeout(()=>P.classList.remove("on"),1700)}
 const say=(k,mood,popIt)=>{const a=SAY[k],t=a[Math.random()*a.length|0];$("leoSay").textContent=t;const s=$("leoSide");s.innerHTML=leo(mood||"happy");s.firstChild.classList.add(mood==="sad"?"sad":"bounce");if(popIt!==false)pop(t,mood)};
 
 const HEART='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.8 8.2 3 4.5 6.6 4.5c2.1 0 3.9 1.2 5.4 3 1.5-1.8 3.3-3 5.4-3 3.6 0 5.8 3.7 4.2 7.3C19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>';
@@ -486,13 +487,15 @@ function render(hop){
   if(!S)return;
   document.querySelectorAll(".pawns").forEach(p=>p.innerHTML="");
   document.querySelectorAll(".f.hot").forEach(f=>f.classList.remove("hot"));
-  S.pl.forEach((p,i)=>{$("p"+p.pos).insertAdjacentHTML("beforeend",`<span class="pw ${i===S.cur?(hop?"hop":"act"):""}" style="--c:${p.c}" title="${p.n} (${FIGS[p.f??i]})">${fig(p.f??i)}</span>`)});
+  const on={};S.pl.forEach(p=>on[p.pos]=(on[p.pos]||0)+1);const seen={};
+  S.pl.forEach((p,i)=>{const n=on[p.pos],k=seen[p.pos]=(seen[p.pos]||0)+1,cols=Math.min(n,3),r=Math.floor((k-1)/cols),c=(k-1)%cols;
+    $("p"+p.pos).insertAdjacentHTML("beforeend",`<span style="--x:${n===1?50:(c+.5)/cols*100}%;--y:${n===1?8:4+r*34}%;z-index:${10-r}" class="pw ${i===S.cur?(hop?"hop":"act"):""}" style="--c:${p.c}" title="${p.n} (${FIGS[p.f??i]})"><canvas class="f3d" width="150" height="200" data-f="${p.f??i}" data-c="${p.c}"></canvas>${fig(p.f??i)}</span>`)});
   GATES.forEach((g,i)=>$("f"+g.at).classList.toggle("open",S.open[i]));
   const p=S.pl[S.cur];$("f"+p.pos).classList.add("hot");
   $("who").textContent=p.n;$("who").style.color=p.c;$("whoRole").textContent=ROLES[p.r].n+" · „"+ROLES[p.r].a+"“";
   $("hearts").innerHTML=Array.from({length:S.max},(_,i)=>`<span class="${lostFx&&i===S.hearts?"lost":""}" style="color:${i<S.hearts?"var(--red)":"var(--line)"}">${HEART}</span>`).join("");lostFx=false;
   $("pts").textContent=S.pts;$("jok").textContent=S.jok+" × Geschäftsstelle";
-  $("team").innerHTML=S.pl.map((q,i)=>`<li class="${i===S.cur?"cur":""}"><span class="fi" style="--c:${q.c}">${fig(q.f??i)}</span><b>${q.n} – ${ROLES[q.r].n}${q.done?" ✓":""}</b><span>${ROLES[q.r].d}${q.r===0?` Noch ${S.wl}×.`:""}</span></li>`).join("");
+  $("team").innerHTML=S.pl.map((q,i)=>`<li class="${i===S.cur?"cur":""}"><span class="fi" style="--c:${q.c}"><canvas class="f3d" width="150" height="200" data-f="${q.f??i}" data-c="${q.c}"></canvas>${fig(q.f??i)}</span><b>${q.n} – ${ROLES[q.r].n}${q.done?" ✓":""}</b><span>${ROLES[q.r].d}${q.r===0?` Noch ${S.wl}×.`:""}</span></li>`).join("");
   $("ms").innerHTML=GATES.map((g,i)=>`<li class="${S.open[i]?"ok":""}"><i></i>${g.n}</li>`).join("");
   $("log").innerHTML=S.log.map(l=>`<li>${l}</li>`).join("");
   const gi=GATES.findIndex(g=>g.at===p.pos);
@@ -614,8 +617,8 @@ function setup(){
   <div class="acts"><button class="btn" type="submit">Versammlung starten</button></div></form>`);
   const names=["Anna","Bernd","Claudia","Dominik","Eva","Franz"];
   const fill=()=>{const n=+$("np").value,oldN=[...$("nm").querySelectorAll("input")].map(i=>i.value),oldR=[...$("nm").querySelectorAll("select[id^=r]")].map(s=>s.value),oldF=[...$("nm").querySelectorAll("select[id^=g]")].map(s=>s.value);
-    $("nm").innerHTML=Array.from({length:n},(_,i)=>`<div><span class="fi" id="fp${i}" style="--c:${COLORS[i]}">${fig(+(oldF[i]??i))}</span><input id="n${i}" value="${oldN[i]||names[i]}" maxlength="16" aria-label="Name ${i+1}"><select id="r${i}" aria-label="Rolle ${i+1}">${ROLES.map((r,j)=>`<option value="${j}" ${(oldR[i]??i)==j?"selected":""}>${r.n}</option>`).join("")}</select><select id="g${i}" aria-label="Figur ${i+1}">${FIGS.map((f,j)=>`<option value="${j}" ${(oldF[i]??i)==j?"selected":""}>${f}</option>`).join("")}</select></div>`).join("");
-    for(let i=0;i<n;i++)$("g"+i).onchange=e=>{$("fp"+i).innerHTML=fig(+e.target.value)}};
+    $("nm").innerHTML=Array.from({length:n},(_,i)=>`<div><span class="fi" id="fp${i}" style="--c:${COLORS[i]}"><canvas class="f3d" width="150" height="200" data-f="${+(oldF[i]??i)}" data-c="${COLORS[i]}"></canvas>${fig(+(oldF[i]??i))}</span><input id="n${i}" value="${oldN[i]||names[i]}" maxlength="16" aria-label="Name ${i+1}"><select id="r${i}" aria-label="Rolle ${i+1}">${ROLES.map((r,j)=>`<option value="${j}" ${(oldR[i]??i)==j?"selected":""}>${r.n}</option>`).join("")}</select><select id="g${i}" aria-label="Figur ${i+1}">${FIGS.map((f,j)=>`<option value="${j}" ${(oldF[i]??i)==j?"selected":""}>${f}</option>`).join("")}</select></div>`).join("");
+    for(let i=0;i<n;i++)$("g"+i).onchange=e=>{const v=+e.target.value;$("fp"+i).innerHTML=`<canvas class="f3d" width="150" height="200" data-f="${v}" data-c="${COLORS[i]}"></canvas>`+fig(v)}};
   fill();$("np").onchange=fill;
   $("sf").onsubmit=e=>{e.preventDefault();ac();const n=+$("np").value,h=+$("lv").value;
     S={pl:Array.from({length:n},(_,i)=>({n:($("n"+i).value.trim()||names[i]).replace(/[<>&"]/g,""),c:COLORS[i],r:+$("r"+i).value,f:+$("g"+i).value,pos:0,done:false})),cur:0,hearts:h,max:h,jok:h===8?3:h===6?2:1,wl:2,pts:0,open:GATES.map(()=>false),used:{},miss:[],log:[],over:false};
@@ -631,6 +634,44 @@ try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.pl&&!r.over)S=r}catch(
 renderBoard();showDie(1);
 if(S){render()}else{setup()}
 }
+</script>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<script type="module">
+import * as THREE from "three";
+import {GLTFLoader} from "./lib/jsm/loaders/GLTFLoader.js";
+// Echte 3D-Spielfiguren (CC0-Modelle, siehe models/QUELLEN.md), live gerendert und in die Figuren-Canvases kopiert
+const FILES=["flugzeug","raumschiff","brezn","masskrug","windrad","kruzifix"];
+const CFG=[{h:1.05,lift:.62,rx:-.2,ry:.9,pole:1},{h:.95,lift:.62,rx:-.3,ry:.5,pole:1},{h:.88,lift:.08},{h:.88,lift:.06},{h:1.32,lift:.06},{h:1.25,lift:.06}];
+try{
+  const W=150,H=200,R=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+  R.setPixelRatio(1);R.setSize(W,H);R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.15;
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(26,W/H,.1,50);
+  const el=30*Math.PI/180,d=3.9;cam.position.set(0,.7+Math.sin(el)*d,Math.cos(el)*d);cam.lookAt(0,.7,0);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x1b2f44,1.5));const dl=new THREE.DirectionalLight(0xffffff,2.6);dl.position.set(2.5,4,3);scene.add(dl);
+  const rim=new THREE.DirectionalLight(0x5cc4ff,1.3);rim.position.set(-3,2,-3);scene.add(rim);
+  const puckM=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.35,metalness:.2});
+  const puck=new THREE.Mesh(new THREE.CylinderGeometry(.36,.4,.1,40),puckM);puck.position.y=.05;
+  const shadow=new THREE.Mesh(new THREE.CircleGeometry(.5,40),new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.45}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.001;
+  const poleM=new THREE.MeshStandardMaterial({color:0xc9d3dc,metalness:.8,roughness:.25});
+  const spin=new THREE.Group();scene.add(shadow);spin.add(puck);scene.add(spin);
+  const figs=[],fans=[],loader=new GLTFLoader();
+  await Promise.all(FILES.map(async(n,i)=>{const g=(await loader.loadAsync("models/"+n+".glb")).scene,c=CFG[i],holder=new THREE.Group();
+    g.traverse(o=>{if(o.isMesh){o.castShadow=false;if(o.material&&o.material.type==="MeshBasicMaterial"){const m=o.material;o.material=new THREE.MeshStandardMaterial({color:m.color,map:m.map,roughness:.6})}}if(/fan/i.test(o.name))fans[i]=o});
+    g.rotation.set(c.rx||0,c.ry||0,0);const box=new THREE.Box3().setFromObject(g),sz=box.getSize(new THREE.Vector3()),ct=box.getCenter(new THREE.Vector3());
+    const k=c.pole?c.h/Math.max(sz.x,sz.z,sz.y):c.h/sz.y;g.scale.setScalar(k);g.position.set(-ct.x*k,-box.min.y*k+c.lift,-ct.z*k);holder.add(g);
+    if(c.pole){const pl=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.62,12),poleM);pl.position.y=.4;holder.add(pl)}
+    holder.visible=false;spin.add(holder);figs[i]=holder}));
+  document.documentElement.classList.add("has3d");
+  const col=new THREE.Color();let last=0;
+  function frame(t){requestAnimationFrame(frame);if(t-last<33)return;last=t;
+    fans.forEach(f=>{if(f)f.rotation.z=t/260});
+    document.querySelectorAll("canvas.f3d").forEach((cv,idx)=>{if(!cv.isConnected||!cv.offsetParent)return;const f=+cv.dataset.f||0,pw=cv.parentElement,act=pw.classList.contains("act")||pw.classList.contains("hop");
+      figs.forEach((h,j)=>h.visible=j===f);puckM.color.set(cv.dataset.c||"#0080C9");
+      spin.rotation.y=act?t/700:Math.sin(t/1600+idx)*0.7+0.35;
+      R.render(scene,cam);const x=cv.getContext("2d");x.clearRect(0,0,cv.width,cv.height);x.drawImage(R.domElement,0,0,cv.width,cv.height)});
+  }
+  requestAnimationFrame(frame);
+}catch(e){console.warn("3D-Figuren nicht verfügbar:",e)}
 </script>
 </body>
 </html>
