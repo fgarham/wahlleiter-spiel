@@ -78,6 +78,13 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .lm img{width:100%;height:auto;display:block}
 .lm span{margin-top:-.4cqw;font:700 1.05cqw/1.1 "CSU Schrift",Arial,sans-serif;color:#fff;background:rgba(5,20,35,.72);border:1px solid rgba(92,196,255,.5);padding:.2cqw .5cqw;border-radius:.6cqw;white-space:nowrap}
 .lm.deco span{display:none}
+.map3d .frame{display:none}
+.map3d-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.map3d-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.m3l{position:absolute;left:0;top:0;white-space:nowrap;font:700 13px/1.1 "CSU Schrift",Arial,sans-serif;color:#fff;text-shadow:0 0 3px #000,0 1px 2px #000,0 0 8px rgba(0,0,0,.6)}
+.m3l.key{font-size:14px;color:#ffe7a8}
+.m3l.mark{font-size:12px;padding:2px 7px;border-radius:8px;background:rgba(5,20,35,.75);border:1px solid rgba(92,196,255,.5);text-shadow:none;margin-top:6px}
+.map3d .stage{background:radial-gradient(ellipse at 50% 45%,rgba(0,128,201,.16),transparent 70%)}
 .camctl{position:absolute;right:10px;top:10px;z-index:5;display:flex;gap:6px}
 .camctl button{min-height:38px;padding:6px 12px;font-size:14px;background:rgba(9,17,25,.85);color:#fff;border:1px solid #1d4a6b;border-radius:10px}
 .camctl button[aria-pressed=true]{background:#0080C9;border-color:#5cc4ff}
@@ -529,6 +536,7 @@ function renderBoard(){
     FPOS.forEach(([fx,fy])=>{const dx=q[0]-fx,dy=(q[1]-fy-2.5)*.75,dd=Math.hypot(dx,dy),R=6.2*Math.sqrt(MARKS[i][4]);if(dd<R){const k=(R-dd)/(dd||1)*.5;q[0]+=dx*k||.3;q[1]+=dy*k/.75}});
     MP.forEach((o,j)=>{if(j<=i)return;const dx=q[0]-o[0],dy=(q[1]-o[1])*.8,dd=Math.hypot(dx,dy),R=4.2;if(dd<R){const k=(R-dd)/(dd||1)*.25;q[0]+=dx*k;q[1]+=dy*k;o[0]-=dx*k;o[1]-=dy*k}});
     q[0]=Math.min(96,Math.max(4,q[0]));q[1]=Math.min(97,Math.max(8,q[1]))});
+  window.OHVDATA={FPOS,TOWNS,LAY,GATES,MARKS,MP,phaseOf};
   $("marks").innerHTML=MARKS.map(([img,t,lo,la,k],i)=>{const [x,y]=MP[i];return `<div class="lm ${t?"":"deco"}" style="left:${x}%;top:${y}%;--k:${k};z-index:${Math.round(y*10)}" title="${t}"><img src="lm/${img}.webp" alt="${t}" loading="lazy"><span>${t}</span></div>`}).join("");
   $("legend").innerHTML=Object.values(PH).map(p=>`<span><i style="--pc:var(${p[1]})"></i>${p[0]}</span>`).join("")+`<span><b>?</b> Quiz</span><span><b>§</b> Aufgabe</span><span><b>!</b> Ereignis</span><span><b>☎</b> Joker</span><span><b>✓</b> Meilenstein (Pflichtstopp)</span><span><b>▶</b> Start Aschaffenburg · <b>★</b> Ziel München</span>`;
 }
@@ -538,7 +546,7 @@ function cam(i){
   const b=$("boardIn"),[x,y]=FPOS[i];st.style.setProperty("--z",mob?"2.4":"2.15");
   st.style.setProperty("--tx",((50-x)/100*b.offsetWidth).toFixed(1)+"px");st.style.setProperty("--ty",((50-y)/100*b.offsetHeight+b.offsetHeight*.05).toFixed(1)+"px");
 }
-function setCam(m){camMode=m;$("camFollow").setAttribute("aria-pressed",m==="follow");$("camAll").setAttribute("aria-pressed",m==="all");if(S)cam(S.pl[S.cur].pos)}
+function setCam(m){camMode=m;window.B3D&&B3D.mode(m);$("camFollow").setAttribute("aria-pressed",m==="follow");$("camAll").setAttribute("aria-pressed",m==="all");if(S)cam(S.pl[S.cur].pos)}
 function render(hop){
   if(!S)return;
   document.querySelectorAll(".pawns").forEach(p=>p.innerHTML="");
@@ -547,7 +555,7 @@ function render(hop){
   S.pl.forEach((p,i)=>{const n=on[p.pos],k=seen[p.pos]=(seen[p.pos]||0)+1,a=(k-1)/n*Math.PI*2-Math.PI/2,rr=n===1?0:(n>3?62:48),x=50+Math.cos(a)*rr,y=50+Math.sin(a)*rr*.8;
     $("p"+p.pos).insertAdjacentHTML("beforeend",`<span style="--x:${x}%;--y:${y}%;z-index:${Math.round(y)};--c:${p.c}" class="pw ${i===S.cur?(hop?"hop":"act"):""}" title="${p.n} (${FIGS[p.f??i]})"><canvas class="f3d" width="150" height="200" data-f="${p.f??i}" data-c="${p.c}"></canvas>${fig(p.f??i)}</span>`)});
   GATES.forEach((g,i)=>$("f"+g.at).classList.toggle("open",S.open[i]));
-  const p=S.pl[S.cur];$("f"+p.pos).classList.add("hot");cam(p.pos);
+  const p=S.pl[S.cur];$("f"+p.pos).classList.add("hot");cam(p.pos);window.B3D&&B3D.sync(S,hop);
   $("who").textContent=p.n;$("who").style.color=p.c;$("whoRole").textContent=ROLES[p.r].n+" · „"+ROLES[p.r].a+"“";
   $("hearts").innerHTML=Array.from({length:S.max},(_,i)=>`<span class="${lostFx&&i===S.hearts?"lost":""}" style="color:${i<S.hearts?"var(--red)":"var(--line)"}">${HEART}</span>`).join("");lostFx=false;
   $("pts").textContent=S.pts;$("jok").textContent=S.jok+" × Geschäftsstelle";
@@ -573,6 +581,7 @@ async function turn(){
   $("stage").classList.add("moving");
   for(let s=0;s<d&&p.pos<39;s++){p.pos++;render(true);SFX.step();await sleep(260);const g=GATES.findIndex(x=>x.at===p.pos);if(g>=0&&!S.open[g]){say("gateHere","wow");break}}
   $("stage").classList.remove("moving");
+  window.B3D&&B3D.land(p.pos);
   const f=$("f"+p.pos);f.classList.remove("land");void f.offsetWidth;f.classList.add("land");
   await sleep(250);land(p);
 }
@@ -723,6 +732,7 @@ try{
     holder.visible=false;spin.add(holder);figs[i]=holder}));
   const v=new THREE.Vector3(0,.05,0).project(cam);document.documentElement.style.setProperty("--py",((1-v.y)/2).toFixed(3));
   document.documentElement.classList.add("has3d");
+  try{const {init}=await import("./lib/board3d.js");const holders=figs;window.B3D=await init(THREE,holders,window.OHVDATA);window.OHV&&OHV.render()}catch(e){console.warn("3D-Brett nicht verfügbar:",e)}
   const col=new THREE.Color();let last=0;
   function frame(t){requestAnimationFrame(frame);if(t-last<33)return;last=t;
     fans.forEach(f=>{if(f)f.rotation.z=t/260});
