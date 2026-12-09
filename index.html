@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Das Wahlleiter-Spiel</title>
-<meta name="claude:search" content="Kooperatives digitales Brettspiel zur Ortshauptversammlung mit Neuwahlen. 1 bis 6 Spieler übernehmen Rollen wie Wahlleiter, Schriftführer oder Schatzmeister, würfeln reihum über ein Spielfeld von der Vorbereitung bis zur Niederschrift und lösen Quizfragen, Aufgaben und lustige Ereigniskarten. Ein Löwe namens Leo mit goldener Mähne begleitet das Team, mit Konfetti, Würfelanimation und Soundeffekten. Brettspiel im Stil eines Leiterspiels mit weiß-blauem Rautenrahmen.">
+<meta name="claude:search" content="Kooperatives digitales Brettspiel zur Ortshauptversammlung mit Neuwahlen. 1 bis 6 Spieler übernehmen Rollen wie Wahlleiter, Schriftführer oder Schatzmeister, würfeln reihum über ein Spielfeld von der Vorbereitung bis zur Niederschrift und lösen Quizfragen, Aufgaben und lustige Ereigniskarten. Ein Löwe namens Leo mit goldener Mähne begleitet das Team, mit Konfetti, Würfelanimation und Soundeffekten. 3D-Spielbrett in Vogelperspektive auf schwarzem Grund mit blauen Rauten; Spielfiguren als Flugzeug, Raumschiff, Brezn, Maßkrug, Windrad und Kruzifix.">
 <style>
 @font-face{font-family:"CSU Schrift";src:url(fonts/csu-regular.woff) format("woff");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"CSU Schrift";src:url(fonts/csu-bold.woff) format("woff");font-weight:600 900;font-style:normal;font-display:swap}
@@ -18,7 +18,7 @@
 :root{color-scheme:dark;--bg:#050607;--paper:#0d1823;--ink:#eaf2f9;--mute:#9fb6c9;--blue:#0080C9;--deep:#5cbcf2;--sky:#0f3550;--line:#24435d;--red:#ff5a4e;--ok:#36c98a;--gold:#e8a33c;--p1:#1a5d8c;--p2:#8a6a1f;--p3:#56479a;--p4:#8f3a35;--p5:#23755a;--p6:#5d5a52}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "CSU Schrift",Arial,system-ui,sans-serif;overflow-x:clip;position:relative}
-body::before{content:"";position:fixed;inset:-60%;z-index:-2;background:repeating-conic-gradient(#050607 0 25%,#0080C9 0 50%) 0 0/64px 64px;transform:scale(1,1.45) rotate(45deg);opacity:.5}
+body::before{content:"";position:fixed;inset:-60%;z-index:-2;background:repeating-conic-gradient(#050607 0 25%,#0080C9 0 50%) 0 0/64px 64px;transform:rotate(30deg) scale(1,1.45) rotate(45deg);opacity:.5}
 body::after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 40%,rgba(5,6,7,.1),rgba(5,6,7,.75) 80%)}
 h1,h2,h3{font-family:"CSU Schrift",Arial,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
 button{font:inherit;cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:10px 16px}
@@ -45,41 +45,47 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 <style>
 .wrap{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;padding:0 max(4vw,16px) 32px;max-width:1400px;margin:0 auto}
 @media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
-.stage{perspective:1500px;perspective-origin:50% 10%;padding:6px 0 26px}
-.frame{padding:14px;border-radius:20px;background:linear-gradient(160deg,#16334c,#0a1622 60%);border:2px solid #0080C9;transform:rotateX(26deg);transform-origin:50% 60%;transform-style:preserve-3d;box-shadow:0 14px 0 #04263d,0 16px 0 #0080C9,0 40px 60px rgba(0,0,0,.8),0 0 40px rgba(0,128,201,.25)}
-@media(max-width:600px){.frame{transform:rotateX(16deg);padding:8px}}
+.stage{--tilt:46deg;--sc:.84;perspective:1250px;perspective-origin:50% -30%;padding:0 0 10px;margin:-30px 0 0}
+@media(max-width:600px){.stage{--tilt:32deg;--sc:.94;perspective:900px;margin:-6px 0 -10px}}
+.frame{padding:14px;border-radius:20px;background:linear-gradient(160deg,#16334c,#0a1622 60%);border:2px solid #0080C9;transform:rotateX(var(--tilt)) scale(var(--sc));transform-origin:50% 55%;transform-style:preserve-3d;box-shadow:0 22px 0 #04263d,0 25px 0 #0080C9,0 60px 70px rgba(0,0,0,.9),0 0 60px rgba(0,128,201,.3)}
+@media(max-width:600px){.frame{padding:8px}}
 .frame.shake{animation:sh3 .45s}
-@keyframes sh3{20%{transform:rotateX(26deg) translateX(-8px)}40%{transform:rotateX(26deg) translateX(7px)}60%{transform:rotateX(26deg) translateX(-5px)}80%{transform:rotateX(26deg) translateX(3px)}}
+@keyframes sh3{20%{transform:rotateX(var(--tilt)) scale(var(--sc)) translateX(-8px)}40%{transform:rotateX(var(--tilt)) scale(var(--sc)) translateX(7px)}60%{transform:rotateX(var(--tilt)) scale(var(--sc)) translateX(-5px)}80%{transform:rotateX(var(--tilt)) scale(var(--sc)) translateX(3px)}}
 @keyframes sh{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
 .boardIn{background:repeating-linear-gradient(90deg,rgba(255,255,255,.015) 0 3px,transparent 3px 9px),#08121b;border-radius:12px;padding:clamp(6px,1.2vw,14px);transform-style:preserve-3d;box-shadow:inset 0 0 30px rgba(0,0,0,.8)}
 .board{transform-style:preserve-3d;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(5,auto);gap:clamp(4px,.8vw,8px)}
-.f{position:relative;aspect-ratio:1/1;border-radius:10px;background:linear-gradient(155deg,color-mix(in srgb,var(--pc) 70%,white) 0,var(--pc) 45%,color-mix(in srgb,var(--pc) 70%,black) 100%);border:1px solid color-mix(in srgb,var(--pc) 50%,white);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px;text-align:center;transition:transform .2s;transform-style:preserve-3d;box-shadow:0 5px 0 color-mix(in srgb,var(--pc) 45%,black),0 9px 10px rgba(0,0,0,.65)}
+.f{position:relative;aspect-ratio:1/1;border-radius:10px;background:linear-gradient(155deg,color-mix(in srgb,var(--pc) 70%,white) 0,var(--pc) 45%,color-mix(in srgb,var(--pc) 70%,black) 100%);border:1px solid color-mix(in srgb,var(--pc) 50%,white);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px;text-align:center;transition:transform .2s;transform-style:preserve-3d;transform:translateZ(9px);box-shadow:0 0 18px rgba(0,0,0,.55)}
+.f::after{content:"";position:absolute;left:3px;right:3px;top:100%;height:var(--h,9px);transform-origin:50% 0;transform:rotateX(-90deg);background:linear-gradient(color-mix(in srgb,var(--pc) 55%,black),color-mix(in srgb,var(--pc) 25%,black));border-radius:0 0 6px 6px}
+.f::before{content:"";position:absolute;inset:6px -2px -10px;z-index:-1;transform:translateZ(-9px);background:rgba(0,0,0,.55);filter:blur(6px);border-radius:10px}
 .f .n{position:absolute;top:3px;left:6px;font-size:11px;color:rgba(255,255,255,.7)}
 .f .ic{font-variant-emoji:text;width:clamp(22px,3.2vw,36px);height:clamp(22px,3.2vw,36px);border-radius:50%;display:grid;place-items:center;font:800 clamp(13px,1.8vw,20px) "CSU Schrift",Arial,sans-serif;background:radial-gradient(circle at 35% 30%,#ffffff,#dfe9f2 55%,#9fb3c4);color:#0b2a44;border:0;box-shadow:0 3px 0 #5f7486,0 5px 6px rgba(0,0,0,.5)}
 .f .lb{font-size:clamp(10px,1vw,12px);line-height:1.15;margin-top:5px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.8)}
-.f.g{border:2px solid #0080C9;transform:translateZ(10px);box-shadow:0 9px 0 #004f7d,0 14px 14px rgba(0,0,0,.7)}.f.g .ic{background:radial-gradient(circle at 35% 30%,#5cc4ff,#0080C9 55%,#004a75);color:#fff;box-shadow:0 3px 0 #003352,0 5px 6px rgba(0,0,0,.5)}
+.f.g{--h:22px;border:2px solid #0080C9;transform:translateZ(22px)}.f.g::after{background:linear-gradient(#005f96,#002a44)}.f.g .ic{background:radial-gradient(circle at 35% 30%,#5cc4ff,#0080C9 55%,#004a75);color:#fff;box-shadow:0 3px 0 #003352,0 5px 6px rgba(0,0,0,.5)}
 .f.g.open .ic{background:radial-gradient(circle at 35% 30%,#8ff0c2,#2bb579 55%,#14704a)}.f.g.open{animation:glow 2.4s ease-in-out infinite}
 @keyframes glow{50%{box-shadow:0 0 14px 2px color-mix(in srgb,var(--ok) 60%,transparent)}}
 .f.z .ic,.f.s .ic{background:radial-gradient(circle at 35% 30%,#ffe7a8,#e8a33c 55%,#9a6214);color:#3b2000;box-shadow:0 3px 0 #6b440d,0 5px 6px rgba(0,0,0,.5)}
 .f.e .ic{color:#c62e2e}
 .f.hot{outline:3px solid #5cc4ff;outline-offset:1px}
-.f.land{animation:land .6s}@keyframes land{30%{transform:scale(1.15)}60%{transform:scale(.96)}}
+.f.land{animation:land .6s}@keyframes land{30%{transform:translateZ(20px) scale(1.08)}60%{transform:translateZ(6px)}}
 .pawns{position:absolute;inset:auto 0 4px 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:0 1px;transform-style:preserve-3d}
-.pw{--s:clamp(12px,1.7vw,20px);position:relative;width:var(--s);height:calc(var(--s)*1.45);transform:translateZ(4px) rotateX(-34deg);transform-origin:50% 100%;filter:drop-shadow(0 4px 2px rgba(0,0,0,.7));transition:transform .2s}
-.pw::before{content:"";position:absolute;left:18%;top:0;width:64%;height:44%;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c) 35%,white),var(--c) 55%,color-mix(in srgb,var(--c) 55%,black))}
-.pw::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:64%;border-radius:45% 45% 12% 12%/70% 70% 12% 12%;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 60%,black),color-mix(in srgb,var(--c) 70%,white) 35%,var(--c) 60%,color-mix(in srgb,var(--c) 50%,black))}
-.pw b{position:absolute;z-index:1;left:0;right:0;bottom:6%;text-align:center;color:#fff;font:700 clamp(7px,.9vw,10px)/1 "CSU Schrift",Arial,sans-serif;text-shadow:0 1px 1px #000}
-.pw.act{transform:translateZ(6px) rotateX(-34deg) scale(1.25)}
-.pw.hop{animation:hop .23s ease-out}@keyframes hop{50%{transform:translateZ(20px) rotateX(-34deg) translateY(-10px) scale(1.3)}}
+.pw{--s:clamp(18px,2.6vw,34px);position:relative;width:var(--s);height:calc(var(--s)*1.5);margin:0 -2px;color:var(--c);transform:translateZ(2px) rotateX(calc(var(--tilt)*-1));transform-origin:50% 92%;transform-style:preserve-3d;filter:drop-shadow(0 3px 2px rgba(0,0,0,.7));transition:transform .2s}
+.pw svg{width:100%;height:100%;display:block;overflow:visible}
+.pw.act{transform:translateZ(4px) rotateX(calc(var(--tilt)*-1)) scale(1.3);animation:sway 3s ease-in-out infinite}
+@keyframes sway{50%{transform:translateZ(4px) rotateX(calc(var(--tilt)*-1)) rotateY(28deg) scale(1.3)}}
+.pw.hop{animation:hop .26s ease-out}@keyframes hop{0%{transform:translateZ(4px) rotateX(calc(var(--tilt)*-1)) scale(1.3)}50%{transform:translateZ(26px) rotateX(calc(var(--tilt)*-1)) rotateY(40deg) scale(1.4)}100%{transform:translateZ(4px) rotateX(calc(var(--tilt)*-1)) scale(1.3)}}
+.rotor{transform-origin:20px 15px;animation:spin 2.4s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.flame{transform-origin:20px 46px;animation:fl2 .25s ease-in-out infinite alternate}@keyframes fl2{to{transform:scaleY(1.35)}}
+.fi{display:inline-block;width:26px;height:38px;color:var(--c);flex:none}.fi svg{width:100%;height:100%}
 .dot{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;color:#fff;font:700 12px/1 "CSU Schrift",Arial,sans-serif;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c) 35%,white),var(--c) 60%,color-mix(in srgb,var(--c) 55%,black));box-shadow:0 2px 4px rgba(0,0,0,.6)}
 @media(max-width:600px){.f .lb{display:none}.f .n{font-size:9px;top:1px;left:3px}}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:22px;font-size:13px;color:var(--mute)}
+.legd{margin-top:18px;background:rgba(9,17,25,.85);border:1px solid #1d4a6b;border-radius:12px;padding:8px 14px}.legd summary{font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0 4px;font-size:14px;color:var(--mute)}
 .legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:14px;height:14px;border-radius:4px;background:var(--pc);border:1px solid rgba(255,255,255,.3)}
 </style>
 <main class="wrap">
 <section>
   <div class="stage"><div class="frame" id="frame"><div class="boardIn"><div class="board" id="board"></div></div></div></div>
-  <div class="legend" id="legend"></div>
+  <details class="legd"><summary>Legende: Phasen und Felder</summary><div class="legend" id="legend"></div></details>
 </section>
 
 <style>
@@ -104,7 +110,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 @keyframes fl{to{transform:translateY(-40px);opacity:0}}
 .team{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .team li{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center;font-size:14px}
-.team li .dot{grid-row:span 2}
+.team li .fi{grid-row:span 2}
 .team li b{font-size:15px}.team li span{color:var(--mute)}
 .team li.cur b{color:var(--blue)}
 .ms{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px}
@@ -163,8 +169,8 @@ footer{padding:0 max(4vw,16px) 28px;color:var(--mute);font-size:13px;max-width:1
 .setup label{display:block;font-weight:600;margin:12px 0 4px}
 .setup input,.setup select{font:inherit;font-size:16px;width:100%;padding:10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
 .names{display:grid;gap:8px}
-.names div{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.3fr);gap:6px;align-items:center}
-@media(max-width:520px){.names div{grid-template-columns:auto minmax(0,1fr)}.names select{grid-column:2}}
+.names div{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);gap:6px;align-items:center}
+@media(max-width:600px){.names div{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr)}.names input{grid-column:2/4}.names select{grid-column:auto}.names .fi{grid-row:span 2}}
 .roles{font-size:14px;display:grid;gap:4px;margin:6px 0 0;padding-left:18px}
 details{margin-top:14px;font-size:15px}summary{cursor:pointer;font-weight:700;color:var(--blue)}
 .stars{font:800 40px "CSU Schrift",Arial,sans-serif;color:var(--gold);letter-spacing:4px}
@@ -172,11 +178,16 @@ details{margin-top:14px;font-size:15px}summary{cursor:pointer;font-weight:700;co
 .endLeo{display:flex;justify-content:center}.endLeo svg{width:130px;height:144px;filter:drop-shadow(0 0 16px rgba(0,128,201,.6))}
 #toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-200px);background:var(--ok);color:#fff;font:800 20px "CSU Schrift",Arial,sans-serif;padding:12px 22px;border-radius:14px;z-index:30;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .45s cubic-bezier(.3,1.5,.6,1);display:flex;gap:10px;align-items:center;max-width:92vw}
 #toast.on{transform:translate(-50%,0)}#toast svg{width:42px;height:46px}
+#leoPop{position:fixed;right:18px;bottom:18px;z-index:28;display:flex;align-items:flex-end;gap:8px;pointer-events:none;transform:translateY(160%) rotate(8deg);transition:transform .5s cubic-bezier(.3,1.6,.5,1);max-width:min(420px,92vw)}
+#leoPop.on{transform:none}#leoPop svg{width:96px;height:106px;flex:none;filter:drop-shadow(0 6px 12px rgba(0,0,0,.7)) drop-shadow(0 0 14px rgba(0,128,201,.5))}
+#leoPop .pb{order:-1;background:#fff;color:#0b1621;font-weight:600;font-size:16px;line-height:1.35;padding:10px 14px;border-radius:16px 16px 4px 16px;box-shadow:0 8px 24px rgba(0,0,0,.5);margin-bottom:60px}
+@media(max-width:600px){#leoPop{right:8px;bottom:auto;top:8px;transform:translateY(-160%)}#leoPop.on{transform:none}#leoPop svg{width:70px;height:78px}#leoPop .pb{margin:0 0 0;font-size:15px}}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:25}
 </style>
 <footer>Inhalte nach dem Leitfaden „Parteiinterne Wahlen 2027 in den CSU-Ortsverbänden“ (Stand November 2026), seinen Anlagen 1–4 und der CSU-Satzung. Paragraphen ohne Zusatz beziehen sich auf die Satzung. Personen in den Ereigniskarten sind erfunden. Das Spiel ersetzt nicht die Rücksprache mit der Bezirks- bzw. BWK-Geschäftsstelle.</footer>
 <div class="ov hidden" id="ov"><div class="dlg" id="dlg"></div></div>
 <div id="toast"></div>
+<div id="leoPop" aria-live="polite"><span id="lpLeo"></span><div class="pb" id="lpTxt"></div></div>
 <canvas id="fx"></canvas>
 
 <script>
@@ -408,8 +419,34 @@ function lionSVG(style, mood) {
 }
 
 const leo=m=>lionSVG("nat",m);
-const SAY={start:["Servus! Ich bin Leo. Würfelt los – ich passe auf die Satzung auf.","Auf geht’s! Erst die Einladung, dann die Gaudi."],ok:["Sauber! Genau so steht’s in der Satzung.","Bravo! Das hätte die Geschäftsstelle nicht besser gewusst.","Richtig! Ich bin stolz auf euch.","Paragraphenreiter-Niveau!"],bad:["Oje … das kostet Satzungstreue. Nachlesen hilft!","Mist! Aber aus Fehlern lernt man – steht unten erklärt.","Hmm, das würde eine Anfechtung geben. Weiter geht’s!"],gate:["Meilenstein geschafft! Der Weg ist für alle frei.","Brüllend gut! Nächster Abschnitt der Tagesordnung."],gateHere:["Halt! Hier ist ein Meilenstein. Den müsst ihr zuerst lösen.","Pflichtstopp! Ohne diesen Schritt gibt’s keine ordentliche Versammlung."],joker:["Ring, ring – die Geschäftsstelle ist dran!"],roll:["Würfeln, bitte!","Wer ist dran? Genau, du!","Auf, auf – die Tagesordnung wartet."]};
-const say=(k,mood)=>{const a=SAY[k];$("leoSay").textContent=a[Math.random()*a.length|0];const s=$("leoSide");s.innerHTML=leo(mood||"happy");const v=s.firstChild;v.classList.add(mood==="sad"?"sad":"bounce")};
+const SAY={dice1:["Eine Eins – Gründlichkeit geht vor Tempo!"],dice6:["Eine Sechs! Volle Fahrt voraus!","Sechs! So schnell war noch keine Einladung draußen."],q:["Quizzeit! Kopf einschalten.","Eine Frage – das wisst ihr doch!","Jetzt zählt die Satzung."],t:["Eine Aufgabe – jetzt wird’s knifflig!","Aufgabe! Gemeinsam schafft ihr das."],e:["Ereignis! Mal sehen, was passiert …","Achtung, im Saal tut sich was!"],turn:["Du bist dran!","Auf geht’s, nächster Zug!","Der Würfel wartet auf dich."],start:["Servus! Ich bin Leo. Würfelt los – ich passe auf die Satzung auf.","Auf geht’s! Erst die Einladung, dann die Gaudi."],ok:["Sauber! Genau so steht’s in der Satzung.","Bravo! Das hätte die Geschäftsstelle nicht besser gewusst.","Richtig! Ich bin stolz auf euch.","Paragraphenreiter-Niveau!"],bad:["Oje … das kostet Satzungstreue. Nachlesen hilft!","Mist! Aber aus Fehlern lernt man – steht unten erklärt.","Hmm, das würde eine Anfechtung geben. Weiter geht’s!"],gate:["Meilenstein geschafft! Der Weg ist für alle frei.","Brüllend gut! Nächster Abschnitt der Tagesordnung."],gateHere:["Halt! Hier ist ein Meilenstein. Den müsst ihr zuerst lösen.","Pflichtstopp! Ohne diesen Schritt gibt’s keine ordentliche Versammlung."],joker:["Ring, ring – die Geschäftsstelle ist dran!"],roll:["Würfeln, bitte!","Wer ist dran? Genau, du!","Auf, auf – die Tagesordnung wartet."]};
+// Spielfiguren: 0 Flugzeug, 1 Raumschiff, 2 Brezn, 3 Maßkrug, 4 Windrad, 5 Kruzifix
+const FIGS=["Flugzeug","Raumschiff","Brezn","Maßkrug","Windrad","Kruzifix"];
+let FID=0;
+function fig(t){
+  const u="g"+(++FID),cyl=(id,a,b,c)=>`<linearGradient id="${u}${id}" x1="0" x2="1"><stop offset="0" stop-color="${a}"/><stop offset=".38" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`;
+  const base=`<ellipse cx="20" cy="55" rx="14" ry="4.6" fill="#000" opacity=".45"/><ellipse cx="20" cy="53.4" rx="14" ry="4.6" fill="currentColor"/><ellipse cx="18" cy="52.4" rx="8" ry="2" fill="#fff" opacity=".35"/>`;
+  const pole=`<rect x="19" y="34" width="2.2" height="19" rx="1" fill="url(#${u}m)"/>`;
+  let d=cyl("m","#6d7883","#e9eef2","#7d8893"),b="";
+  if(t===0){d+=cyl("w","#c8d2db","#ffffff","#9aa8b5");
+    b=pole+`<g transform="rotate(-32 20 24)"><path d="M3 22l4 0 3-8 3 0-1 8z" fill="#0080C9"/><ellipse cx="20" cy="24" rx="16" ry="4.6" fill="url(#${u}w)"/><path d="M17 24l-7 14h4l10-14z" fill="#b7c3ce"/><path d="M17 24l-5-10h3l8 10z" fill="#d7e0e7"/><path d="M6 25.5h26" stroke="#0080C9" stroke-width="1.4"/><path d="M31 22.3q3 .5 4 1.7" stroke="#123" stroke-width="1.4" fill="none"/><g fill="#123">${[12,16,20,24].map(x=>`<circle cx="${x}" cy="23" r=".8"/>`).join("")}</g></g>`}
+  else if(t===1){d+=cyl("r","#8d9aa6","#ffffff","#a9b6c1");
+    b=`<path d="M20 2C29 11 29 31 26.5 43h-13C11 31 11 11 20 2z" fill="url(#${u}r)"/><path d="M20 2c4 4 6 8 7 12H13c1-4 3-8 7-12z" fill="#e5413a"/><path d="M13.6 32 6 46l7.6-3zM26.4 32 34 46l-7.6-3z" fill="#c62e2e"/><circle cx="20" cy="22" r="4.3" fill="#0080C9" stroke="#e6edf3" stroke-width="1.6"/><circle cx="18.8" cy="20.8" r="1.2" fill="#fff" opacity=".8"/><path d="M15 43h10l-2 3h-6z" fill="#555"/><path class="flame" d="M16.5 46q3.5 9 7 0q-3.5 3-7 0z" fill="#ffb020"/><path class="flame" d="M18 46q2 5 4 0q-2 1.5-4 0z" fill="#fff3a0"/>`}
+  else if(t===2){d+=`<linearGradient id="${u}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c47a32"/><stop offset="1" stop-color="#6b3812"/></linearGradient>`;
+    const pr="M12 36C4 31 3 19 10 14C16 10 22 16 24 27C25.5 34 28 38 30 38M28 36C36 31 37 19 30 14C24 10 18 16 16 27C14.5 34 12 38 10 38M11 37.5Q20 43 29 37.5";
+    b=`<rect x="19" y="41" width="2.2" height="12" rx="1" fill="url(#${u}m)"/><path d="${pr}" fill="none" stroke="#4a2408" stroke-width="5.6" stroke-linecap="round" transform="translate(.6 1)" opacity=".5"/><path d="${pr}" fill="none" stroke="url(#${u}b)" stroke-width="4.8" stroke-linecap="round"/><path d="${pr}" fill="none" stroke="#eaa961" stroke-width="1.2" stroke-linecap="round" transform="translate(-.7 -1)" opacity=".8"/><g fill="#fff">${[[6,22],[12,13],[27,13],[33,23],[19,40],[22,31],[16,22],[24,21]].map(([x,y])=>`<rect x="${x}" y="${y}" width="1.3" height="1.1" rx=".3"/>`).join("")}</g>`}
+  else if(t===3){d+=`<linearGradient id="${u}g" x1="0" x2="1"><stop offset="0" stop-color="#b8d5e6" stop-opacity=".9"/><stop offset=".35" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#8fb3c8" stop-opacity=".9"/></linearGradient><linearGradient id="${u}y" x1="0" x2="1"><stop offset="0" stop-color="#d98a10"/><stop offset=".4" stop-color="#ffd35c"/><stop offset="1" stop-color="#c47a08"/></linearGradient>`;
+    b=`<path d="M28 22h4a5 5 0 0 1 5 5v9a5 5 0 0 1-5 5h-4" fill="none" stroke="#cfe2ee" stroke-width="3.4"/><rect x="8" y="16" width="21" height="36" rx="3.5" fill="url(#${u}g)"/><rect x="10" y="24" width="17" height="26" rx="2" fill="url(#${u}y)"/><g fill="#fff" opacity=".45">${[[12,28],[18,28],[24,28],[12,36],[18,36],[24,36],[12,44],[18,44],[24,44]].map(([x,y])=>`<ellipse cx="${x+1}" cy="${y+2}" rx="2.2" ry="3"/>`).join("")}</g><g fill="#fff">${[[10,22,4],[15,19,5],[21,20,4.6],[26,22,3.6],[13,24,3.4],[22,24,3.6]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join("")}</g><g fill="#fffbe6" opacity=".9"><circle cx="15" cy="40" r=".8"/><circle cx="20" cy="33" r=".7"/><circle cx="22" cy="45" r=".6"/></g>`}
+  else if(t===4){d+=cyl("t","#9ba7b2","#ffffff","#b9c4ce");
+    const blade=a=>`<path d="M20 15 L21.6 1 Q20 0 18.6 2 Z" fill="#f4f7fa" stroke="#9aa8b5" stroke-width=".5" transform="rotate(${a} 20 15)"/>`;
+    b=`<path d="M18.4 53 19.3 16h1.4l.9 37z" fill="url(#${u}t)"/><rect x="17" y="12.5" width="8" height="4.6" rx="2" fill="#e8eef3" stroke="#9aa8b5" stroke-width=".5"/><g class="rotor">${[0,120,240].map(blade).join("")}<circle cx="20" cy="15" r="1.8" fill="#0080C9"/></g><path d="M18.4 46h3.2" stroke="#0080C9" stroke-width="1.2"/>`}
+  else {d+=`<linearGradient id="${u}h" x1="0" x2="1"><stop offset="0" stop-color="#5a3416"/><stop offset=".4" stop-color="#a8692e"/><stop offset="1" stop-color="#4a2a10"/></linearGradient><linearGradient id="${u}s" x1="0" x2="1"><stop offset="0" stop-color="#8b9299"/><stop offset=".4" stop-color="#d9dde1"/><stop offset="1" stop-color="#7a8187"/></linearGradient>`;
+    b=`<path d="M11 53l2-7h14l2 7z" fill="url(#${u}s)"/><rect x="17.6" y="3" width="4.8" height="44" rx="1" fill="url(#${u}h)"/><rect x="8" y="12" width="24" height="4.6" rx="1" fill="url(#${u}h)"/><rect x="16.4" y="6" width="7.2" height="3.4" rx=".6" fill="#efe6cf"/><path d="M20 15.6l-.2 13.4M11 14.2q4.5 1.6 9 2.3q4.5-.7 9-2.3M19.8 29l-1.2 7.5M19.8 29l1.4 7.5" stroke="#e8b84a" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="20" cy="14.6" r="1.6" fill="#e8b84a"/><path d="M18.4 4v42" stroke="#fff" stroke-width=".6" opacity=".25"/>`}
+  return `<svg viewBox="0 0 40 60" aria-hidden="true"><defs>${d}</defs>${base}${b}</svg>`;
+}
+let popT=0;
+function pop(txt,mood){const L=$("lpLeo");L.innerHTML=leo(mood||"happy");$("lpTxt").textContent=txt;const P=$("leoPop");P.classList.remove("on");void P.offsetWidth;P.classList.add("on");L.firstChild.classList.add(mood==="sad"?"sad":"bounce");clearTimeout(popT);popT=setTimeout(()=>P.classList.remove("on"),2600)}
+const say=(k,mood,popIt)=>{const a=SAY[k],t=a[Math.random()*a.length|0];$("leoSay").textContent=t;const s=$("leoSide");s.innerHTML=leo(mood||"happy");s.firstChild.classList.add(mood==="sad"?"sad":"bounce");if(popIt!==false)pop(t,mood)};
 
 const HEART='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.8 8.2 3 4.5 6.6 4.5c2.1 0 3.9 1.2 5.4 3 1.5-1.8 3.3-3 5.4-3 3.6 0 5.8 3.7 4.2 7.3C19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>';
 const $=id=>document.getElementById(id);
@@ -449,13 +486,13 @@ function render(hop){
   if(!S)return;
   document.querySelectorAll(".pawns").forEach(p=>p.innerHTML="");
   document.querySelectorAll(".f.hot").forEach(f=>f.classList.remove("hot"));
-  S.pl.forEach((p,i)=>{$("p"+p.pos).insertAdjacentHTML("beforeend",`<span class="pw ${i===S.cur?"act":""} ${hop&&i===S.cur?"hop":""}" style="--c:${p.c}" title="${p.n}"><b>${p.n[0].toUpperCase()}</b></span>`)});
+  S.pl.forEach((p,i)=>{$("p"+p.pos).insertAdjacentHTML("beforeend",`<span class="pw ${i===S.cur?(hop?"hop":"act"):""}" style="--c:${p.c}" title="${p.n} (${FIGS[p.f??i]})">${fig(p.f??i)}</span>`)});
   GATES.forEach((g,i)=>$("f"+g.at).classList.toggle("open",S.open[i]));
   const p=S.pl[S.cur];$("f"+p.pos).classList.add("hot");
   $("who").textContent=p.n;$("who").style.color=p.c;$("whoRole").textContent=ROLES[p.r].n+" · „"+ROLES[p.r].a+"“";
   $("hearts").innerHTML=Array.from({length:S.max},(_,i)=>`<span class="${lostFx&&i===S.hearts?"lost":""}" style="color:${i<S.hearts?"var(--red)":"var(--line)"}">${HEART}</span>`).join("");lostFx=false;
   $("pts").textContent=S.pts;$("jok").textContent=S.jok+" × Geschäftsstelle";
-  $("team").innerHTML=S.pl.map((q,i)=>`<li class="${i===S.cur?"cur":""}"><span class="dot" style="--c:${q.c}">${q.n[0].toUpperCase()}</span><b>${q.n} – ${ROLES[q.r].n}${q.done?" ✓":""}</b><span>${ROLES[q.r].d}${q.r===0?` Noch ${S.wl}×.`:""}</span></li>`).join("");
+  $("team").innerHTML=S.pl.map((q,i)=>`<li class="${i===S.cur?"cur":""}"><span class="fi" style="--c:${q.c}">${fig(q.f??i)}</span><b>${q.n} – ${ROLES[q.r].n}${q.done?" ✓":""}</b><span>${ROLES[q.r].d}${q.r===0?` Noch ${S.wl}×.`:""}</span></li>`).join("");
   $("ms").innerHTML=GATES.map((g,i)=>`<li class="${S.open[i]?"ok":""}"><i></i>${g.n}</li>`).join("");
   $("log").innerHTML=S.log.map(l=>`<li>${l}</li>`).join("");
   const gi=GATES.findIndex(g=>g.at===p.pos);
@@ -473,23 +510,24 @@ async function turn(){
   let d=await rollDie();
   if(p.r===5){d=await new Promise(res=>{open(`<span class="chip">Ortsgeschäftsführer/in · Gut organisiert</span><h3>Eine ${d} gewürfelt</h3><p class="q">Willst du ziehen oder einmal neu würfeln?</p><div class="acts"><button class="ghost" id="re">Neu würfeln</button><button class="btn" id="go">${d} Felder ziehen</button></div>`);
     $("go").onclick=()=>{close();res(d)};$("re").onclick=async()=>{ac();close();const n=await rollDie();log(`${p.n} würfelt dank guter Organisation neu.`);res(n)}})}
-  log(`${p.n} würfelt eine ${d}.`);
+  log(`${p.n} würfelt eine ${d}.`);if(d===6)say("dice6","wow");else if(d===1)say("dice1","sad");
   for(let s=0;s<d&&p.pos<39;s++){p.pos++;render(true);SFX.step();await sleep(260);const g=GATES.findIndex(x=>x.at===p.pos);if(g>=0&&!S.open[g]){say("gateHere","wow");break}}
   const f=$("f"+p.pos);f.classList.remove("land");void f.offsetWidth;f.classList.add("land");
   await sleep(250);land(p);
 }
 function land(p){
   const k=LAY[p.pos],ph=phaseOf(p.pos);
-  if(k==="Z"){p.done=true;log(`${p.n} hat das Ziel erreicht.`);burst(80);SFX.gate();toast(`${p.n} ist im Ziel!`);return finishTurn()}
+  if(k==="Z"){p.done=true;log(`${p.n} hat das Ziel erreicht.`);pop(`${p.n} ist im Ziel – brüllend gut!`,"wow");burst(80);SFX.gate();toast(`${p.n} ist im Ziel!`);return finishTurn()}
   if(k==="g"){const gi=GATES.findIndex(g=>g.at===p.pos);if(!S.open[gi])return gateCard(gi);return finishTurn()}
   if(k==="j"){const n=p.r===4?2:1;S.jok+=n;log(`${p.n}: Die Geschäftsstelle ist erreichbar – ${n} Joker mehr.`);SFX.bonus();say("joker","wow");return info("Geschäftsstelle erreichbar",`Ihr habt die Durchwahl eurer Bezirks- bzw. BWK-Geschäftsstelle parat. Das Team erhält ${n===2?"zwei Joker (Digitalbeauftragte/r: Guter Draht!)":"einen Joker"}. Ein Joker streicht bei einer Frage zwei falsche Antworten.`,"Joker",finishTurn,"wow")}
   if(k==="e"){const ev=EV[draw("EV",EV.length)];
     if(ev.b){let pts=ev.pts||0,note="";if(p.r===3){if(pts>0){pts*=2;note=" Schatzmeister/in: doppelt verbucht!"}else if(pts<0){pts=0;note=" Schatzmeister/in: Kasse stimmt – kein Verlust!"}}
       S.pts+=pts;S.jok+=ev.jok||0;log(`Ereignis: ${ev.ti}`);
       const good=pts>0||ev.jok;if(good){SFX.bonus();burst(40)}else if(pts<0){SFX.bad();shake($("frame"))}
-      floatPts(pts);render();
+      floatPts(pts);render();pop(good?"Das läuft ja wie geschmiert!":pts<0?"Hoppla … das kostet Punkte.":"Weiter geht’s!",good?"wow":pts<0?"sad":"happy");
       return info(ev.ti,ev.q+(pts?` (${pts>0?"+":""}${pts} Punkte)`:"")+(ev.jok?" (+1 Joker)":"")+note,"Ereignis",finishTurn,good||!ev.pts?"happy":"sad")}
-    return card({t:ev.t,q:ev.q,o:ev.o,a:ev.a,e:ev.e,s:ev.s,ti:ev.ti,chip:"Ereigniskarte",pts:2,ph})}
+    say("e","wow");return card({t:ev.t,q:ev.q,o:ev.o,a:ev.a,e:ev.e,s:ev.s,ti:ev.ti,chip:"Ereigniskarte",pts:2,ph})}
+  say(k==="t"?"t":"q","happy");
   const pool=C.map((c,i)=>i).filter(i=>C[i][0]===ph),want=k==="t"?pool.filter(i=>C[i][1]!=="mc"):pool.filter(i=>C[i][1]==="mc");
   const list=want.length?want:pool,c=C[pick("C"+ph+k,list)];
   card({t:c[1],q:c[2],o:c[3],a:c[4],e:c[5],s:c[6],chip:(k==="t"?"Aufgabe · ":"Quiz · ")+PH[ph][0],pts:k==="t"?(p.r===1?6:3):2,dbl:k==="t"&&p.r===1,ph});
@@ -543,12 +581,12 @@ function finishTurn(){
   if(S.hearts<=0){S.over=true;busy=false;save();return end(false)}
   if(S.pl.every(p=>p.done)){S.over=true;busy=false;save();return end(true)}
   let n=S.cur;do{n=(n+1)%S.pl.length}while(S.pl[n].done);S.cur=n;busy=false;render();save();
-  const p=S.pl[n],gi=GATES.findIndex(g=>g.at===p.pos);if(gi>=0&&!S.open[gi])say("gateHere","wow");else say("roll","happy");
+  const p=S.pl[n],gi=GATES.findIndex(g=>g.at===p.pos);if(gi>=0&&!S.open[gi])say("gateHere","wow");else{say("roll","happy",false);pop([`${p.n}, du bist dran!`,`Auf geht’s, ${p.n}!`,`${p.n}, der Würfel wartet!`,`Jetzt zeig, was du kannst, ${p.n}!`][Math.random()*4|0],"happy")}
 }
 function end(win){
   const miss=S.miss.filter((m,i,a)=>a.findIndex(x=>x.q===m.q)===i);
   const st=win?(S.hearts/S.max>=.75?3:S.hearts/S.max>=.4?2:1):0;
-  if(win){SFX.win();[0,500,1000,1600].forEach((t,i)=>setTimeout(()=>burst(120,innerWidth*(.2+.2*i),innerHeight*.3),t))}else SFX.bad();
+  pop(win?"Wir haben es geschafft! Die Versammlung ist gelungen!":"Kopf hoch – nächstes Mal klappt’s!",win?"wow":"sad");if(win){SFX.win();[0,500,1000,1600].forEach((t,i)=>setTimeout(()=>burst(120,innerWidth*(.2+.2*i),innerHeight*.3),t))}else SFX.bad();
   open(`<div class="endLeo">${leo(win?"wow":"sad")}</div><span class="chip">Niederschrift der Spielrunde</span><h3>${win?"Die Ortshauptversammlung ist gelungen!":"Wahlanfechtung erfolgreich"}</h3>
    ${win?`<div class="stars" aria-label="${st} von 3 Sternen">${"★".repeat(st)}${"☆".repeat(3-st)}</div>`:""}
    <p class="q">${win?`Alle Figuren sind im Ziel. Ihr habt ${S.pts} Punkte gesammelt und ${S.hearts} von ${S.max} Herzen Satzungstreue bewahrt. Leo brüllt vor Freude!`:"Die Satzungstreue ist aufgebraucht – der übergeordnete Verband hebt die Wahlen auf, die Versammlung muss wiederholt werden. Leo ist traurig, glaubt aber an euch!"}</p>
@@ -562,10 +600,11 @@ function setup(){
   open(`<div class="fb" style="margin:0 0 10px">${leo("happy")}<div><span class="chip" style="margin:0 0 6px">Neues Spiel</span><h3 style="margin:0">Wer leitet mit?</h3></div></div>
   <p class="q">Ihr spielt als Team: Jede Figur muss vom Start bis zur Niederschrift kommen. Falsche Antworten kosten gemeinsame Satzungstreue. Jede Person übernimmt eine Rolle mit eigener Fähigkeit.</p>
   <form class="setup" id="sf"><label for="np">Anzahl Spielerinnen und Spieler</label><select id="np">${[1,2,3,4,5,6].map(n=>`<option ${n===3?"selected":""}>${n}</option>`).join("")}</select>
-  <label>Namen und Rollen</label><div class="names" id="nm"></div>
+  <label>Namen, Rollen und Spielfiguren</label><div class="names" id="nm"></div>
   <label for="lv">Schwierigkeit</label><select id="lv"><option value="8">Einsteiger – 8 Herzen, 3 Joker</option><option value="6" selected>Ortsvorsitz – 6 Herzen, 2 Joker</option><option value="4">Geschäftsstelle – 4 Herzen, 1 Joker</option></select>
   <details><summary>Die Rollen</summary><ul class="roles">${ROLES.map(r=>`<li><b>${r.n}</b> („${r.a}“): ${r.d}</li>`).join("")}</ul></details>
   <details><summary>Spielregeln</summary><ul>
+  <li>Jede Person wählt eine Spielfigur: Flugzeug, Raumschiff, Brezn, Maßkrug, Windrad oder Kruzifix. Der farbige Sockel zeigt, wem sie gehört.</li>
   <li>Reihum würfeln und die eigene Figur vorziehen. Das Feld bestimmt die Karte: <b>?</b> Quiz, <b>§</b> Aufgabe (Mehrfachauswahl oder Reihenfolge), <b>!</b> Ereignis, <b>☎</b> Joker.</li>
   <li>Die Fragen passen zur Phase des Feldes – von der Vorbereitung über Eröffnung, Wahlausschuss und Berichte bis zu Neuwahlen und Abschluss.</li>
   <li><b>✓ Meilensteine</b> sind Pflichtstopps. Wer dort ankommt, bleibt stehen, bis das Team die Meilenstein-Aufgabe löst. Danach ist der Weg für alle frei.</li>
@@ -574,11 +613,12 @@ function setup(){
   <li>Beratet euch vor jeder Antwort – das Spiel ist gewonnen, wenn alle Figuren im Ziel sind.</li></ul></details>
   <div class="acts"><button class="btn" type="submit">Versammlung starten</button></div></form>`);
   const names=["Anna","Bernd","Claudia","Dominik","Eva","Franz"];
-  const fill=()=>{const n=+$("np").value,oldN=[...$("nm").querySelectorAll("input")].map(i=>i.value),oldR=[...$("nm").querySelectorAll("select")].map(s=>s.value);
-    $("nm").innerHTML=Array.from({length:n},(_,i)=>`<div><span class="dot" style="--c:${COLORS[i]}"></span><input id="n${i}" value="${oldN[i]||names[i]}" maxlength="16" aria-label="Name ${i+1}"><select id="r${i}" aria-label="Rolle ${i+1}">${ROLES.map((r,j)=>`<option value="${j}" ${(oldR[i]??i)==j?"selected":""}>${r.n}</option>`).join("")}</select></div>`).join("")};
+  const fill=()=>{const n=+$("np").value,oldN=[...$("nm").querySelectorAll("input")].map(i=>i.value),oldR=[...$("nm").querySelectorAll("select[id^=r]")].map(s=>s.value),oldF=[...$("nm").querySelectorAll("select[id^=g]")].map(s=>s.value);
+    $("nm").innerHTML=Array.from({length:n},(_,i)=>`<div><span class="fi" id="fp${i}" style="--c:${COLORS[i]}">${fig(+(oldF[i]??i))}</span><input id="n${i}" value="${oldN[i]||names[i]}" maxlength="16" aria-label="Name ${i+1}"><select id="r${i}" aria-label="Rolle ${i+1}">${ROLES.map((r,j)=>`<option value="${j}" ${(oldR[i]??i)==j?"selected":""}>${r.n}</option>`).join("")}</select><select id="g${i}" aria-label="Figur ${i+1}">${FIGS.map((f,j)=>`<option value="${j}" ${(oldF[i]??i)==j?"selected":""}>${f}</option>`).join("")}</select></div>`).join("");
+    for(let i=0;i<n;i++)$("g"+i).onchange=e=>{$("fp"+i).innerHTML=fig(+e.target.value)}};
   fill();$("np").onchange=fill;
   $("sf").onsubmit=e=>{e.preventDefault();ac();const n=+$("np").value,h=+$("lv").value;
-    S={pl:Array.from({length:n},(_,i)=>({n:($("n"+i).value.trim()||names[i]).replace(/[<>&"]/g,""),c:COLORS[i],r:+$("r"+i).value,pos:0,done:false})),cur:0,hearts:h,max:h,jok:h===8?3:h===6?2:1,wl:2,pts:0,open:GATES.map(()=>false),used:{},miss:[],log:[],over:false};
+    S={pl:Array.from({length:n},(_,i)=>({n:($("n"+i).value.trim()||names[i]).replace(/[<>&"]/g,""),c:COLORS[i],r:+$("r"+i).value,f:+$("g"+i).value,pos:0,done:false})),cur:0,hearts:h,max:h,jok:h===8?3:h===6?2:1,wl:2,pts:0,open:GATES.map(()=>false),used:{},miss:[],log:[],over:false};
     log("Die Ortshauptversammlung wird vorbereitet.");close();renderBoard();render();save();say("start","happy");burst(60)};
 }
 
