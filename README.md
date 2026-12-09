@@ -20,4 +20,4 @@ Leitfaden „Parteiinterne Wahlen 2027 in den CSU-Ortsverbänden“ (Stand Novem
 
 ## Technik
 
-Dunkles Design mit blauen Rauten (Blau #0080C9 wie im Leitfaden) und 3D-Spielbrett. Eine einzige Datei `index.html` (HTML, CSS, JavaScript), ohne Server. Fragen und Antworten stehen im Skript in den Listen `C` (Feldkarten), `G` (Meilensteine) und `EV` (Ereignisse) und lassen sich dort ergänzen. Der Spielstand wird lokal im Browser gespeichert. Soundeffekte lassen sich unter „Ton“ ausschalten. Personen in den Ereigniskarten sind erfunden.
+Schrift: CSU-Schrift 2000 (Georg Salden) als Web-Font im Ordner `fonts/` – Nutzung nur im Rahmen der Lizenz der CSU. Dunkles Design mit blauen Rauten (Blau #0080C9 wie im Leitfaden) und 3D-Spielbrett. Eine einzige Datei `index.html` (HTML, CSS, JavaScript), ohne Server. Fragen und Antworten stehen im Skript in den Listen `C` (Feldkarten), `G` (Meilensteine) und `EV` (Ereignisse) und lassen sich dort ergänzen. Der Spielstand wird lokal im Browser gespeichert. Soundeffekte lassen sich unter „Ton“ ausschalten. Personen in den Ereigniskarten sind erfunden.
