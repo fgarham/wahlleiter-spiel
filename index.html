@@ -474,12 +474,13 @@ function lionSVG(style, mood) {
 
 const leo=m=>lionSVG("nat",m);
 const SAY={dice1:["Eine Eins – Gründlichkeit geht vor Tempo!"],dice6:["Eine Sechs! Volle Fahrt voraus!","Sechs! So schnell war noch keine Einladung draußen."],q:["Quizzeit! Kopf einschalten.","Eine Frage – das wisst ihr doch!","Jetzt zählt die Satzung."],t:["Eine Aufgabe – jetzt wird’s knifflig!","Aufgabe! Gemeinsam schafft ihr das."],e:["Ereignis! Mal sehen, was passiert …","Achtung, im Saal tut sich was!"],turn:["Du bist dran!","Auf geht’s, nächster Zug!","Der Würfel wartet auf dich."],start:["Servus! Ich bin Leo. Würfelt los – ich passe auf die Satzung auf.","Auf geht’s! Erst die Einladung, dann die Gaudi."],ok:["Sauber! Genau so steht’s in der Satzung.","Bravo! Das hätte die Geschäftsstelle nicht besser gewusst.","Richtig! Ich bin stolz auf euch.","Paragraphenreiter-Niveau!"],bad:["Oje … das kostet Satzungstreue. Nachlesen hilft!","Mist! Aber aus Fehlern lernt man – steht unten erklärt.","Hmm, das würde eine Anfechtung geben. Weiter geht’s!"],gate:["Meilenstein geschafft! Der Weg ist für alle frei.","Brüllend gut! Nächster Abschnitt der Tagesordnung."],gateHere:["Halt! Hier ist ein Meilenstein. Den müsst ihr zuerst lösen.","Pflichtstopp! Ohne diesen Schritt gibt’s keine ordentliche Versammlung."],joker:["Ring, ring – die Geschäftsstelle ist dran!"],roll:["Würfeln, bitte!","Wer ist dran? Genau, du!","Auf, auf – die Tagesordnung wartet."]};
-// Spielfiguren: 0 Flugzeug, 1 Raumschiff, 2 Brezn, 3 Maßkrug, 4 Windrad, 5 Kruzifix
-const FIGS=["Traktor","Oldtimer-Traktor","Sportwagen","Coupé","Motorrad","Custom-Motorrad"];
+// Spielfiguren: Löwen in sechs Farben
+const FIGS=["Blauer Löwe","Roter Löwe","Grüner Löwe","Lila Löwe","Goldener Löwe","Weißer Löwe"];
+const LCOL=["#1f6fd0","#cf2f28","#22994f","#7d4fc9","#d9a531","#f1ece2"];
 let FID=0;
-function fig(t){ // Spielfiguren: echte Fahrzeuge in der Spielwelt
-  const e=["🚜","🚜","🏎️","🚗","🏍️","🏍️"][t%6];
-  return `<svg viewBox="0 0 40 60" aria-hidden="true"><ellipse cx="20" cy="54" rx="14" ry="4.6" fill="currentColor"/><text x="20" y="44" font-size="30" text-anchor="middle">${e}</text></svg>`;
+function fig(t){ // kleines Löwenkopf-Symbol in der Farbe der Figur
+  const c=LCOL[t%6],d="#3a2a1a";let m="";for(let k=0;k<14;k++){const a=k/14*Math.PI*2,x=20+Math.sin(a)*13.5,y=27-Math.cos(a)*13.5;m+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.2"/>`}
+  return `<svg viewBox="0 0 40 60" aria-hidden="true"><ellipse cx="20" cy="54" rx="14" ry="4.6" fill="currentColor" opacity=".55"/><g fill="${c}" stroke="${d}" stroke-width=".8">${m}<circle cx="20" cy="27" r="13"/></g><circle cx="20" cy="29" r="9.5" fill="${c}" stroke="${d}" stroke-width=".8"/><circle cx="16.4" cy="26.5" r="1.3" fill="${d}"/><circle cx="23.6" cy="26.5" r="1.3" fill="${d}"/><path d="M17.6 31.2h4.8l-2.4 2.6z" fill="${d}"/><path d="M20 33.8v1.6M20 35.4c-1.2 1.2-2.6 1-3.4.2M20 35.4c1.2 1.2 2.6 1 3.4.2" stroke="${d}" stroke-width=".9" fill="none" stroke-linecap="round"/></svg>`;
 }
 let popT=0;
 function pop(txt,mood){const L=$("lpLeo");L.innerHTML=leo(mood||"happy");$("lpTxt").textContent=txt;const P=$("leoPop");P.classList.remove("on");void P.offsetWidth;P.classList.add("on");L.firstChild.classList.add(mood==="sad"?"sad":"bounce");clearTimeout(popT);popT=setTimeout(()=>P.classList.remove("on"),1700)}

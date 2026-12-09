@@ -5,8 +5,11 @@
 const SPIEL = (() => {
   const BAUEN = /bauen/.test(location.hash);
   const S = { aktiv: true, bauen: BAUEN, route: null, felder: [], len: [], figuren: [], cur: 0, modus: "follow", bereit: false, decals: [], boegen: [], offen: [] };
-  const FIG = ["schlepper", "trecker", "saba", "coupe", "renner", "custom"];
-  const FIG_NAME = { schlepper: "Traktor", trecker: "Oldtimer-Traktor", saba: "Sportwagen", coupe: "Coupé", renner: "Motorrad", custom: "Custom-Motorrad" };
+  // Spielfiguren: Löwen (Scan eines Löwen-Denkmals, CC0) in sechs Farben, glänzend lackiert wie Brettspielfiguren
+  const FIG = ["blau", "rot", "gruen", "lila", "gold", "weiss"];
+  const FIG_NAME = { blau: "Blauer Löwe", rot: "Roter Löwe", gruen: "Grüner Löwe", lila: "Lila Löwe", gold: "Goldener Löwe", weiss: "Weißer Löwe" };
+  const LACK = { blau: ["#1f6fd0", 0.1, 0.32], rot: ["#cf2f28", 0.1, 0.32], gruen: ["#22994f", 0.1, 0.34], lila: ["#7d4fc9", 0.1, 0.32], gold: ["#d9a531", 0.85, 0.28], weiss: ["#f1ece2", 0.05, 0.38] };
+  const LOEWE_H = 2.9;
   // Welt laden: fertige Welt aus welt.json, oder leer zum Bauen
   function laden() {
     world.echtzeit = { an: false };
@@ -67,22 +70,27 @@ const SPIEL = (() => {
     });
   }
   /* ---------- Spielfiguren ---------- */
-  function figurBauen(i, key, farbe) {
+  function figurBauen(i, key) {
     const g = new T.Group(); scene.add(g);
-    const F = { g, key, farbe, s: 0, ziel: 0, v: 0, seite: 0, yaw: 0, x: 0, z: 0, bereit: false };
-    Fahrzeuge.laden(key).then(s0 => {
-      const k = s0.clone(true); k.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.userData.urStoff = o.material; } });
-      const D = Fahrzeuge.DATEN[key]; if (farbe && D.farbe) Fahrzeuge.faerben(k, farbe);
-      g.add(k); F.bereit = true; F.raeder = []; k.traverse(o => { if (/rad\d|wheel|reifen/i.test(o.name)) F.raeder.push(o); });
-    }).catch(e => console.warn("Fahrzeug fehlt", key, e));
+    const F = { g, key, s: 0, ziel: 0, v: 0, seite: 0, yaw: 0, x: 0, z: 0, bereit: false, wipp: Math.random() * 6 };
+    Palast.modellLaden("loewe").then(M => {
+      const geo = M.haupt; if (!geo.boundingBox) geo.computeBoundingBox();
+      const bb = geo.boundingBox, k = LOEWE_H / Math.max(0.01, bb.max.y - bb.min.y), [c, met, rau] = LACK[key];
+      const stoff = new T.MeshStandardMaterial({ color: lin(c), metalness: met, roughness: rau, envMapIntensity: 1.2 });
+      const m = new T.Mesh(geo, stoff); m.castShadow = m.receiveShadow = true;
+      m.scale.setScalar(k); m.position.set(-(bb.min.x + bb.max.x) / 2 * k, -bb.min.y * k + 0.16, -(bb.min.z + bb.max.z) / 2 * k);
+      const fuss = new T.Mesh(new T.CylinderGeometry(1.25, 1.35, 0.16, 40), new T.MeshStandardMaterial({ color: lin(c), metalness: met, roughness: rau * 0.8 }));
+      fuss.position.y = 0.08; fuss.castShadow = fuss.receiveShadow = true;
+      const kipp = new T.Group(); kipp.add(m, fuss); g.add(kipp); F.kipp = kipp; F.bereit = true;
+    }).catch(e => console.warn("Löwe fehlt", e));
     return F;
   }
   function figurenAbgleichen(pl) {
     pl.forEach((p, i) => {
       const key = FIG[(p.f ?? i) % FIG.length];
-      if (!S.figuren[i] || S.figuren[i].key !== key || S.figuren[i].farbe !== p.c) {
+      if (!S.figuren[i] || S.figuren[i].key !== key) {
         if (S.figuren[i]) scene.remove(S.figuren[i].g);
-        const F = figurBauen(i, key, p.c); F.s = F.ziel = feldS(p.pos); S.figuren[i] = F;
+        const F = figurBauen(i, key); F.s = F.ziel = feldS(p.pos); S.figuren[i] = F;
       }
     });
     while (S.figuren.length > pl.length) scene.remove(S.figuren.pop().g);
@@ -123,7 +131,7 @@ const SPIEL = (() => {
       const y = groundAt(F.x, F.z), yv = groundAt(F.x + Math.sin(F.yaw) * 1.5, F.z + Math.cos(F.yaw) * 1.5), yh = groundAt(F.x - Math.sin(F.yaw) * 1.5, F.z - Math.cos(F.yaw) * 1.5);
       let auf = 0; for (const q of S.felder) if (Math.hypot(q[0] - F.x, q[1] - F.z) < 2.3) { auf = 0.24; break; }
       F.g.position.set(F.x, y + auf + 0.02, F.z); F.g.rotation.set(0, 0, 0); F.g.rotateY(F.yaw); F.g.rotateX(-Math.atan2(yv - yh, 3));
-      if (F.raeder) for (const r of F.raeder) r.rotation.x += F.v * dt / 0.4;
+      if (F.kipp) { const h = Math.abs(F.v) > 0.3 ? Math.abs(Math.sin(t * 9 + F.wipp)) * 0.35 : 0; F.kipp.position.y = lerp(F.kipp.position.y, h, Math.min(1, dt * 12)); }
     }
     // Kamera: wie die Grundeinstellung von Wolferlschlag, hinter der Figur am Zug
     const F = S.figuren[S.cur];
@@ -132,7 +140,7 @@ const SPIEL = (() => {
       cam.look.lerp(_v.set(0, groundAt(0, 0) + 2, 10), Math.min(1, dt * 2));
       cam.dist = lerp(cam.dist, 230, Math.min(1, dt * 2)); cam.pitch = lerp(cam.pitch, 0.95, Math.min(1, dt * 2));
     } else {
-      const D = Fahrzeuge.DATEN[F.key], kd0 = (D.kam && D.kam.d) || 6.5, kh = (D.kam && D.kam.h) || 1;
+      const kd0 = 6.5, kh = 1.2;
       cam.look.lerp(_v.set(F.x, groundAt(F.x, F.z) + kh + 0.6, F.z), Math.min(1, dt * 6));
       if (S.dreh) { cam.dist = lerp(cam.dist, kd0 + 18, Math.min(1, dt * 2)); cam.pitch = lerp(cam.pitch, 0.62, Math.min(1, dt * 2)); }
       const dyaw = Math.atan2(Math.sin(F.yaw + Math.PI - cam.yaw), Math.cos(F.yaw + Math.PI - cam.yaw));
