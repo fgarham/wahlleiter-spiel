@@ -1,31 +1,743 @@
-{"felder":40,"gates":[8,14,17,30,38],
-"wp":[[0,175],[38,128],[78,72],[62,12],[22,-30],[-38,-62],[-36,-112],[0,-150]],
-"stationen":[
- {"x":-28,"y":0,"z":152,"spec":{"name":"Kühe","tier":"kuh","count":5,"spread":12,"behavior":{"move":"walk","range":14,"idle":["graze","graze","look"]}}},
- {"x":30,"z":182,"spec":{"name":"Pferde","tier":"pferd","count":2,"spread":6,"behavior":{"move":"walk","range":12}}},
- {"x":-14,"z":196,"spec":{"name":"Hühner","tier":"huhn","count":6,"spread":5,"behavior":{"move":"walk","range":7}}},
- {"x":-8,"z":200,"spec":{"name":"Hahn","tier":"hahn","count":1,"behavior":{"move":"walk","range":6}}},
- {"x":-36,"z":184,"spec":{"name":"Schweine","tier":"schwein","count":3,"spread":4,"behavior":{"move":"walk","range":6}}},
- {"x":-60,"z":135,"spec":{"name":"Linden","count":7,"spread":28,"parts":[{"shape":"tree","pos":[0,0,0],"tree":{"type":"round","height":16}}],"physics":{"anchored":true}}},
- {"x":60,"z":150,"spec":{"name":"Obstbäume","count":5,"spread":14,"parts":[{"shape":"tree","pos":[0,0,0],"tree":{"type":"oval","height":8}}],"physics":{"anchored":true}}},
- {"x":118,"z":58,"spec":{"name":"Schafe","tier":"schaf","count":8,"spread":14,"behavior":{"move":"walk","range":16,"idle":["graze","graze","look"]}}},
- {"x":138,"z":22,"spec":{"name":"Ziegen","tier":"ziege","count":5,"spread":10,"behavior":{"move":"walk","range":14}}},
- {"x":112,"z":36,"spec":{"name":"Blumenwiese","count":5,"spread":18,"parts":[{"shape":"grass","pos":[0,0,0],"grass":{"type":"blumen","radius":9,"dichte":0.8,"kanal":1}}],"physics":{"anchored":true}}},
- {"x":150,"z":60,"spec":{"name":"Bergkiefern","count":6,"spread":22,"parts":[{"shape":"tree","pos":[0,0,0],"tree":{"type":"cone","height":12}}],"physics":{"anchored":true}}},
- {"x":95,"z":-20,"spec":{"name":"Fichtenwald","count":38,"spread":40,"parts":[{"shape":"tree","pos":[0,0,0],"tree":{"type":"cone","height":22}}],"physics":{"anchored":true}}},
- {"x":-12,"z":12,"spec":{"name":"Buchenwald","count":28,"spread":34,"parts":[{"shape":"tree","pos":[0,0,0],"tree":{"type":"round","height":20}}],"physics":{"anchored":true}}},
- {"x":30,"z":20,"spec":{"name":"Mischwald","count":14,"spread":22,"parts":[{"shape":"tree","pos":[0,0,0],"tree":{"type":"oval","height":18}}],"physics":{"anchored":true}}},
- {"x":48,"z":-36,"spec":{"name":"Rehe","tier":"reh","count":3,"spread":5,"behavior":{"move":"walk","range":10,"toward":"ignore"}}},
- {"x":36,"z":-14,"spec":{"name":"Moosfelsen","count":7,"spread":14,"parts":[{"shape":"rock","pos":[0,0.5,0],"size":[2.4,1.4,2],"mat":"rock","color":"#8a877c","scan":3}],"physics":{"anchored":true}}},
- {"x":-112,"z":-42,"spec":{"name":"Enten","tier":"ente","count":5,"spread":10,"place":"water"}},
- {"x":-78,"z":-72,"spec":{"name":"Gänse","tier":"gans","count":4,"spread":4,"behavior":{"move":"walk","range":8}}},
- {"x":-112,"z":-42,"spec":{"fahrzeug":"ruderboot","count":1}},
- {"x":-100,"z":-30,"spec":{"fahrzeug":"kutter","count":1}},
- {"x":-90,"z":-95,"spec":{"name":"Erlen am Ufer","count":9,"spread":18,"parts":[{"shape":"tree","pos":[0,0,0],"tree":{"type":"oval","height":14}}],"physics":{"anchored":true}}},
- {"x":-150,"z":-10,"spec":{"name":"Uferbäume","count":10,"spread":26,"parts":[{"shape":"tree","pos":[0,0,0],"tree":{"type":"round","height":15}}],"physics":{"anchored":true}}},
- {"x":-80,"z":-20,"spec":{"name":"Schilf","count":4,"spread":10,"parts":[{"shape":"grass","pos":[0,0,0],"grass":{"type":"reed","radius":4,"height":1.8}}],"physics":{"anchored":true}}},
- {"x":45,"z":-150,"spec":{"name":"Eichen","count":6,"spread":24,"parts":[{"shape":"tree","pos":[0,0,0],"tree":{"type":"round","height":18}}],"physics":{"anchored":true}}},
- {"x":-45,"z":-160,"spec":{"name":"Fichten am Ziel","count":8,"spread":22,"parts":[{"shape":"tree","pos":[0,0,0],"tree":{"type":"cone","height":20}}],"physics":{"anchored":true}}}
+{
+"felder": 40,
+"gates": [
+8,
+14,
+17,
+30,
+38
 ],
-"extraWege":[{"x":-72,"z":-46,"yaw":-1.57,"f":{"type":"steg","laenge":14}}]
+"wp": [
+[
+0,
+175
+],
+[
+38,
+128
+],
+[
+78,
+72
+],
+[
+62,
+12
+],
+[
+22,
+-30
+],
+[
+-38,
+-62
+],
+[
+-36,
+-112
+],
+[
+0,
+-150
+]
+],
+"stationen": [
+{
+"x": -28,
+"y": 0,
+"z": 152,
+"spec": {
+"name": "Kühe",
+"tier": "kuh",
+"count": 5,
+"spread": 12,
+"behavior": {
+"move": "walk",
+"range": 14,
+"idle": [
+"graze",
+"graze",
+"look"
+]
+}
+}
+},
+{
+"x": 30,
+"z": 182,
+"spec": {
+"name": "Pferde",
+"tier": "pferd",
+"count": 2,
+"spread": 6,
+"behavior": {
+"move": "walk",
+"range": 12
+}
+}
+},
+{
+"x": -14,
+"z": 196,
+"spec": {
+"name": "Hühner",
+"tier": "huhn",
+"count": 6,
+"spread": 5,
+"behavior": {
+"move": "walk",
+"range": 7
+}
+}
+},
+{
+"x": -8,
+"z": 200,
+"spec": {
+"name": "Hahn",
+"tier": "hahn",
+"count": 1,
+"behavior": {
+"move": "walk",
+"range": 6
+}
+}
+},
+{
+"x": -36,
+"z": 184,
+"spec": {
+"name": "Schweine",
+"tier": "schwein",
+"count": 3,
+"spread": 4,
+"behavior": {
+"move": "walk",
+"range": 6
+}
+}
+},
+{
+"x": -60,
+"z": 135,
+"spec": {
+"name": "Linden",
+"count": 7,
+"spread": 28,
+"parts": [
+{
+"shape": "tree",
+"pos": [
+0,
+0,
+0
+],
+"tree": {
+"type": "round",
+"height": 16
+}
+}
+],
+"physics": {
+"anchored": true
+}
+}
+},
+{
+"x": 60,
+"z": 150,
+"spec": {
+"name": "Obstbäume",
+"count": 5,
+"spread": 14,
+"parts": [
+{
+"shape": "tree",
+"pos": [
+0,
+0,
+0
+],
+"tree": {
+"type": "oval",
+"height": 8
+}
+}
+],
+"physics": {
+"anchored": true
+}
+}
+},
+{
+"x": 118,
+"z": 58,
+"spec": {
+"name": "Schafe",
+"tier": "schaf",
+"count": 8,
+"spread": 14,
+"behavior": {
+"move": "walk",
+"range": 16,
+"idle": [
+"graze",
+"graze",
+"look"
+]
+}
+}
+},
+{
+"x": 138,
+"z": 22,
+"spec": {
+"name": "Ziegen",
+"tier": "ziege",
+"count": 5,
+"spread": 10,
+"behavior": {
+"move": "walk",
+"range": 14
+}
+}
+},
+{
+"x": 112,
+"z": 36,
+"spec": {
+"name": "Blumenwiese",
+"count": 5,
+"spread": 18,
+"parts": [
+{
+"shape": "grass",
+"pos": [
+0,
+0,
+0
+],
+"grass": {
+"type": "blumen",
+"radius": 9,
+"dichte": 0.8,
+"kanal": 1
+}
+}
+],
+"physics": {
+"anchored": true
+}
+}
+},
+{
+"x": 150,
+"z": 60,
+"spec": {
+"name": "Bergkiefern",
+"count": 6,
+"spread": 22,
+"parts": [
+{
+"shape": "tree",
+"pos": [
+0,
+0,
+0
+],
+"tree": {
+"type": "cone",
+"height": 12
+}
+}
+],
+"physics": {
+"anchored": true
+}
+}
+},
+{
+"x": 95,
+"z": -20,
+"spec": {
+"name": "Fichtenwald",
+"count": 38,
+"spread": 40,
+"parts": [
+{
+"shape": "tree",
+"pos": [
+0,
+0,
+0
+],
+"tree": {
+"type": "cone",
+"height": 22
+}
+}
+],
+"physics": {
+"anchored": true
+}
+}
+},
+{
+"x": -12,
+"z": 12,
+"spec": {
+"name": "Buchenwald",
+"count": 28,
+"spread": 34,
+"parts": [
+{
+"shape": "tree",
+"pos": [
+0,
+0,
+0
+],
+"tree": {
+"type": "round",
+"height": 20
+}
+}
+],
+"physics": {
+"anchored": true
+}
+}
+},
+{
+"x": 30,
+"z": 20,
+"spec": {
+"name": "Mischwald",
+"count": 14,
+"spread": 22,
+"parts": [
+{
+"shape": "tree",
+"pos": [
+0,
+0,
+0
+],
+"tree": {
+"type": "oval",
+"height": 18
+}
+}
+],
+"physics": {
+"anchored": true
+}
+}
+},
+{
+"x": 48,
+"z": -36,
+"spec": {
+"name": "Rehe",
+"tier": "reh",
+"count": 3,
+"spread": 5,
+"behavior": {
+"move": "walk",
+"range": 10,
+"toward": "ignore"
+}
+}
+},
+{
+"x": 36,
+"z": -14,
+"spec": {
+"name": "Moosfelsen",
+"count": 7,
+"spread": 14,
+"parts": [
+{
+"shape": "rock",
+"pos": [
+0,
+0.5,
+0
+],
+"size": [
+2.4,
+1.4,
+2
+],
+"mat": "rock",
+"color": "#8a877c",
+"scan": 3
+}
+],
+"physics": {
+"anchored": true
+}
+}
+},
+{
+"x": -112,
+"z": -42,
+"spec": {
+"name": "Enten",
+"tier": "ente",
+"count": 5,
+"spread": 10,
+"place": "water"
+}
+},
+{
+"x": -78,
+"z": -72,
+"spec": {
+"name": "Gänse",
+"tier": "gans",
+"count": 4,
+"spread": 4,
+"behavior": {
+"move": "walk",
+"range": 8
+}
+}
+},
+{
+"x": -112,
+"z": -42,
+"spec": {
+"fahrzeug": "ruderboot",
+"count": 1
+}
+},
+{
+"x": -100,
+"z": -30,
+"spec": {
+"fahrzeug": "kutter",
+"count": 1
+}
+},
+{
+"x": -90,
+"z": -95,
+"spec": {
+"name": "Erlen am Ufer",
+"count": 9,
+"spread": 18,
+"parts": [
+{
+"shape": "tree",
+"pos": [
+0,
+0,
+0
+],
+"tree": {
+"type": "oval",
+"height": 14
+}
+}
+],
+"physics": {
+"anchored": true
+}
+}
+},
+{
+"x": -150,
+"z": -10,
+"spec": {
+"name": "Uferbäume",
+"count": 10,
+"spread": 26,
+"parts": [
+{
+"shape": "tree",
+"pos": [
+0,
+0,
+0
+],
+"tree": {
+"type": "round",
+"height": 15
+}
+}
+],
+"physics": {
+"anchored": true
+}
+}
+},
+{
+"x": -80,
+"z": -20,
+"spec": {
+"name": "Schilf",
+"count": 4,
+"spread": 10,
+"parts": [
+{
+"shape": "grass",
+"pos": [
+0,
+0,
+0
+],
+"grass": {
+"type": "reed",
+"radius": 4,
+"height": 1.8
+}
+}
+],
+"physics": {
+"anchored": true
+}
+}
+},
+{
+"x": 45,
+"z": -150,
+"spec": {
+"name": "Eichen",
+"count": 6,
+"spread": 24,
+"parts": [
+{
+"shape": "tree",
+"pos": [
+0,
+0,
+0
+],
+"tree": {
+"type": "round",
+"height": 18
+}
+}
+],
+"physics": {
+"anchored": true
+}
+}
+},
+{
+"x": -45,
+"z": -160,
+"spec": {
+"name": "Fichten am Ziel",
+"count": 8,
+"spread": 22,
+"parts": [
+{
+"shape": "tree",
+"pos": [
+0,
+0,
+0
+],
+"tree": {
+"type": "cone",
+"height": 20
+}
+}
+],
+"physics": {
+"anchored": true
+}
+}
+}
+],
+"extraWege": [
+{
+"x": -72,
+"z": -46,
+"yaw": -1.57,
+"f": {
+"type": "steg",
+"laenge": 14
+}
+}
+],
+"wegArten": [
+"feldweg",
+"feldweg",
+"waldweg",
+"waldweg",
+"feldweg",
+"feldweg",
+"pflasterweg"
+],
+"deko": [
+{
+"bis": 0.2,
+"arten": [
+"busch",
+"blumen",
+"obst",
+"zaun",
+"zaun",
+"stein",
+"blumen"
+]
+},
+{
+"bis": 0.36,
+"arten": [
+"busch",
+"blumen",
+"blumen",
+"stein",
+"laub",
+"busch"
+]
+},
+{
+"bis": 0.6,
+"arten": [
+"busch",
+"nadel",
+"laub",
+"stein",
+"stein",
+"busch",
+"nadel"
+]
+},
+{
+"bis": 0.86,
+"arten": [
+"busch",
+"blumen",
+"schilf",
+"laub",
+"stein",
+"busch"
+]
+},
+{
+"bis": 1,
+"arten": [
+"laterne",
+"blumen",
+"busch",
+"laterne"
+]
+}
+],
+"nahTiere": [
+{
+"t": 0.07,
+"off": -15,
+"spec": {
+"name": "Kühe am Weg",
+"tier": "kuh",
+"count": 3,
+"spread": 6,
+"behavior": {
+"move": "walk",
+"range": 8,
+"idle": [
+"graze",
+"graze",
+"look"
+]
+}
+}
+},
+{
+"t": 0.14,
+"off": 13,
+"spec": {
+"name": "Pferde am Weg",
+"tier": "pferd",
+"count": 2,
+"spread": 4,
+"behavior": {
+"move": "walk",
+"range": 7
+}
+}
+},
+{
+"t": 0.26,
+"off": -13,
+"spec": {
+"name": "Schafe am Weg",
+"tier": "schaf",
+"count": 5,
+"spread": 6,
+"behavior": {
+"move": "walk",
+"range": 9,
+"idle": [
+"graze",
+"graze",
+"look"
+]
+}
+}
+},
+{
+"t": 0.33,
+"off": 14,
+"spec": {
+"name": "Ziegen am Weg",
+"tier": "ziege",
+"count": 3,
+"spread": 4,
+"behavior": {
+"move": "walk",
+"range": 7
+}
+}
+},
+{
+"t": 0.5,
+"off": 12,
+"spec": {
+"name": "Rehe am Weg",
+"tier": "reh",
+"count": 2,
+"spread": 4,
+"behavior": {
+"move": "walk",
+"range": 6,
+"toward": "ignore"
+}
+}
+},
+{
+"t": 0.7,
+"off": -11,
+"spec": {
+"name": "Gänse am Weg",
+"tier": "gans",
+"count": 4,
+"spread": 3,
+"behavior": {
+"move": "walk",
+"range": 6
+}
+}
+},
+{
+"t": 0.78,
+"off": 10,
+"spec": {
+"name": "Hühner am Weg",
+"tier": "huhn",
+"count": 4,
+"spread": 3,
+"behavior": {
+"move": "walk",
+"range": 5
+}
+}
+}
+]
 }
