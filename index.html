@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Das Wahlleiter-Spiel</title>
-<meta name="claude:search" content="Kooperatives digitales Brettspiel zur Ortshauptversammlung mit Neuwahlen. 1 bis 6 Spieler würfeln reihum über ein Spielfeld von der Vorbereitung bis zur Niederschrift, beantworten Quizfragen, lösen Aufgaben und Ereigniskarten zu Ladungsfrist, Stimmrecht, Wahlausschuss, Auszählung und Stichwahl. Das Team teilt sich Satzungstreue-Herzen, Punkte und Joker. Brettspiel im Stil eines Leiterspiels mit weiß-blauem Rautenrahmen.">
+<meta name="claude:search" content="Kooperatives digitales Brettspiel zur Ortshauptversammlung mit Neuwahlen. 1 bis 6 Spieler übernehmen Rollen wie Wahlleiter, Schriftführer oder Schatzmeister, würfeln reihum über ein Spielfeld von der Vorbereitung bis zur Niederschrift und lösen Quizfragen, Aufgaben und lustige Ereigniskarten. Ein kleiner Löwe namens Leo begleitet das Team, mit Konfetti, Würfelanimation und Soundeffekten. Brettspiel im Stil eines Leiterspiels mit weiß-blauem Rautenrahmen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: freundlich-sachlich, wie ein gut gemachtes Vereins-Lernspiel
-   IDEA: ein gedrucktes Brettspiel, dessen Weg die Tagesordnung ist
+/* VOICE: freundlich-sachlich mit Augenzwinkern, wie ein gut gemachtes Vereins-Lernspiel
+   IDEA: ein gedrucktes Brettspiel, dessen Weg die Tagesordnung ist – moderiert von Löwe Leo
    PICTURE: das Spielbrett selbst, gerahmt von weiß-blauen Rauten
-   COLOUR+TYPE: Himmelblau-Weiß mit tiefem Blau, Rot nur für Herzen/Fehler; Bitter + Source Sans 3
+   COLOUR+TYPE: Himmelblau-Weiß mit tiefem Blau, Rot für Herzen/Fehler, Gold für Leo; Bitter + Source Sans 3
    LAYOUT: Brett links groß, Team-Tafel rechts; unter 900px gestapelt */
-:root{color-scheme:light dark;--bg:light-dark(#eef4fa,#0c1622);--paper:light-dark(#ffffff,#132233);--ink:light-dark(#0d1f33,#e6eef7);--mute:light-dark(#4d6178,#9fb2c7);--blue:light-dark(#0a5aa8,#5aa9f0);--deep:light-dark(#08355f,#cfe4fb);--sky:light-dark(#d6e8f8,#1c3550);--line:light-dark(#c4d5e6,#29435f);--red:light-dark(#c62e2e,#ff7b70);--ok:light-dark(#1d7a4a,#5fd19a);--p1:light-dark(#e3effa,#16314d);--p2:light-dark(#fff3da,#3a2f17);--p3:light-dark(#e9e6fb,#2a2650);--p4:light-dark(#fde6e3,#41201f);--p5:light-dark(#e0f4ee,#173a31);--p6:light-dark(#f0ede6,#2f2c27)}
+:root{color-scheme:light dark;--bg:light-dark(#eef4fa,#0c1622);--paper:light-dark(#ffffff,#132233);--ink:light-dark(#0d1f33,#e6eef7);--mute:light-dark(#4d6178,#9fb2c7);--blue:light-dark(#0a5aa8,#5aa9f0);--deep:light-dark(#08355f,#cfe4fb);--sky:light-dark(#d6e8f8,#1c3550);--line:light-dark(#c4d5e6,#29435f);--red:light-dark(#c62e2e,#ff7b70);--ok:light-dark(#1d7a4a,#5fd19a);--gold:#e8a33c;--p1:light-dark(#e3effa,#16314d);--p2:light-dark(#fff3da,#3a2f17);--p3:light-dark(#e9e6fb,#2a2650);--p4:light-dark(#fde6e3,#41201f);--p5:light-dark(#e0f4ee,#173a31);--p6:light-dark(#f0ede6,#2f2c27)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
@@ -29,55 +29,74 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 <body>
 
 <style>
-.top{padding:18px max(4vw,16px) 10px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+.top{padding:18px max(4vw,16px) 10px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;max-width:1400px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px}.brand svg{width:56px;height:56px;flex:none}
 .top h1{font-size:clamp(26px,3.4vw,40px);color:var(--deep)}
 .top p{margin:0;color:var(--mute);max-width:60ch}
 </style>
 <header class="top">
-  <h1>Das Wahlleiter-Spiel</h1>
-  <p>Gemeinsam durch die Ortshauptversammlung 2027: von der Einladung bis zur Niederschrift.</p>
+  <div class="brand"><span id="logoLeo"></span><h1>Das Wahlleiter-Spiel</h1></div>
+  <p>Gemeinsam mit Löwe Leo durch die Ortshauptversammlung 2027: von der Einladung bis zur Niederschrift.</p>
 </header>
 
 <style>
-.wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;padding:0 max(4vw,16px) 32px;max-width:1400px;margin:0 auto}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;padding:0 max(4vw,16px) 32px;max-width:1400px;margin:0 auto}
 @media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
 .frame{padding:12px;border-radius:18px;background:repeating-conic-gradient(from 45deg,var(--blue) 0 25%,var(--paper) 0 50%) 0 0/22px 22px}
+.frame.shake{animation:sh .45s}
+@keyframes sh{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
 .boardIn{background:var(--paper);border-radius:10px;padding:clamp(6px,1.2vw,14px)}
 .board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(5,auto);gap:clamp(4px,.8vw,8px)}
-.f{position:relative;aspect-ratio:1/1;border-radius:10px;background:var(--pc);border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px;text-align:center}
+.f{position:relative;aspect-ratio:1/1;border-radius:10px;background:var(--pc);border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px;text-align:center;transition:transform .2s}
 .f .n{position:absolute;top:3px;left:6px;font-size:11px;color:var(--mute)}
 .f .ic{width:clamp(22px,3.2vw,36px);height:clamp(22px,3.2vw,36px);border-radius:50%;display:grid;place-items:center;font:800 clamp(13px,1.8vw,20px) Bitter,serif;background:var(--paper);color:var(--deep);border:2px solid var(--line)}
 .f .lb{font-size:clamp(10px,1vw,12px);line-height:1.15;margin-top:3px;color:var(--mute)}
 .f.g{border-color:var(--deep);border-width:3px}.f.g .ic{background:var(--deep);color:var(--paper);border-color:var(--deep)}
-.f.g.open .ic{background:var(--ok);border-color:var(--ok)}
+.f.g.open .ic{background:var(--ok);border-color:var(--ok)}.f.g.open{animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 14px 2px color-mix(in srgb,var(--ok) 60%,transparent)}}
 .f.z .ic,.f.s .ic{background:var(--blue);color:var(--paper);border-color:var(--blue)}
 .f.e .ic{color:var(--red)}
 .f.hot{box-shadow:0 0 0 3px var(--blue)}
+.f.land{animation:land .6s}@keyframes land{30%{transform:scale(1.15)}60%{transform:scale(.96)}}
 .pawns{position:absolute;inset:auto 2px 3px 2px;display:flex;flex-wrap:wrap;justify-content:center;gap:1px}
-.pw{width:clamp(13px,1.7vw,20px);height:clamp(13px,1.7vw,20px);border-radius:50%;background:var(--c);color:#fff;font:700 clamp(8px,1vw,11px)/1 "Source Sans 3",sans-serif;display:grid;place-items:center;border:2px solid var(--paper);box-shadow:0 2px 3px rgba(0,0,0,.35);transition:transform .2s}
+.pw{width:clamp(13px,1.7vw,20px);height:clamp(13px,1.7vw,20px);border-radius:50%;background:var(--c);color:#fff;font:700 clamp(8px,1vw,11px)/1 "Source Sans 3",sans-serif;display:grid;place-items:center;border:2px solid var(--paper);box-shadow:0 2px 3px rgba(0,0,0,.35)}
 .pw.act{transform:scale(1.25)}
+.pw.hop{animation:hop .23s ease-out}@keyframes hop{50%{transform:translateY(-12px) scale(1.35)}}
 @media(max-width:600px){.f .lb{display:none}.f .n{font-size:9px;top:1px;left:3px}}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13px;color:var(--mute)}
 .legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:14px;height:14px;border-radius:4px;background:var(--pc);border:1px solid var(--line)}
 </style>
 <main class="wrap">
 <section>
-  <div class="frame"><div class="boardIn"><div class="board" id="board"></div></div></div>
+  <div class="frame" id="frame"><div class="boardIn"><div class="board" id="board"></div></div></div>
   <div class="legend" id="legend"></div>
 </section>
 
 <style>
 .side{display:flex;flex-direction:column;gap:14px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative}
 .card h2{font-size:20px;margin-bottom:8px;color:var(--deep)}
 .turn{display:flex;align-items:center;gap:12px}
-.turn .who{font:800 22px Bitter,serif}
-.die{width:64px;height:64px;border-radius:14px;background:var(--paper);border:3px solid var(--deep);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:8px;flex:none}
+.turn .who{font:800 22px Bitter,serif}.turn .role{font-size:14px;color:var(--mute)}
+.die{width:64px;height:64px;border-radius:14px;background:var(--paper);border:3px solid var(--deep);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:8px;flex:none;box-shadow:0 4px 0 var(--deep)}
 .die b{width:11px;height:11px;border-radius:50%;background:var(--deep);place-self:center;visibility:hidden}
-.die.roll{animation:sp .5s}@keyframes sp{50%{transform:rotate(180deg) scale(.85)}}
+.die.roll{animation:sp .7s cubic-bezier(.3,1.4,.6,1)}@keyframes sp{0%{transform:translateY(0) rotate(0)}35%{transform:translateY(-26px) rotate(200deg) scale(1.1)}70%{transform:translateY(0) rotate(340deg) scale(.9)}100%{transform:rotate(360deg)}}
+.leo{display:flex;gap:10px;align-items:flex-end;margin:12px 0}
+.leo svg{width:62px;height:62px;flex:none}
+.leo svg.bounce{animation:bo .6s}@keyframes bo{30%{transform:translateY(-10px) rotate(-6deg)}60%{transform:translateY(0) rotate(4deg)}}
+.leo svg.sad{animation:wo .6s}@keyframes wo{25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+.bub{position:relative;background:var(--sky);color:var(--ink);border-radius:12px 12px 12px 2px;padding:8px 12px;font-size:15px;line-height:1.35}
 .stat{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center}
 .hearts{display:flex;flex-wrap:wrap;gap:3px}.hearts svg{width:20px;height:20px}
+.hearts .lost{animation:hl .9s}@keyframes hl{0%{transform:scale(1.6);color:var(--red)}100%{transform:scale(1)}}
 .big{font:800 24px Bitter,serif}
+.float{position:absolute;left:150px;top:84px;font:800 26px Bitter,serif;pointer-events:none;animation:fl 1.2s forwards}
+@keyframes fl{to{transform:translateY(-40px);opacity:0}}
+.team{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.team li{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center;font-size:14px}
+.team li .pw{grid-row:span 2;width:26px;height:26px;font-size:12px}
+.team li b{font-size:15px}.team li span{color:var(--mute)}
+.team li.cur b{color:var(--blue)}
 .ms{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px}
 .ms li{display:flex;gap:8px;align-items:center}.ms li i{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);flex:none}
 .ms li.ok i{background:var(--ok);border-color:var(--ok)}.ms li.ok{font-weight:600}
@@ -87,11 +106,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 <aside class="side">
   <div class="card">
     <div class="turn"><div class="die" id="die"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
-      <div><div style="font-size:13px;color:var(--mute)">Am Zug</div><div class="who" id="who">–</div></div></div>
-    <p id="hint" style="margin:10px 0;color:var(--mute);font-size:15px">Beratet euch als Team – die Person am Zug gibt die Antwort ein.</p>
+      <div><div style="font-size:13px;color:var(--mute)">Am Zug</div><div class="who" id="who">–</div><div class="role" id="whoRole"></div></div></div>
+    <div class="leo"><span id="leoSide"></span><div class="bub" id="leoSay">Servus! Ich bin Leo. Beratet euch als Team – die Person am Zug gibt die Antwort ein.</div></div>
     <button class="btn" id="rollBtn" style="width:100%">Würfeln</button>
   </div>
-  <div class="card">
+  <div class="card" id="statCard">
     <h2>Team-Tafel</h2>
     <div class="stat">
       <span>Satzungstreue</span><span class="hearts" id="hearts"></span>
@@ -99,51 +118,72 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
       <span>Joker</span><span id="jok" title="Anruf bei der Geschäftsstelle: streicht falsche Antworten">0</span>
     </div>
   </div>
+  <div class="card"><h2>Rollen</h2><ul class="team" id="team"></ul></div>
   <div class="card"><h2>Meilensteine</h2><ul class="ms" id="ms"></ul></div>
   <div class="card"><h2>Protokoll</h2><ol class="log" id="log"></ol>
-    <div class="row" style="margin-top:10px"><button class="ghost" id="newBtn">Neues Spiel</button></div></div>
+    <div class="row" style="margin-top:10px"><button class="ghost" id="newBtn">Neues Spiel</button><button class="ghost" id="sndBtn">Ton: an</button></div></div>
 </aside>
 </main>
 
 <style>
 footer{padding:0 max(4vw,16px) 28px;color:var(--mute);font-size:13px;max-width:1400px;margin:0 auto}
 .ov{position:fixed;inset:0;background:rgba(5,15,28,.6);display:grid;place-items:center;padding:14px;z-index:10;overflow:auto}
-.dlg{background:var(--paper);color:var(--ink);border-radius:18px;max-width:640px;width:100%;padding:clamp(18px,3vw,28px);box-shadow:0 20px 60px rgba(0,0,0,.4);border-top:10px solid var(--tc,var(--blue));max-height:calc(100vh - 28px);overflow:auto}
+.dlg{background:var(--paper);color:var(--ink);border-radius:18px;max-width:640px;width:100%;padding:clamp(18px,3vw,28px);box-shadow:0 20px 60px rgba(0,0,0,.4);border-top:10px solid var(--tc,var(--blue));max-height:calc(100vh - 28px);overflow:auto;animation:pop .35s cubic-bezier(.3,1.5,.6,1)}
+@keyframes pop{from{transform:scale(.8) translateY(20px);opacity:0}}
+.dlg.shake{animation:sh .45s}
 .chip{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--sky);color:var(--deep);margin-bottom:10px}
 .dlg h3{font-size:clamp(20px,2.6vw,26px);margin-bottom:10px}
 .q{font-size:17px;margin:0 0 14px}
 .opts{display:grid;gap:8px}
-.opt{text-align:left;background:var(--bg);color:var(--ink);border:2px solid var(--line);font-weight:600;display:flex;gap:10px;align-items:flex-start}
+.opt{text-align:left;background:var(--bg);color:var(--ink);border:2px solid var(--line);font-weight:600;display:flex;gap:10px;align-items:flex-start;transition:transform .15s}
+.opt:not(:disabled):hover{transform:translateX(4px)}
 .opt.sel{border-color:var(--blue);background:var(--sky)}
-.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--paper))}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--paper));animation:land .5s}
 .opt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 15%,var(--paper))}
 .opt:disabled{cursor:default}.opt.gone{opacity:.3;text-decoration:line-through}
 .opt .k{flex:none;width:24px;height:24px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;font-size:13px}
 .seq{min-height:50px;border:2px dashed var(--line);border-radius:10px;padding:8px;display:grid;gap:6px;margin-bottom:10px}
 .seq:empty::before{content:"Klickt die Schritte unten in der richtigen Reihenfolge an";color:var(--mute);font-size:14px}
-.fb{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--bg);font-size:15px}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--bg);font-size:15px;display:flex;gap:12px;align-items:flex-start}
+.fb svg{width:52px;height:52px;flex:none}
 .fb strong{display:block;font-size:17px;margin-bottom:4px}
 .src{display:block;margin-top:6px;font-size:13px;color:var(--mute)}
+.note{font-size:14px;color:var(--mute);margin:-6px 0 12px;padding:6px 10px;border-radius:8px;background:var(--bg)}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;justify-content:flex-end}
 .setup label{display:block;font-weight:600;margin:12px 0 4px}
 .setup input,.setup select{font:inherit;font-size:16px;width:100%;padding:10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
-.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.names div{display:flex;gap:6px;align-items:center}.names .pw{flex:none;width:24px;height:24px}
+.names{display:grid;gap:8px}
+.names div{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.3fr);gap:6px;align-items:center}.names .pw{width:24px;height:24px}
+@media(max-width:520px){.names div{grid-template-columns:auto minmax(0,1fr)}.names select{grid-column:2}}
+.roles{font-size:14px;display:grid;gap:4px;margin:6px 0 0;padding-left:18px}
 details{margin-top:14px;font-size:15px}summary{cursor:pointer;font-weight:700;color:var(--blue)}
-.stars{font:800 40px Bitter,serif;color:var(--blue);letter-spacing:4px}
+.stars{font:800 40px Bitter,serif;color:var(--gold);letter-spacing:4px}
 .miss{font-size:14px;padding-left:18px}.miss li{margin-bottom:8px}
+.endLeo{display:flex;justify-content:center}.endLeo svg{width:110px;height:110px}
+#toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-200px);background:var(--ok);color:#fff;font:800 20px Bitter,serif;padding:12px 22px;border-radius:14px;z-index:30;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .45s cubic-bezier(.3,1.5,.6,1);display:flex;gap:10px;align-items:center;max-width:92vw}
+#toast.on{transform:translate(-50%,0)}#toast svg{width:40px;height:40px}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:25}
 </style>
-<footer>Inhalte nach dem Leitfaden „Parteiinterne Wahlen 2027 in den CSU-Ortsverbänden“ (Stand November 2026), seinen Anlagen 1–4 und der CSU-Satzung. Paragraphen ohne Zusatz beziehen sich auf die Satzung. Das Spiel ersetzt nicht die Rücksprache mit der Bezirks- bzw. BWK-Geschäftsstelle.</footer>
+<footer>Inhalte nach dem Leitfaden „Parteiinterne Wahlen 2027 in den CSU-Ortsverbänden“ (Stand November 2026), seinen Anlagen 1–4 und der CSU-Satzung. Paragraphen ohne Zusatz beziehen sich auf die Satzung. Personen in den Ereigniskarten sind erfunden. Das Spiel ersetzt nicht die Rücksprache mit der Bezirks- bzw. BWK-Geschäftsstelle.</footer>
 <div class="ov hidden" id="ov"><div class="dlg" id="dlg"></div></div>
+<div id="toast"></div>
+<canvas id="fx"></canvas>
 
 <script>
 {
 const PH={V:["Vorbereitung","--p1"],E:["Eröffnung & Stimmrecht","--p2"],W:["Wahlausschuss","--p3"],B:["Berichte & Entlastung","--p6"],N:["Neuwahlen","--p4"],A:["Abschluss","--p5"]};
 const COLORS=["#0a5aa8","#c62e2e","#1d7a4a","#8a4fc4","#d9831f","#2f8f9d"];
-// Feldbelegung: S Start, q Quiz, t Aufgabe, e Ereignis, j Joker, g Meilenstein, Z Ziel
 const LAY="S q t e q j q t g q e q t q g q e g q t e q j q q t e q q j g q e q t q e q g Z".split(" ");
 const phaseOf=i=>i<=8?"V":i<=14?"E":i<=17?"W":i<=23?"B":i<=34?"N":"A";
 const GATES=[{at:8,n:"Einladung fristgerecht versandt"},{at:14,n:"Versammlung ordnungsgemäß eröffnet"},{at:17,n:"Wahlausschuss berufen"},{at:30,n:"Ortsvorsitz gewählt"},{at:38,n:"Niederschrift & Meldung"}];
+const ROLES=[
+ {n:"Wahlleiter/in",a:"Ruhe im Saal!",d:"Hilft dem ganzen Team: Ein Fehler an einem Meilenstein kostet kein Herz (2× pro Spiel)."},
+ {n:"Schriftführer/in",a:"Alles im Protokoll",d:"Aufgabenfelder (§) bringen doppelte Punkte."},
+ {n:"Vorsitz Wahlausschuss",a:"Nachgezählt",d:"Bei Fragen der Phase Neuwahlen streicht er automatisch eine falsche Antwort."},
+ {n:"Schatzmeister/in",a:"Kasse stimmt",d:"Bonus-Ereignisse zählen doppelt, Pech-Ereignisse entfallen."},
+ {n:"Digitalbeauftragte/r",a:"Guter Draht",d:"Joker-Felder bringen zwei Joker statt einem."},
+ {n:"Ortsgeschäftsführer/in",a:"Gut organisiert",d:"Darf jeden Wurf einmal wiederholen."}
+];
 
 // Karten: [Phase, Typ, Frage, Optionen, Lösung, Erklärung, Quelle]
 const C=[
@@ -162,6 +202,10 @@ const C=[
 ["V","mc","Woher kommt die Anwesenheitsliste – und was zeigt sie euch zusätzlich?",["Selbst erstellen; sie zeigt die Beitragsstände","Von der Bezirks- bzw. BWK-Geschäftsstelle; sie zeigt, wer wegen der Karenzzeit kein aktives Stimmrecht hat","Vom Kreisvorstand; sie zeigt die Kandidaten","Sie ist bei Ortsversammlungen nicht nötig"],1,"Die Geschäftsstelle stellt die Liste bereit. Daraus ergibt sich auch die Karenzzeit nach § 6. Für Gäste führt ihr eine eigene Liste.","Leitfaden S. 7"],
 ["V","order","Bringt die Schritte in die richtige Reihenfolge:",["Termin im Wahlkorridor mit Vorstand und Lokal festlegen","Einladung mit Tagesordnung zur Post geben","Ladungsfrist von 10 Tagen verstreichen lassen","Stimmberechtigte tragen sich eigenhändig in die Anwesenheitsliste ein","Wahlunterlagen aushändigen"],null,"Wahlunterlagen gibt es erst nach dem Eintrag in die Anwesenheitsliste.","Leitfaden S. 6–8; § 55 Abs. 1"],
 ["V","mc","Dürft ihr Presse, Bürger und Sympathisanten zur Ortshauptversammlung einladen?",["Nein, die Versammlung ist nur für Mitglieder","Ja – der Vorsitzende kann Gäste und Presse zulassen; abstimmen dürfen sie nicht","Ja, und Gäste dürfen bei Sachfragen mitstimmen","Nur mit Zustimmung des Bezirksvorstands"],1,"Der Leitfaden empfiehlt den erweiterten Einladungskreis ausdrücklich – auch zur Mitgliederwerbung. Stimmberechtigt sind nur Mitglieder.","§ 45 Abs. 4; Leitfaden S. 4 und 11"],
+["V","mc","Worauf achtet ihr bei der Terminwahl außer dem Wahlkorridor?",["Möglichst parallel zur Jahreshauptversammlung der Feuerwehr – dann sind alle eh unterwegs","Terminüberschneidungen mit großen Vereinen vermeiden und früh mit Vorstand, Redner und Lokal abstimmen","Immer an einem Montagvormittag","Der Termin ist egal, Hauptsache vor Ostern"],1,"Der Leitfaden rät, den örtlichen Veranstaltungskalender zu beachten und die Geschäftsstelle rechtzeitig zu informieren.","Leitfaden S. 11"],
+["V","mc","Wofür gibt es den Block mit nummerierten Stimmzetteln (Nr. 1–10), den die BWK-Geschäftsstelle bereithält?",["Für die Sammelabstimmung der Beisitzer","Für die Einzelabstimmungen (Vorsitz, Stellvertreter, Schatzmeister, Schriftführer, Digitalbeauftragter) und eventuelle Stichwahlen","Für die Tombola","Für die Anwesenheitsliste"],1,"Für Beisitzer und Delegierte gibt es eigene Stimmzettel für die Sammelabstimmung.","Anlage 2"],
+["V","mc","Was könnt ihr über die Bezirks- bzw. BWK-Geschäftsstelle organisieren lassen?",["Den Versand der Einladung und die Vervielfältigung örtlicher Infos auf CSU-Papier","Die Wahl des Ortsvorsitzenden","Die Entlastung des Vorstands","Die Leberkässemmeln"],0,"Den Versand bitte rechtzeitig ankündigen. Vorlagen gibt es auch über CSU-kreativ.","Leitfaden S. 6 und 12"],
+["V","mc","Warum solltet ihr Abgeordnete und kommunale Mandatsträger frühzeitig einladen?",["Weil sie sonst die Versammlung anfechten","Damit sie eine Plattform bekommen, ihre Erfolge und Ziele in Partei und Öffentlichkeit zu vermitteln","Weil sie die Stimmzettel auszählen müssen","Weil ohne sie keine Beschlussfähigkeit besteht"],1,"Die Versammlung soll ein Höhepunkt der Parteiarbeit vor Ort sein.","Leitfaden S. 4"],
 
 ["E","mc","Wie viele Mitglieder müssen anwesend sein, damit die Ortshauptversammlung beschlussfähig ist?",["Mindestens die Hälfte","Mindestens ein Drittel","Mindestens sieben","Egal wie viele – sie ist immer beschlussfähig"],3,"Mitgliederversammlungen sind ohne Rücksicht auf die Zahl der Erschienenen beschlussfähig.","§ 46 Abs. 1 S. 1"],
 ["E","mc","Ab wann hat ein neues Mitglied das aktive Stimmrecht?",["Sofort mit Aufnahme","Zwei Monate nach Wirksamkeit der Aufnahme","Sechs Monate nach Aufnahme","Nach Zahlung des ersten Jahresbeitrags"],1,"Aktiv nach zwei Monaten – passiv (wählbar) sofort. Ausnahme: einstimmiger Beschluss der Mitgliederversammlung in geheimer Abstimmung.","§ 6 Abs. 2"],
@@ -174,11 +218,15 @@ const C=[
 ["E","mc","Wann dürfen die Wahlunterlagen ausgegeben werden?",["Beim Betreten des Saals","Erst nach der eigenhändigen Eintragung in die Anwesenheitsliste","Direkt vor jedem Wahlgang an alle im Raum","Schon mit der Einladung"],1,"Erst eintragen, dann Unterlagen.","§ 55 Abs. 1"],
 ["E","mc","Ein Mitglied ist seit fünf Monaten mit dem Beitrag im Rückstand, wurde mit Hinweis auf die Folgen gemahnt, und der Ortsvorstand hat das Ruhen der Rechte beschlossen. Folge?",["Es darf trotzdem wählen","Seine Rechte ruhen – es ist nicht stimmberechtigt und auch nicht wählbar","Es darf wählen, aber nicht kandidieren","Es ist automatisch ausgetreten"],1,"Ruhende Mitgliedsrechte schließen aktives und passives Wahlrecht aus; Stimmen für die Person wären ungültig.","§ 6 Abs. 5; Anlage 4"],
 ["E","mc","Wie viele Stimmen hat ein Mitglied, das zugleich Delegierter und Vorstandsmitglied ist?",["Zwei","Eine","So viele Stimmen wie Ämter","Keine, es muss sich enthalten"],1,"Jedes Mitglied hat auch bei mehrfachem Vertretungsrecht nur eine Stimme.","§ 44 Abs. 1 S. 1"],
+["E","mc","Darf die Ortshauptversammlung rein virtuell stattfinden?",["Ja, jederzeit nach Belieben","Nur aus wichtigem Grund – die Form bestimmt der Vorstand","Nein, niemals","Nur wenn alle Mitglieder schriftlich zustimmen"],1,"Präsenz, virtuell oder hybrid sind möglich; bei Ortshauptversammlungen ist die rein virtuelle Form nur aus wichtigem Grund zulässig.","§ 42 Abs. 1a"],
+["E","mc","Wie oft muss die Ortshauptversammlung mindestens einberufen werden?",["Alle zwei Jahre zu den Wahlen","Mindestens einmal im Jahr","Zweimal im Jahr","Nur auf Antrag"],1,"Vorstände tagen mindestens zweimal, die Ortshauptversammlung mindestens einmal im Jahr.","§ 42 Abs. 1"],
+["E","mc","Ein Drittel der stimmberechtigten Mitglieder verlangt schriftlich mit Begründung eine Versammlung. Was gilt?",["Der Vorstand kann das ignorieren","Das Organ muss innerhalb von sechs Wochen einberufen werden","Die Versammlung findet sofort am nächsten Tag statt","Nur der Kreisvorstand entscheidet"],1,"Geschieht das nicht, muss der übergeordnete Vorstand einberufen.","§ 42 Abs. 2 und 3"],
 
 ["W","mc","Aus wie vielen Personen besteht der Wahlausschuss mindestens?",["Eine Person","Zwei Personen","Drei Personen – darunter ein Vorsitzender und ein Schriftführer","Fünf Personen"],2,"Mindestens drei; einer wird Vorsitzender, ein weiterer Schriftführer. Helfer können hinzukommen.","Anlage 2, TOP 2.1"],
 ["W","mc","Wie wird der Wahlausschuss berufen?",["Vom Ortsvorsitzenden allein","Durch die Versammlung in offener Abstimmung","In geheimer Wahl","Von der BWK-Geschäftsstelle"],1,"Die Versammlung beruft den Wahlausschuss in offener Abstimmung.","§ 55 Abs. 2 S. 1"],
 ["W","mc","Wer übernimmt nach der Bildung des Wahlausschusses die Leitung der Versammlung?",["Weiterhin der Ortsvorsitzende","Der Vorsitzende des Wahlausschusses","Das älteste Mitglied","Der Schatzmeister"],1,"Ab TOP 2.1 leitet der Vorsitzende des Wahlausschusses die Versammlung.","Anlage 2"],
 ["W","mc","Muss ein Mitglied des Wahlausschusses dem eigenen Ortsverband angehören?",["Ja, zwingend","Nein – es muss aber CSU-Mitglied sein","Nein, jeder Gast ist zulässig","Nur der Vorsitzende"],1,"Wahlausschussmitglieder müssen nicht dem wählenden Organ angehören, aber CSU-Mitglieder sein. Für Helfer genügt die Mitgliedschaft in einer AG oder einem AK.","§ 55 Abs. 2"],
+["W","mc","Wo sitzt der Wahlausschuss idealerweise?",["Mitten im Saal, damit alle zuschauen können","Mit genügend Platz etwas abseits, damit ungestört und schnell ausgezählt werden kann","Im Nebenraum hinter verschlossener Tür ohne Zeugen","Am Stammtisch"],1,"Zählbögen für den Wahlausschuss können vorbereitet werden.","Leitfaden S. 8"],
 
 ["B","mc","Der Arbeitsbericht liegt allen schriftlich vor. Muss der Versammlungsleiter ihn trotzdem aufrufen?",["Nein, schriftlich genügt","Ja – der Aufruf ist auch bei schriftlicher Vorlage erforderlich","Nur wenn jemand es verlangt","Nur beim Finanzbericht"],1,"Jeder Bericht wird aufgerufen, danach folgt die Aussprache.","Anlage 2, TOP 2.2–2.5"],
 ["B","mc","Mit welcher Mehrheit und wie wird über die Entlastung des Vorstands abgestimmt?",["Zwei Drittel, geheim","Einfache Mehrheit der abgegebenen gültigen Stimmen, offen","Absolute Mehrheit der Anwesenden, geheim","Einstimmig"],1,"Offen mit einfacher Mehrheit – es sei denn, mindestens ein Fünftel der anwesenden Stimmberechtigten verlangt geheime Abstimmung.","§ 48 Abs. 1 und 2"],
@@ -187,6 +235,8 @@ const C=[
 ["B","mc","Wer darf Kassenprüfer sein?",["Jedes Vorstandsmitglied außer dem Schatzmeister","Mitglieder, die nicht dem Vorstand des geprüften Verbands angehören","Nur der Schriftführer","Nur Externe"],1,"Kassenprüfer dürfen nicht Mitglied des Ortsvorstands sein. Sie prüfen mindestens einmal jährlich.","§ 73 Abs. 4"],
 ["B","multi","Welche Berichte nimmt die Ortshauptversammlung entgegen? (alle richtigen wählen)",["Arbeitsbericht des Vorstands","Finanzieller Rechenschaftsbericht","Berichte der kommunalen Mandatsträger","Bericht über Mitgliederentwicklung und Teilhabe","Bericht des Parteischiedsgerichts","Haushaltsplan des Bezirksverbands"],[0,1,2,3],"Das sind die vier Berichte nach § 14 Abs. 2 Nr. 2–4 und Mustereinladung.","§ 14 Abs. 2; Anlage 1"],
 ["B","order","Ordnet den Ablauf von TOP 2 nach der Mustereinladung:",["Bildung eines Wahlausschusses","Arbeitsbericht des Ortsvorstands","Finanzieller Rechenschaftsbericht, Bericht der Kassenprüfer","Berichte der kommunalen Mandatsträger","Bericht über Mitgliederentwicklung und Teilhabe","Entlastung des Ortsvorstands","Neuwahlen"],null,"So steht es in der Mustereinladung (Anlage 1) und im Ablaufplan (Anlage 2).","Anlage 1 und 2"],
+["B","mc","Wie oft müssen die kommunalen Mandatsträger des Ortsverbands vor der Versammlung berichten?",["Nur zu Wahlen","Mindestens einmal jährlich","Nie, das ist freiwillig","Monatlich"],1,"Die Berichtspflicht dient der innerparteilichen Information.","§ 9"],
+["B","mc","Wie entsteht der Bericht über Mitgliederentwicklung und Teilhabe?",["Der Kreisvorstand schreibt ihn","Der Ortsvorstand berichtet – auch schriftlich möglich; die BWK-Geschäftsstelle hilft bei den Daten","Er entfällt bei Ortsverbänden","Jedes Mitglied berichtet über sich selbst"],1,"Er umfasst die Teilhabe von Frauen, jungen Menschen, Senioren und Menschen mit Behinderung.","§ 14 Abs. 2 Nr. 4; Anlage 2, TOP 2.5"],
 
 ["N","mc","Wie wird der Ortsvorsitzende gewählt?",["Sammelabstimmung, relative Mehrheit","Einzelabstimmung, absolute Mehrheit der abgegebenen gültigen Stimmen","Einzelabstimmung, relative Mehrheit","Offene Abstimmung per Handzeichen"],1,"Vorsitzende sind zwingend in Einzelabstimmung mit absoluter Mehrheit zu wählen.","§ 54 Abs. 1; § 56 S. 1"],
 ["N","mc","Wie werden Schatzmeister, Schriftführer und Digitalbeauftragter gewählt?",["Einzelabstimmung, relative Mehrheit der abgegebenen gültigen Stimmen","Einzelabstimmung, absolute Mehrheit","Gemeinsam in einer Sammelabstimmung, absolute Mehrheit","Offen per Akklamation"],0,"Jeweils Einzelabstimmung mit relativer Mehrheit – wer mehr Nein- als Ja-Stimmen erhält, ist nicht gewählt.","Anlage 2; § 56 S. 2"],
@@ -199,19 +249,30 @@ const C=[
 ["N","mc","Sammelabstimmung über 5 Beisitzer. Ein Stimmzettel trägt nur 2 Namen. Gültig?",["Ja, man darf weniger ankreuzen","Nein – mindestens die Hälfte der möglichen Stimmen (aufgerundet: 3) muss vergeben sein","Ja, aber nur eine Stimme zählt","Nein, es müssen genau 5 sein"],1,"Ungültig sind Stimmzettel mit weniger als der Hälfte der möglichen Stimmen (aufrunden!) oder mehr als den möglichen Stimmen.","§ 57 Abs. 4"],
 ["N","mc","3 Delegierte und 3 Ersatzdelegierte werden in einer Sammelabstimmung gewählt. Ein Stimmzettel trägt 7 Namen.",["Gültig, die ersten 6 zählen","Ungültig – mehr als die 6 möglichen Stimmen","Gültig, alle 7 zählen","Gültig, wenn alle vorgeschlagen waren"],1,"Mögliche Stimmen = Delegierte plus Ersatzdelegierte = 6. Mehr macht den Zettel ungültig.","§ 57 Abs. 3 und 4"],
 ["N","mc","Sammelabstimmung: 3 Delegierte + 3 Ersatzdelegierte. Ergebnis: A 79, B 54, C 94, D 77, E 32, F 24. Wer ist Delegierter?",["A, B und C","C, A und D","C, D und B","A, C und E"],1,"Reihenfolge nach Stimmen: C (94), A (79), D (77) sind Delegierte; B, E, F Ersatzdelegierte.","§ 57 Abs. 5; Anlage 4, Sammelabstimmung Fall 1"],
+["N","mc","Sammelabstimmung: 3 Delegierte + 3 Ersatz, 7 Bewerber. A 34, B 55, C 83, D 97, E 42, F 88, G 63. Wer geht leer aus?",["E","A","B","Niemand"],1,"Delegierte: D, F, C. Ersatzdelegierte: G, B, E. A ist nicht gewählt.","Anlage 4, Sammelabstimmung Fall 2"],
 ["N","mc","Bei einer Einzelabstimmung schreiben einige den Namen eines nicht vorgeschlagenen, wählbaren Mitglieds auf. Wie zählen diese Stimmen?",["Immer ungültig","Gültig – sofern die Person nicht vorher ihr Einverständnis zur Kandidatur verweigert oder nur bedingt erklärt hat","Gültig nur, wenn sie anwesend ist","Als Nein-Stimmen"],1,"Bei Sammelabstimmungen ist das anders: Dort sind nur Vorgeschlagene wählbar, wenn mehr vorgeschlagen sind als zu wählen sind.","§ 55 Abs. 5; Anlage 4"],
+["N","mc","Sammelabstimmung über 8 Beisitzer – es gibt aber nur 6 Vorschläge. Sind Stimmen für nicht Vorgeschlagene gültig?",["Nein, nie","Ja – weil die Zahl der Vorgeschlagenen nicht höher ist als die der zu Wählenden","Nur wenn sie anwesend sind","Nur mit Zustimmung des Wahlausschusses"],1,"Nur wenn mehr vorgeschlagen sind als zu wählen sind, beschränkt sich die Wählbarkeit auf die Vorgeschlagenen.","§ 57 Abs. 2"],
 ["N","mc","Bei einer Blockwahl (Liste im Ganzen) beantragt jemand, einen Namen auszutauschen. Was tut der Wahlleiter?",["Antrag ablehnen – Blockwahl ist unveränderlich","Änderungsanträge zulassen und vorweg in Einzelabstimmung abstimmen lassen","Den Kandidaten einfach tauschen","Die Blockwahl abbrechen"],1,"Änderungsanträge müssen zugelassen und vorweg einzeln abgestimmt werden. Streichungen auf dem Stimmzettel sind zulässig, der Zettel bleibt gültig.","§ 57 Abs. 6; Leitfaden S. 10"],
 ["N","mc","Sammelabstimmung: Zwei Bewerber haben Stimmengleichheit um den letzten Platz. Was passiert?",["Neuer Wahlgang für alle","Losentscheid, sofern die Versammlung keine Stichwahl beschließt – das Los kann der Wahlausschuss auch nach Versammlungsende ziehen","Beide sind gewählt","Der Ältere ist gewählt"],1,"Bei Sammelabstimmungen ersetzt grundsätzlich das Los die Stichwahl.","§ 58 Abs. 4"],
 ["N","mc","Eine Kandidatin für den Ortsvorsitz ist schon Vorsitzende eines JU-Ortsverbands und eines FU-Kreisverbands. Ist sie wählbar?",["Nein, nicht wählbar","Ja – ihre Wahl wird aber ungültig, wenn sie nicht unverzüglich ein anderes Vorsitzendenamt durch Rücktritt abgibt","Ja, ohne Folgen","Nur mit Zustimmung des Kreisvorstands"],1,"Maximal zwei Vorsitzendenämter. Betroffene sind wählbar, müssen aber unverzüglich zurücktreten.","§ 52; Leitfaden S. 10"],
+["N","mc","Ein hauptberuflicher Mitarbeiter der CSU-Geschäftsstelle möchte Vorsitzender genau des Verbands werden, bei dem er beschäftigt ist.",["Kein Problem","Geht nicht – hauptberufliche Mitarbeiter können nicht Vorsitzende des Verbands sein, in dem sie beschäftigt sind","Nur mit Zustimmung des Arbeitgebers","Nur als kommissarischer Vorsitzender"],1,"Eine klare Unvereinbarkeitsregel.","§ 52 Abs. 1 S. 3"],
 ["N","mc","Kreisverband mit 800 Mitgliedern, euer OV hat 47 Mitglieder. Wie viele Delegierte in die Kreisvertreterversammlung wählt ihr?",["4 Delegierte + 4 Ersatz","5 Delegierte + 5 Ersatz","10 Delegierte + 10 Ersatz","3 Delegierte + 3 Ersatz"],1,"Kreisverband über 500 Mitglieder: je angefangene zehn Mitglieder ein Delegierter und ein Ersatzdelegierter → 47 ergibt 5.","§ 14 Abs. 2 Nr. 6 b"],
 ["N","mc","Kreisverband mit 420 Mitgliedern, euer OV hat 23 Mitglieder. Wie viele Delegierte?",["2","3","4","5"],3,"Bis 500 Mitglieder im Kreisverband: je angefangene fünf Mitglieder einer → 23 ergibt 5.","§ 14 Abs. 2 Nr. 6 a"],
+["N","mc","Kreisverband mit 2.500 Mitgliedern, euer OV hat 61 Mitglieder. Wie viele Delegierte?",["4","5","7","13"],1,"Über 2.000 Mitglieder im Kreisverband: je angefangene fünfzehn Mitglieder einer → 61 ergibt 5.","§ 14 Abs. 2 Nr. 6 c"],
 ["N","mc","Das Ergebnis ist verkündet. Was fragt der Wahlleiter als Nächstes?",["Ob jemand eine Neuauszählung möchte","Ob der Gewählte die Wahl annimmt","Ob jemand Einwände gegen das Lokal hat","Nichts, weiter zum nächsten Wahlgang"],1,"Nach jedem Wahlgang: „Nimmt der Gewählte die Wahl an?“ – die Annahme gehört ins Protokoll.","Anlage 2 und 3"],
 ["N","mc","Wie sind die Kassenprüfer zu wählen?",["Immer geheim","Offen möglich, wenn nicht mehr als zwei Bewerber; sonst geheim schriftlich","Durch den Vorstand","Per Losentscheid"],1,"Kassenprüfer sind die Ausnahme vom Grundsatz der geheimen Wahl. Gewählt ist, wer die relative Mehrheit hat.","§ 55 Abs. 4; Anlage 2"],
 ["N","mc","Welche Zielsetzung zur Repräsentanz von Frauen nennt der Leitfaden?",["Keine","Ein Drittel der Ämter","Die Hälfte der CSU-Ämter soll mit Frauen besetzt sein – darauf hinwirken","Mindestens eine Frau im Vorstand"],2,"Frauen und Männer sollen jeweils 50 % der Ämter innehaben.","§ 8 Abs. 2; Leitfaden S. 9"],
 ["N","mc","Ein Probemitglied kandidiert als Beisitzer. Was empfiehlt der Leitfaden?",["Kandidatur ablehnen","Wählen lassen und auf die künftige Regelung hinweisen: Wer ein Parteiamt übernimmt, soll Vollmitglied werden","Erst nach Ende der Probezeit wählen lassen","Nur als Ersatzdelegierter zulassen"],1,"Probemitglieder sind wählbar. Mit der neuen Satzung (ab Eintragung 2027) wird der Übertritt bei Übernahme eines Parteiamts Pflicht – schon jetzt darauf hinweisen.","Leitfaden S. 5; § 6 Abs. 6"],
 ["N","mc","Wahl des Schatzmeisters (relative Mehrheit), 95 gültige Stimmen: A 20, B 19, NEIN 50, C 6. Ergebnis?",["A ist gewählt","Stichwahl zwischen A und B – A hat mehr Nein- als Ja-Stimmen; in der Stichwahl sind Nein-Stimmen ungültig","Wahlgang mit neuen Vorschlägen wiederholen","B ist gewählt"],1,"Relative Mehrheit allein reicht nicht, wenn die Nein-Stimmen überwiegen.","§ 56 S. 2; § 55 Abs. 5; Anlage 4, rel. Mehrheit Fall 2"],
+["N","mc","Relative Mehrheit, Vorschläge A und B. Zehn Stimmzettel lauten: „JA für B und NEIN für A“. Wie werden sie gezählt?",["Als ungültig, weil zwei Angaben","Als Stimme für B – die Nein-Stimme für A wird nicht gewertet, weil jeder nur eine Stimme hat","Als Stimme für B und Nein-Stimme gegen A","Als Nein-Stimme gegen A"],1,"Der Wille, B zu wählen, ist eindeutig. Mit der Ja-Stimme ist das Stimmenkontingent ausgeschöpft.","Anlage 4, rel. Mehrheit Fall 6"],
+["N","mc","Ortsvorsitz, kein Bewerber hat die absolute Mehrheit. A liegt vorn, B und C haben gleich viele Stimmen auf Platz 2. Was passiert?",["Stichwahl zwischen A, B und C","Zuerst Stichwahl zwischen B und C; der Gewinner tritt dann in der Stichwahl gegen A an","Los zwischen B und C","A ist gewählt"],1,"Vorausgesetzt, alle Bewerber zusammen haben mehr als 50 % der gültigen Stimmen.","§ 58 Abs. 1 S. 2 und 3"],
+["N","mc","Stichwahl um den Ortsvorsitz endet mit Stimmengleichheit. Was nun?",["Neue Vorschläge","Das Los entscheidet","Der Ältere gewinnt","Der bisherige Vorsitzende bleibt"],1,"Bei Stichwahlen ist gewählt, wer die höchste Stimmenzahl hat; bei Gleichheit entscheidet das Los.","§ 58 Abs. 1 S. 4"],
+["N","mc","Was gilt für den Digitalbeauftragten?",["Er wird vom Vorstand bestimmt und ist kein Vorstandsmitglied","Er wird als Vorstandsmitglied gewählt; der Internetbeauftragte wird weiter vom Vorstand bestimmt – Personalunion ist möglich","Das Amt gibt es nur im Kreisverband","Er ist automatisch der jüngste Beisitzer"],1,"So gibt es klare Ansprechpartner für die digitale Parteiarbeit.","§ 16 Abs. 1 Nr. 5; Leitfaden S. 10"],
+["N","mc","Wer gehört dem Ortsvorstand kraft Amtes an, ohne gewählt zu werden?",["Der Bürgermeister","Die Ortsvorsitzenden von JU, FU und Senioren-Union; der Ortsgeschäftsführer mit beratender Stimme","Alle Ehrenmitglieder","Die Kassenprüfer"],1,"Ist ihr Anteil höher als ein Fünftel der Gewählten, empfiehlt der Ablaufplan, mehr Beisitzer zu wählen.","§ 16 Abs. 1 Nr. 7–10; Anlage 2"],
+["N","mc","Ein Kandidat hat seine Beiträge noch nicht bezahlt (die Rechte ruhen aber nicht). Was sagt die Satzung?",["Er ist nicht wählbar","Eine Kandidatur soll nur angemeldet werden, wenn die satzungsmäßigen Beiträge entrichtet sind","Er muss bar vor Ort zahlen, sonst ist die Wahl nichtig","Beiträge spielen keine Rolle"],1,"Eine Soll-Vorschrift – der Ablaufplan weist ausdrücklich darauf hin.","§ 69 Abs. 4; Anlage 2"],
 ["N","multi","Welche Stimmen sind bei einer Sammelabstimmung ungültig? (alle richtigen wählen)",["Enthaltungen","Nein-Stimmen","Stimmen für nicht Vorgeschlagene, wenn mehr vorgeschlagen sind als zu wählen sind","Stimmen für einen Bewerber, der vorher erklärt hat, nicht zu kandidieren","Stimmen für vorgeschlagene, wählbare Bewerber"],[0,1,2,3],"So steht es in der Bekanntgabe zum Wahlverfahren im Ablaufplan.","§ 55 Abs. 5; § 57 Abs. 2; Anlage 2"],
 ["N","order","Ordnet einen Wahlgang nach dem Ablaufplan:",["Wahlgang aufrufen und Stimmzettel bekanntgeben","Vorschläge aufrufen","Vorschlagsliste schließen","Stimmzettel einsammeln","Auszählung durchführen","Ergebnis bekanntgeben","Annahme der Wahl erfragen"],null,"Dieser Ablauf wiederholt sich bei jedem Wahlgang.","Anlage 2"],
+["N","multi","Welche Ämter werden in Einzelabstimmung gewählt? (alle richtigen wählen)",["Ortsvorsitzende/r","Schatzmeister/in","Schriftführer/in","Digitalbeauftragte/r","Beisitzer (empfohlen)"],[0,1,2,3],"Für Beisitzer empfiehlt der Ablaufplan die Sammelabstimmung.","Anlage 2"],
 
 ["A","mc","Wer unterzeichnet die Niederschrift?",["Nur der neue Ortsvorsitzende","Der Vorsitzende (bei den Wahlen: des Wahlausschusses) und ein Schriftführer","Alle Vorstandsmitglieder","Der Kreisgeschäftsführer"],1,"Niederschriften sind vom Vorsitzenden und einem Schriftführer zu unterzeichnen; die Vorlage sieht den Vorsitzenden des Wahlausschusses und den Schriftführer vor.","§ 49; Anlage 3"],
 ["A","mc","Wie lange wird die Niederschrift aufbewahrt?",["Bis zur nächsten Versammlung","Mindestens ein Jahr","Mindestens fünf Jahre bei den Akten des Verbands","Zehn Jahre bei der Landesleitung"],2,"Mindestens fünf Jahre.","§ 49"],
@@ -220,7 +281,11 @@ const C=[
 ["A","mc","Wohin geht das Protokoll nach der Versammlung?",["Nirgendwohin, es bleibt im Ortsverband","Abschrift an die übergeordneten Verbände – unverzüglich an die BWK- bzw. Bezirksgeschäftsstelle","Nur an die Presse","An den Bundeswahlleiter"],1,"Den Vordruck zur Meldung der Wahlergebnisse gibt es bei der Geschäftsstelle.","§ 59 Abs. 1; Leitfaden S. 10"],
 ["A","mc","Gegen einen Wahlgang werden Einwendungen erhoben, die sich nicht eindeutig ausräumen lassen. Was rät der Ablaufplan?",["Ignorieren und weitermachen","Den betreffenden Wahlgang wiederholen, um eine spätere Anfechtung zu vermeiden","Versammlung abbrechen","Die Geschäftsstelle entscheidet später"],1,"Zunächst Beschluss des Wahlausschusses oder der Versammlung herbeiführen; im Zweifel wiederholen.","Anlage 2"],
 ["A","mc","Es war keine Presse da. Was empfiehlt der Leitfaden?",["Nichts veröffentlichen","Selbst einen Pressebericht schreiben und mit Bildern an die Redaktionen geben; dazu ein kompakter Bericht auf Social Media","Erst bei der nächsten Versammlung berichten","Nur die Ergebnisse an die Geschäftsstelle melden"],1,"Die gelungene Versammlung aktiv vermarkten – die CSU-KI kann beim Bericht helfen.","Leitfaden S. 4"],
-["A","mc","Mit welcher Frage schließt der Wahlleiter die Wahlen ab?",["„Möchte jemand noch kandidieren?“","„Werden Einwendungen gegen die durchgeführten Wahlen erhoben?“","„Wer hat noch Fragen zum Haushalt?“","„Sind alle mit dem Essen zufrieden?“"],1,"Danach dankt der neue Ortsvorsitzende dem Wahlausschuss, den Helfern und der Versammlung.","Anlage 2"]
+["A","mc","Mit welcher Frage schließt der Wahlleiter die Wahlen ab?",["„Möchte jemand noch kandidieren?“","„Werden Einwendungen gegen die durchgeführten Wahlen erhoben?“","„Wer hat noch Fragen zum Haushalt?“","„Sind alle mit dem Essen zufrieden?“"],1,"Danach dankt der neue Ortsvorsitzende dem Wahlausschuss, den Helfern und der Versammlung.","Anlage 2"],
+["A","mc","Drei Monate nach der Wahl zieht ein Delegierter weg und scheidet aus. Was passiert?",["Sofortige Nachwahl","Der Ersatzdelegierte mit der nächsthöchsten Stimmenzahl rückt für den Rest der Wahlperiode nach","Der Platz bleibt leer","Der Ortsvorsitzende bestimmt einen Nachfolger"],1,"Deshalb ist die Reihenfolge der Ersatzdelegierten nach Stimmen so wichtig.","§ 51 Abs. 3; § 44 Abs. 2"],
+["A","mc","Ein Beisitzer tritt im Sommer zurück. Was ist zu tun?",["Nichts bis zur nächsten Neuwahl","Bei der nächsten Versammlung eine Nachwahl für den Rest der Wahlperiode","Der Vorstand ernennt jemanden auf Dauer","Der Ersatzdelegierte rückt nach"],1,"Vorstandsmitglieder und Kassenprüfer werden nachgewählt.","§ 51 Abs. 2"],
+["A","mc","Wem gegenüber erklärt ein Ortsvorsitzender seinen Rücktritt?",["Der Presse","Schriftlich gegenüber einem Stellvertreter","Mündlich gegenüber dem Kreisvorsitzenden","Per WhatsApp an den Vorstand"],1,"Andere Vorstandsmitglieder erklären ihren Rücktritt schriftlich gegenüber dem Vorsitzenden.","§ 51 Abs. 1"],
+["A","mc","Wie nutzt ihr die Versammlung zur Mitgliederwerbung?",["Gar nicht, das gehört nicht hierher","Mitglieder zur Werbung animieren und eingeladene Gäste noch während der Versammlung ansprechen","Nur per Postwurfsendung danach","Durch Pflichtbeitritt aller Gäste"],1,"Durch den erweiterten Einladungskreis lassen sich sogar im Laufe der Versammlung neue Mitglieder gewinnen.","Leitfaden S. 12"]
 ];
 
 const G=[
@@ -235,137 +300,203 @@ const G=[
 [["mc","Wahl Ortsvorsitz: 100 Stimmzettel, 5 ungültig. A erhält 49, NEIN 40, andere Personen 6. Ergebnis?",["A ist gewählt","Stichwahl","Neuer Wahlgang","Nicht gewählt, weil Nein-Stimmen abgezogen werden"],0,"Absolute Mehrheit von 95 gültigen Stimmen sind 48. A hat 49 – gewählt. Keine Gegenrechnung der Nein-Stimmen.","§ 56 S. 1; Anlage 4, abs. Mehrheit Fall 1"],
  ["mc","Wahl Ortsvorsitz, 95 gültig: A 47, NEIN 41, B 4, C 3. Ergebnis?",["A ist gewählt","Stichwahl zwischen A und B","Neuer Wahlgang mit neuen Vorschlägen","B und C scheiden aus, A ist gewählt"],1,"Niemand hat 48. Alle Bewerber zusammen haben mehr als 50 % der gültigen Stimmen → Stichwahl der beiden Stärksten.","§ 58 Abs. 1; Anlage 4, Fall 2"],
  ["mc","Wahl Ortsvorsitz, 95 gültig: A 20, B 21, NEIN 54. Ergebnis?",["Stichwahl A gegen B","B ist gewählt","Kein Bewerber gewählt – Wahlgang wird neu durchgeführt, neue Vorschläge möglich","Losentscheid"],2,"A und B haben zusammen weniger als 50 % der gültigen Stimmen – keine Stichwahl.","§ 58 Abs. 1; Anlage 4, Fall 4"],
- ["mc","95 gültige Stimmen. Wie viele braucht ein Bewerber für die absolute Mehrheit?",["47","48","50","95"],1,"Mehr als die Hälfte: 47,5 → 48.","§ 56 S. 1; Anlage 4"]],
+ ["mc","95 gültige Stimmen. Wie viele braucht ein Bewerber für die absolute Mehrheit?",["47","48","50","95"],1,"Mehr als die Hälfte: 47,5 → 48.","§ 56 S. 1; Anlage 4"],
+ ["mc","Wahl Ortsvorsitz, 95 gültig: A 30, B 56, NEIN 9. Ergebnis?",["Stichwahl A gegen B","B ist gewählt","A ist gewählt","Neuer Wahlgang"],1,"B hat mit 56 die absolute Mehrheit (48).","Anlage 4, abs. Mehrheit Fall 3"]],
 [["multi","Was gehört in die Niederschrift über die Wahlen? (alle richtigen wählen)",["Zusammensetzung des Wahlausschusses","Abgegebene und ungültige Stimmzettel je Wahlgang","Stimmen je Bewerber","Erklärung der Gewählten zur Annahme","Wer welchen Bewerber gewählt hat","Privatadressen der Gäste"],[0,1,2,3],"Die Wahl ist geheim – wer wen gewählt hat, gehört nirgends hin.","Anlage 3; § 49"],
  ["order","Ordnet den Abschluss:",["Fragen, ob Einwendungen gegen die Wahlen erhoben werden","Dank an Wahlausschuss, Helfer und Teilnehmer","Niederschrift durch Vorsitzenden und Schriftführer unterzeichnen","Abschrift unverzüglich an die BWK- bzw. Bezirksgeschäftsstelle"],null,"Anwesenheitsliste und Stimmzettel bleiben bis zum Ablauf der Anfechtungsfrist bei den Akten.","Anlage 2; § 49; § 59"]]
 ];
 
 const EV=[
-{t:"mc",ti:"Hand hoch!",q:"Jemand ruft: „Lasst uns die Beisitzer per Handzeichen wählen, das geht schneller!“ Was sagt ihr?",o:["Gute Idee, wenn niemand widerspricht","Nein – die Wahlen sind geheim; nur bei den Kassenprüfern ist offene Abstimmung möglich","Ja, bei Beisitzern ist das erlaubt","Nur wenn der Kreisvorsitzende zustimmt"],a:1,e:"Grundsatz der geheimen Wahl.",s:"§ 55 Abs. 4"},
-{t:"mc",ti:"Blick auf den Zettel",q:"Ein Teilnehmer hält seinen ausgefüllten Stimmzettel stolz in die Runde, bevor er ihn einwirft.",o:["Ist seine Sache","Unzulässig – der Vorsitzende des Wahlausschusses unterbindet das","Der Zettel wird automatisch gültig","Er muss den Raum verlassen"],a:1,e:"Eine Offenlegung der Wahlentscheidung vor dem Einwurf ist unzulässig.",s:"Anlage 2"},
-{t:"mc",ti:"Die Briefwählerin",q:"Frau B. kann nicht kommen und schickt ihre ausgefüllten Stimmzettel per Post.",o:["Mitzählen","Nicht mitzählen – zur Stimmabgabe ist persönliche Anwesenheit nötig","Nur beim Ortsvorsitz mitzählen","Vom Wahlausschuss gewichten lassen"],a:1,e:"Keine Brief- oder Stellvertreterwahl.",s:"§ 44 Abs. 1"},
+{t:"mc",ti:"Hand hoch!",q:"Jemand ruft: „Lasst uns die Beisitzer per Handzeichen wählen, das geht schneller – der Schweinsbraten wird kalt!“",o:["Gute Idee, wenn niemand widerspricht","Nein – die Wahlen sind geheim; nur bei den Kassenprüfern ist offene Abstimmung möglich","Ja, bei Beisitzern ist das erlaubt","Nur wenn der Kreisvorsitzende zustimmt"],a:1,e:"Grundsatz der geheimen Wahl. Der Schweinsbraten muss warten.",s:"§ 55 Abs. 4"},
+{t:"mc",ti:"Blick auf den Zettel",q:"Herr Huber hält seinen ausgefüllten Stimmzettel stolz in die Runde: „Damit alle sehen, dass ich zu meinem Wort steh!“",o:["Ist seine Sache","Unzulässig – der Vorsitzende des Wahlausschusses unterbindet das","Der Zettel wird automatisch gültig","Er muss den Raum verlassen"],a:1,e:"Eine Offenlegung der Wahlentscheidung vor dem Einwurf ist unzulässig.",s:"Anlage 2"},
+{t:"mc",ti:"Die Briefwählerin",q:"Frau Berger kann nicht kommen und schickt ihre ausgefüllten Stimmzettel per Post – mit einem selbstgebackenen Zwetschgendatschi als Gruß.",o:["Mitzählen – der Datschi überzeugt","Nicht mitzählen – zur Stimmabgabe ist persönliche Anwesenheit nötig","Nur beim Ortsvorsitz mitzählen","Vom Wahlausschuss gewichten lassen"],a:1,e:"Keine Brief- oder Stellvertreterwahl. Den Datschi dürft ihr trotzdem essen.",s:"§ 44 Abs. 1"},
 {t:"mc",ti:"Nur unter einer Bedingung",q:"Ein abwesender Kandidat hat schriftlich erklärt: „Beisitzer mache ich nur, wenn ich auch Delegierter werde.“",o:["Stimmen für ihn sind gültig","Stimmen für ihn sind ungültig – bedingtes Einverständnis","Er gilt automatisch als gewählt","Es entscheidet das Los"],a:1,e:"Stimmen für Personen, die ihr Einverständnis nur bedingt erklärt haben, sind ungültig.",s:"§ 55 Abs. 5 S. 1"},
-{t:"mc",ti:"Ganz frisch dabei",q:"Herr K. ist seit sechs Wochen Mitglied und will mitwählen. Die Versammlung möchte das ermöglichen.",o:["Geht per offener Mehrheitsentscheidung","Geht nur mit einstimmigem Beschluss in geheimer Abstimmung","Geht gar nicht","Geht, wenn er den Jahresbeitrag bar bezahlt"],a:1,e:"Ausnahme von der Karenzzeit nur einstimmig und geheim.",s:"§ 6 Abs. 2 S. 3"},
+{t:"mc",ti:"Ganz frisch dabei",q:"Herr Kandlbinder ist seit sechs Wochen Mitglied und will mitwählen. Die Versammlung möchte das ermöglichen.",o:["Geht per offener Mehrheitsentscheidung","Geht nur mit einstimmigem Beschluss in geheimer Abstimmung","Geht gar nicht","Geht, wenn er eine Runde ausgibt"],a:1,e:"Ausnahme von der Karenzzeit nur einstimmig und geheim.",s:"§ 6 Abs. 2 S. 3"},
+{t:"mc",ti:"Opa Alois weiß Bescheid",q:"Opa Alois will zwei Stimmzettel: „Einen für mich und einen für die Rosi daheim – die wählt eh das Gleiche wie ich!“",o:["Passt, wenn die Rosi Mitglied ist","Nein – jedes Mitglied hat eine Stimme und muss persönlich anwesend sein","Nur wenn er schriftlich unterschreibt","Ja, Ehepaare dürfen gemeinsam abstimmen"],a:1,e:"Die Rosi ist herzlich eingeladen – zum nächsten Mal persönlich.",s:"§ 44 Abs. 1"},
+{t:"mc",ti:"Freibier-Angebot",q:"Der Wirt flüstert: „Wer den Sepp zum Vorsitzenden wählt, kriegt eine Maß aufs Haus.“",o:["Lustige Tradition, kein Problem","Unterbinden – wer für ein bestimmtes Wahlverhalten geldwerte Vorteile anbietet, soll aus der Partei ausgeschlossen werden","Nur problematisch ab zwei Maß","Okay, wenn alle Kandidaten mitmachen"],a:1,e:"Stimmenkauf – auch mit Bier – ist ein Ausschlussgrund.",s:"§ 63 Abs. 1 S. 2 und 3"},
+{t:"mc",ti:"Der Allerbeste",q:"Auf einem Stimmzettel für den Schriftführer steht: „Der Beste von allen“.",o:["Stimme für den amtierenden Schriftführer","Ungültig – keine wählbare Person eindeutig erkennbar","Stimme für den Ortsvorsitzenden","Der Wahlausschuss darf raten"],a:1,e:"Unleserliche oder nicht zuordenbare Namen sind ungültige Stimmen.",s:"§ 55 Abs. 5; Anlage 2"},
+{t:"mc",ti:"Zu spät gekommen",q:"Der Bürgermeister kommt 40 Minuten zu spät – Wahlgang Ortsvorsitz ist geschlossen. „Ich will aber noch mitwählen!“",o:["Wahlgang wieder öffnen","Für diesen Wahlgang nicht mehr – nach Eintrag in die Anwesenheitsliste aber bei den folgenden Wahlgängen","Er darf gar nicht mehr wählen","Seine Stimme zählt doppelt"],a:1,e:"Ein geschlossener Wahlgang bleibt geschlossen. Erst Anwesenheitsliste, dann Wahlunterlagen.",s:"§ 55 Abs. 1; Anlage 2"},
+{t:"mc",ti:"Doppelrolle",q:"Die beliebte Beisitzerin soll gleichzeitig Kassenprüferin werden – „Sie kennt die Kasse doch eh am besten!“",o:["Super Idee","Geht nicht – Kassenprüfer dürfen nicht Mitglied des Vorstands sein","Geht, wenn sie verspricht, streng zu sein","Geht nur bei kleinen Ortsverbänden"],a:1,e:"Prüfen und Geprüft-Werden passen nicht zusammen.",s:"§ 73 Abs. 4"},
+{t:"mc",ti:"Tante Resi hat einen Vorschlag",q:"Tante Resi, Gastmitglied aus dem Nachbarort, schlägt ihren Neffen als Beisitzer vor und will dann mitwählen.",o:["Beides erlaubt","Vorschlagen darf sie, mitwählen nicht","Weder noch","Nur mitwählen"],a:1,e:"Gastmitglieder haben Rede-, Antrags- und Vorschlagsrecht, aber kein Stimmrecht.",s:"§ 6 Abs. 8"},
+{t:"mc",ti:"Applaus, Applaus",q:"Nach der Rede des einzigen Kandidaten für den Ortsvorsitz ruft jemand: „Wählen wir ihn per Akklamation!“",o:["Gute Stimmung nutzen","Nein – Einzelabstimmung, geheim, absolute Mehrheit","Ja, bei nur einem Kandidaten","Ja, wenn der Applaus lang genug ist"],a:1,e:"Auch bei nur einem Bewerber wird geheim gewählt.",s:"§ 54 Abs. 1; § 55 Abs. 4"},
 {b:1,ti:"Die Lokalzeitung ist da",q:"Eure Pressearbeit hat gewirkt: Ein Redakteur berichtet über die Versammlung.",pts:3},
 {b:1,ti:"Grußwort",q:"Eure Landtagsabgeordnete kommt vorbei und berichtet aus dem Landtag – ihr hattet früh eingeladen.",pts:2},
 {b:1,ti:"Neue Gesichter",q:"Zwei eingeladene Gäste aus dem Sportverein unterschreiben noch am Abend einen Aufnahmeantrag.",pts:4},
 {b:1,ti:"Gut vorbereitet",q:"Die BWK-Geschäftsstelle hat Stimmzettelblock und Zählbögen rechtzeitig geliefert.",jok:1},
-{b:1,ti:"Wahlblenden vergessen",q:"Ihr improvisiert mit Aktenordnern, damit trotzdem geheim gewählt werden kann. Das kostet Zeit.",pts:-2}
+{b:1,ti:"Leo findet den Kuli",q:"Der Schriftführer sucht verzweifelt seinen Lieblingskugelschreiber. Leo findet ihn unter dem Stammtisch.",jok:1},
+{b:1,ti:"Blasmusik!",q:"Die Ortskapelle spielt spontan einen Marsch, während der Wahlausschuss zählt. Die Stimmung ist bestens.",pts:2},
+{b:1,ti:"Selfie mit Folgen",q:"Das Gruppenfoto mit dem neuen Vorstand geht im Ort durch alle WhatsApp-Gruppen.",pts:3},
+{b:1,ti:"Wahlblenden vergessen",q:"Ihr improvisiert mit Aktenordnern, damit trotzdem geheim gewählt werden kann. Das kostet Zeit.",pts:-2},
+{b:1,ti:"Falsche Folie",q:"Der Beamer zeigt statt der Wahlvorschläge das Urlaubsfoto vom Ortsvorsitzenden in Badehose. Großes Gelächter, kurze Pause.",pts:-1},
+{b:1,ti:"Leberkäs alle",q:"Die Leberkässemmeln sind schon vor TOP 2 aus. Die Aussprache zu den Berichten wird … lebhaft.",pts:-2}
 ];
+
+const MANE=Array.from({length:14},(_,i)=>{const a=i/14*Math.PI*2;return `<circle cx="${(50+38*Math.cos(a)).toFixed(1)}" cy="${(52+38*Math.sin(a)).toFixed(1)}" r="11"/>`}).join("");
+function leo(m){
+  const eyes=m==="sad"?'<path d="M37 47q4 3 8 0M55 47q4 3 8 0" stroke="#3b2414" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M36 41l8 2M64 41l-8 2" stroke="#3b2414" stroke-width="2" stroke-linecap="round"/>'
+   :m==="wow"?'<circle cx="41" cy="46" r="4.5" fill="#3b2414"/><circle cx="59" cy="46" r="4.5" fill="#3b2414"/><circle cx="42.5" cy="44.5" r="1.5" fill="#fff"/><circle cx="60.5" cy="44.5" r="1.5" fill="#fff"/>'
+   :'<path d="M37 47q4-5 8 0M55 47q4-5 8 0" stroke="#3b2414" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+  const mouth=m==="sad"?'<path d="M44 70q6-5 12 0" stroke="#3b2414" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+   :m==="wow"?'<ellipse cx="50" cy="69" rx="4" ry="5" fill="#7a3b1c"/>'
+   :'<path d="M42 66q8 9 16 0" stroke="#3b2414" stroke-width="2.4" fill="#e9776a" stroke-linecap="round"/>';
+  return `<svg viewBox="0 0 100 104" aria-hidden="true"><g fill="#d98a26">${MANE}</g><circle cx="50" cy="52" r="34" fill="#e8a33c"/><circle cx="30" cy="30" r="9" fill="#f6d58e"/><circle cx="70" cy="30" r="9" fill="#f6d58e"/><circle cx="30" cy="30" r="4.5" fill="#d98a26"/><circle cx="70" cy="30" r="4.5" fill="#d98a26"/><circle cx="50" cy="54" r="26" fill="#f6d58e"/><ellipse cx="50" cy="63" rx="14" ry="10" fill="#fff3d6"/>${eyes}<circle cx="34" cy="58" r="4" fill="#f2a08f" opacity=".7"/><circle cx="66" cy="58" r="4" fill="#f2a08f" opacity=".7"/><path d="M45 57h10l-5 5z" fill="#7a3b1c" stroke="#7a3b1c" stroke-width="2" stroke-linejoin="round"/>${mouth}<path d="M38 22q12-12 24 0l-3 6h-18z" fill="#0a5aa8"/><path d="M38 22q12-12 24 0" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/></svg>`}
+const SAY={start:["Servus! Ich bin Leo. Würfelt los – ich passe auf die Satzung auf.","Auf geht’s! Erst die Einladung, dann die Gaudi."],ok:["Sauber! Genau so steht’s in der Satzung.","Bravo! Das hätte die Geschäftsstelle nicht besser gewusst.","Richtig! Ich bin stolz auf euch.","Paragraphenreiter-Niveau!"],bad:["Oje … das kostet Satzungstreue. Nachlesen hilft!","Mist! Aber aus Fehlern lernt man – steht unten erklärt.","Hmm, das würde eine Anfechtung geben. Weiter geht’s!"],gate:["Meilenstein geschafft! Der Weg ist für alle frei.","Brüllend gut! Nächster Abschnitt der Tagesordnung."],gateHere:["Halt! Hier ist ein Meilenstein. Den müsst ihr zuerst lösen.","Pflichtstopp! Ohne diesen Schritt gibt’s keine ordentliche Versammlung."],joker:["Ring, ring – die Geschäftsstelle ist dran!"],roll:["Würfeln, bitte!","Wer ist dran? Genau, du!","Auf, auf – die Tagesordnung wartet."]};
+const say=(k,mood)=>{const a=SAY[k];$("leoSay").textContent=a[Math.random()*a.length|0];const s=$("leoSide");s.innerHTML=leo(mood||"happy");const v=s.firstChild;v.classList.add(mood==="sad"?"sad":"bounce")};
 
 const HEART='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.8 8.2 3 4.5 6.6 4.5c2.1 0 3.9 1.2 5.4 3 1.5-1.8 3.3-3 5.4-3 3.6 0 5.8 3.7 4.2 7.3C19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>';
 const $=id=>document.getElementById(id);
-const KEY="ohv-wahlleiter-v1";
-let S=null,busy=false;
+const KEY="ohv-wahlleiter-v2";
+let S=null,busy=false,lostFx=false,snd=true;
+try{snd=localStorage.getItem("ohv-snd")!=="0"}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const log=t=>{S.log.unshift(t);if(S.log.length>40)S.log.pop()};
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Klang
+let AC=null;
+function ac(){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}catch(e){}}
+function tone(f,t0,d,type,vol){if(!snd||!AC)return;try{const o=AC.createOscillator(),g=AC.createGain();o.type=type||"sine";o.frequency.value=f;g.gain.setValueAtTime(vol||.12,AC.currentTime+t0);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+t0+d);o.connect(g).connect(AC.destination);o.start(AC.currentTime+t0);o.stop(AC.currentTime+t0+d+.02)}catch(e){}}
+const SFX={roll:()=>{for(let i=0;i<6;i++)tone(180+Math.random()*120,i*.07,.05,"square",.05)},step:()=>tone(520,0,.07,"triangle",.06),ok:()=>{tone(660,0,.12);tone(880,.1,.18)},bad:()=>{tone(220,0,.18,"sawtooth",.08);tone(160,.15,.3,"sawtooth",.08)},gate:()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.12,.25,"triangle",.12)),win:()=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.15,.3,"triangle",.12)),bonus:()=>{tone(784,0,.1);tone(988,.08,.15)}};
+
+// Konfetti
+const fx=$("fx"),cx=fx.getContext("2d");let parts=[],raf=0;
+function burst(n,x,y){if(RM)return;fx.width=innerWidth;fx.height=innerHeight;const cols=["#0a5aa8","#ffffff","#7fb8ee","#e8a33c","#c62e2e"];
+  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=4+Math.random()*8;parts.push({x:x??innerWidth/2,y:y??innerHeight/3,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5,r:Math.random()*6,w:5+Math.random()*6,c:cols[i%5],l:90+Math.random()*50,s:Math.random()*.3-.15})}
+  if(!raf)raf=requestAnimationFrame(tick)}
+function tick(){cx.clearRect(0,0,fx.width,fx.height);parts=parts.filter(p=>--p.l>0);parts.forEach(p=>{p.vy+=.25;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.s;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.strokeStyle="rgba(0,0,0,.15)";cx.fillRect(-p.w/2,-p.w/4,p.w,p.w/2);cx.strokeRect(-p.w/2,-p.w/4,p.w,p.w/2);cx.restore()});raf=parts.length?requestAnimationFrame(tick):(cx.clearRect(0,0,fx.width,fx.height),0)}
+function toast(txt){const t=$("toast");t.innerHTML=leo("wow")+`<span>${txt}</span>`;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2600)}
+function floatPts(n){if(!n)return;const e=document.createElement("span");e.className="float";e.style.color=n>0?"var(--ok)":"var(--red)";e.textContent=(n>0?"+":"")+n;$("statCard").appendChild(e);setTimeout(()=>e.remove(),1300)}
+function shake(el){el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake")}
 
 function pos(i){const r=Math.floor(i/8),c=r%2?7-i%8:i%8;return [r+1,c+1]}
 function renderBoard(){
   $("board").innerHTML=LAY.map((k,i)=>{const [r,c]=pos(i),ph=PH[phaseOf(i)],gi=GATES.findIndex(g=>g.at===i);
-    const ic={S:"Start",q:"?",t:"§",e:"!",j:"☎",g:"✓",Z:"★"}[k],lb={S:"Start",q:"Quiz",t:"Aufgabe",e:"Ereignis",j:"Joker",Z:"Ziel"}[k]||GATES[gi].n;
-    const open=gi>=0&&S&&S.open[gi];
-    return `<div class="f ${k.toLowerCase()==="s"?"s":k==="Z"?"z":k} ${open?"open":""}" style="grid-area:${r}/${c};--pc:var(${ph[1]})" id="f${i}" title="${ph[0]} – ${lb}"><span class="n">${i}</span><span class="ic">${k==="S"?"▶":ic}</span><span class="lb">${lb}</span><div class="pawns" id="p${i}"></div></div>`}).join("");
+    const ic={S:"▶",q:"?",t:"§",e:"!",j:"☎",g:"✓",Z:"★"}[k],lb={S:"Start",q:"Quiz",t:"Aufgabe",e:"Ereignis",j:"Joker",Z:"Ziel"}[k]||GATES[gi].n;
+    return `<div class="f ${k==="S"?"s":k==="Z"?"z":k}" style="grid-area:${r}/${c};--pc:var(${ph[1]})" id="f${i}" title="${ph[0]} – ${lb}"><span class="n">${i}</span><span class="ic">${ic}</span><span class="lb">${lb}</span><div class="pawns" id="p${i}"></div></div>`}).join("");
   $("legend").innerHTML=Object.values(PH).map(p=>`<span><i style="--pc:var(${p[1]})"></i>${p[0]}</span>`).join("")+`<span><b>?</b> Quiz</span><span><b>§</b> Aufgabe</span><span><b>!</b> Ereignis</span><span><b>☎</b> Joker</span><span><b>✓</b> Meilenstein (Pflichtstopp)</span>`;
 }
-function render(){
+function render(hop){
   if(!S)return;
   document.querySelectorAll(".pawns").forEach(p=>p.innerHTML="");
   document.querySelectorAll(".f.hot").forEach(f=>f.classList.remove("hot"));
-  S.pl.forEach((p,i)=>{$("p"+p.pos).insertAdjacentHTML("beforeend",`<span class="pw ${i===S.cur?"act":""}" style="--c:${p.c}" title="${p.n}">${p.n[0].toUpperCase()}</span>`)});
+  S.pl.forEach((p,i)=>{$("p"+p.pos).insertAdjacentHTML("beforeend",`<span class="pw ${i===S.cur?"act":""} ${hop&&i===S.cur?"hop":""}" style="--c:${p.c}" title="${p.n}">${p.n[0].toUpperCase()}</span>`)});
   GATES.forEach((g,i)=>$("f"+g.at).classList.toggle("open",S.open[i]));
   const p=S.pl[S.cur];$("f"+p.pos).classList.add("hot");
-  $("who").textContent=p.n;$("who").style.color=p.c;
-  $("hearts").innerHTML=Array.from({length:S.max},(_,i)=>`<span style="color:${i<S.hearts?"var(--red)":"var(--line)"}">${HEART}</span>`).join("");
+  $("who").textContent=p.n;$("who").style.color=p.c;$("whoRole").textContent=ROLES[p.r].n+" · „"+ROLES[p.r].a+"“";
+  $("hearts").innerHTML=Array.from({length:S.max},(_,i)=>`<span class="${lostFx&&i===S.hearts?"lost":""}" style="color:${i<S.hearts?"var(--red)":"var(--line)"}">${HEART}</span>`).join("");lostFx=false;
   $("pts").textContent=S.pts;$("jok").textContent=S.jok+" × Geschäftsstelle";
+  $("team").innerHTML=S.pl.map((q,i)=>`<li class="${i===S.cur?"cur":""}"><span class="pw" style="--c:${q.c}">${q.n[0].toUpperCase()}</span><b>${q.n} – ${ROLES[q.r].n}${q.done?" ✓":""}</b><span>${ROLES[q.r].d}${q.r===0?` Noch ${S.wl}×.`:""}</span></li>`).join("");
   $("ms").innerHTML=GATES.map((g,i)=>`<li class="${S.open[i]?"ok":""}"><i></i>${g.n}</li>`).join("");
   $("log").innerHTML=S.log.map(l=>`<li>${l}</li>`).join("");
   const gi=GATES.findIndex(g=>g.at===p.pos);
   $("rollBtn").textContent=gi>=0&&!S.open[gi]?"Meilenstein angehen":"Würfeln";
   $("rollBtn").disabled=busy||S.over;
+  $("sndBtn").textContent="Ton: "+(snd?"an":"aus");
 }
 function showDie(n){const on={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]}[n]||[];[...$("die").children].forEach((b,i)=>b.style.visibility=on.includes(i)?"visible":"hidden")}
+async function rollDie(){const d=$("die");d.classList.remove("roll");void d.offsetWidth;d.classList.add("roll");SFX.roll();for(let k=0;k<8;k++){showDie(1+(Math.random()*6|0));await sleep(80)}const v=1+(Math.random()*6|0);showDie(v);return v}
 
 async function turn(){
-  if(busy||S.over)return;busy=true;render();
+  ac();if(busy||S.over)return;busy=true;render();
   const p=S.pl[S.cur],gi=GATES.findIndex(g=>g.at===p.pos);
   if(gi>=0&&!S.open[gi]){return gateCard(gi)}
-  const d=1+(Math.random()*6|0);$("die").classList.remove("roll");void $("die").offsetWidth;$("die").classList.add("roll");
-  for(let k=0;k<6;k++){showDie(1+(Math.random()*6|0));await sleep(70)}showDie(d);
+  let d=await rollDie();
+  if(p.r===5){d=await new Promise(res=>{open(`<span class="chip">Ortsgeschäftsführer/in · Gut organisiert</span><h3>Eine ${d} gewürfelt</h3><p class="q">Willst du ziehen oder einmal neu würfeln?</p><div class="acts"><button class="ghost" id="re">Neu würfeln</button><button class="btn" id="go">${d} Felder ziehen</button></div>`);
+    $("go").onclick=()=>{close();res(d)};$("re").onclick=async()=>{ac();close();const n=await rollDie();log(`${p.n} würfelt dank guter Organisation neu.`);res(n)}})}
   log(`${p.n} würfelt eine ${d}.`);
-  for(let s=0;s<d&&p.pos<39;s++){p.pos++;render();await sleep(230);const g=GATES.findIndex(x=>x.at===p.pos);if(g>=0&&!S.open[g])break}
-  land(p);
+  for(let s=0;s<d&&p.pos<39;s++){p.pos++;render(true);SFX.step();await sleep(260);const g=GATES.findIndex(x=>x.at===p.pos);if(g>=0&&!S.open[g]){say("gateHere","wow");break}}
+  const f=$("f"+p.pos);f.classList.remove("land");void f.offsetWidth;f.classList.add("land");
+  await sleep(250);land(p);
 }
 function land(p){
   const k=LAY[p.pos],ph=phaseOf(p.pos);
-  if(k==="Z"){p.done=true;log(`${p.n} hat das Ziel erreicht.`);return finishTurn()}
+  if(k==="Z"){p.done=true;log(`${p.n} hat das Ziel erreicht.`);burst(80);SFX.gate();toast(`${p.n} ist im Ziel!`);return finishTurn()}
   if(k==="g"){const gi=GATES.findIndex(g=>g.at===p.pos);if(!S.open[gi])return gateCard(gi);return finishTurn()}
-  if(k==="j"){S.jok++;log(`${p.n}: Die Geschäftsstelle ist erreichbar – ein Joker mehr.`);return info("Geschäftsstelle erreichbar","Ihr habt die Durchwahl eurer Bezirks- bzw. BWK-Geschäftsstelle parat. Das Team erhält einen Joker: Er streicht bei einer Frage zwei falsche Antworten.","Joker",finishTurn)}
-  if(k==="e"){const e=draw("EV",EV.length);const ev=EV[e];if(ev.b){S.pts+=ev.pts||0;S.jok+=ev.jok||0;log(`Ereignis: ${ev.ti}`);return info(ev.ti,ev.q+(ev.pts?` (${ev.pts>0?"+":""}${ev.pts} Punkte)`:"")+(ev.jok?" (+1 Joker)":""),"Ereignis",finishTurn)}
-    return card({t:ev.t,q:ev.q,o:ev.o,a:ev.a,e:ev.e,s:ev.s,ti:ev.ti,chip:"Ereigniskarte",pts:2})}
+  if(k==="j"){const n=p.r===4?2:1;S.jok+=n;log(`${p.n}: Die Geschäftsstelle ist erreichbar – ${n} Joker mehr.`);SFX.bonus();say("joker","wow");return info("Geschäftsstelle erreichbar",`Ihr habt die Durchwahl eurer Bezirks- bzw. BWK-Geschäftsstelle parat. Das Team erhält ${n===2?"zwei Joker (Digitalbeauftragte/r: Guter Draht!)":"einen Joker"}. Ein Joker streicht bei einer Frage zwei falsche Antworten.`,"Joker",finishTurn,"wow")}
+  if(k==="e"){const ev=EV[draw("EV",EV.length)];
+    if(ev.b){let pts=ev.pts||0,note="";if(p.r===3){if(pts>0){pts*=2;note=" Schatzmeister/in: doppelt verbucht!"}else if(pts<0){pts=0;note=" Schatzmeister/in: Kasse stimmt – kein Verlust!"}}
+      S.pts+=pts;S.jok+=ev.jok||0;log(`Ereignis: ${ev.ti}`);
+      const good=pts>0||ev.jok;if(good){SFX.bonus();burst(40)}else if(pts<0){SFX.bad();shake($("frame"))}
+      floatPts(pts);render();
+      return info(ev.ti,ev.q+(pts?` (${pts>0?"+":""}${pts} Punkte)`:"")+(ev.jok?" (+1 Joker)":"")+note,"Ereignis",finishTurn,good||!ev.pts?"happy":"sad")}
+    return card({t:ev.t,q:ev.q,o:ev.o,a:ev.a,e:ev.e,s:ev.s,ti:ev.ti,chip:"Ereigniskarte",pts:2,ph})}
   const pool=C.map((c,i)=>i).filter(i=>C[i][0]===ph),want=k==="t"?pool.filter(i=>C[i][1]!=="mc"):pool.filter(i=>C[i][1]==="mc");
-  const list=want.length?want:pool,ix=pick("C"+ph+k,list),c=C[ix];
-  card({t:c[1],q:c[2],o:c[3],a:c[4],e:c[5],s:c[6],chip:(k==="t"?"Aufgabe · ":"Quiz · ")+PH[ph][0],pts:k==="t"?3:2});
+  const list=want.length?want:pool,c=C[pick("C"+ph+k,list)];
+  card({t:c[1],q:c[2],o:c[3],a:c[4],e:c[5],s:c[6],chip:(k==="t"?"Aufgabe · ":"Quiz · ")+PH[ph][0],pts:k==="t"?(p.r===1?6:3):2,dbl:k==="t"&&p.r===1,ph});
 }
 function draw(key,n){return pick(key,[...Array(n).keys()])}
 function pick(key,list){S.used[key]=S.used[key]||[];let free=list.filter(i=>!S.used[key].includes(i));if(!free.length){S.used[key]=[];free=list}const i=free[Math.random()*free.length|0];S.used[key].push(i);return i}
-function gateCard(gi){const ix=draw("G"+gi,G[gi].length),c=G[gi][ix];card({t:c[0],q:c[1],o:c[2],a:c[3],e:c[4],s:c[5],chip:"Meilenstein: "+GATES[gi].n,gate:gi,pts:5,tc:"var(--deep)"})}
+function gateCard(gi){const c=G[gi][draw("G"+gi,G[gi].length)];say("gateHere","wow");card({t:c[0],q:c[1],o:c[2],a:c[3],e:c[4],s:c[5],chip:"Meilenstein: "+GATES[gi].n,gate:gi,pts:5,tc:"var(--deep)",ph:phaseOf(GATES[gi].at)})}
 
-function open(html,tc){$("dlg").style.setProperty("--tc",tc||"var(--blue)");$("dlg").innerHTML=html;$("ov").classList.remove("hidden");const f=$("dlg").querySelector("button,input");f&&f.focus()}
+function open(html,tc){const d=$("dlg");d.style.setProperty("--tc",tc||"var(--blue)");d.innerHTML=html;d.style.animation="none";void d.offsetWidth;d.style.animation="";$("ov").classList.remove("hidden");const f=d.querySelector("button,input");f&&f.focus()}
 function close(){$("ov").classList.add("hidden")}
-function info(ti,txt,chip,next){open(`<span class="chip">${chip}</span><h3>${ti}</h3><p class="q">${txt}</p><div class="acts"><button class="btn" id="go">Weiter</button></div>`);$("go").onclick=()=>{close();next()}}
+function info(ti,txt,chip,next,mood){open(`<span class="chip">${chip}</span><h3>${ti}</h3><div class="fb" style="margin:0 0 4px">${leo(mood||"happy")}<p class="q" style="margin:0">${txt}</p></div><div class="acts"><button class="btn" id="go">Weiter</button></div>`);$("go").onclick=()=>{ac();close();next()}}
 
 function card(c){
   const opts=c.t==="order"?shuffle(c.o.map((t,i)=>({t,i}))):c.o.map((t,i)=>({t,i}));
-  const multi=c.t==="multi";let sel=[],seq=[];
-  open(`<span class="chip">${c.chip}</span><h3>${c.ti||(c.t==="order"?"Reihenfolge":c.t==="multi"?"Mehrfachauswahl":"Frage")}</h3><p class="q">${c.q}</p>
+  const multi=c.t==="multi",p=S.pl[S.cur];let sel=[],seq=[];
+  const strike=c.ph==="N"&&p.r===2&&c.t!=="order";
+  const notes=[];if(strike)notes.push("Vorsitz Wahlausschuss: Nachgezählt – eine falsche Antwort ist schon gestrichen.");if(c.dbl)notes.push("Schriftführer/in: Alles im Protokoll – doppelte Punkte!");if(c.gate!=null&&S.wl>0&&S.pl.some(q=>q.r===0))notes.push(`Wahlleiter/in im Team: Ein Fehler hier kostet kein Herz (noch ${S.wl}×).`);
+  open(`<span class="chip">${c.chip}</span><h3>${c.ti||(c.t==="order"?"Reihenfolge":c.t==="multi"?"Mehrfachauswahl":"Frage")}</h3>${notes.map(n=>`<p class="note">${n}</p>`).join("")}<p class="q">${c.q}</p>
    ${c.t==="order"?'<div class="seq" id="seq"></div>':""}<div class="opts" id="opts">${opts.map(o=>`<button class="opt" data-i="${o.i}">${c.t==="mc"?"":`<span class="k">${multi?"":"+"}</span>`}<span>${o.t}</span></button>`).join("")}</div>
    <div id="fb"></div><div class="acts" id="acts">${c.t!=="order"&&S.jok>0?'<button class="ghost" id="jk">Joker: Geschäftsstelle anrufen</button>':""}${c.t==="order"?'<button class="ghost" id="rs">Zurücksetzen</button>':""}${c.t!=="mc"?'<button class="btn" id="ck" disabled>Prüfen</button>':""}</div>`,c.tc);
-  const btns=[...$("opts").children];
+  const btns=[...$("opts").children],right=multi?c.a:[c.a];
+  const strikeWrong=n=>{shuffle(btns.filter(b=>!right.includes(+b.dataset.i)&&!b.disabled)).slice(0,n).forEach(b=>{b.disabled=true;b.classList.add("gone");b.classList.remove("sel");sel=sel.filter(i=>i!==+b.dataset.i)})};
+  if(strike)strikeWrong(1);
   const upd=()=>{if($("ck"))$("ck").disabled=c.t==="order"?seq.length<c.o.length:sel.length===0};
-  btns.forEach(b=>b.onclick=()=>{const i=+b.dataset.i;
+  btns.forEach(b=>b.onclick=()=>{ac();const i=+b.dataset.i;
     if(c.t==="mc")return finish(i===c.a,[i]);
     if(multi){sel=sel.includes(i)?sel.filter(x=>x!==i):[...sel,i];b.classList.toggle("sel");b.querySelector(".k").textContent=sel.includes(i)?"✓":""}
     else{seq.push(i);b.disabled=true;b.classList.add("gone");$("seq").innerHTML=seq.map((s,n)=>`<div class="opt sel"><span class="k">${n+1}</span><span>${c.o[s]}</span></div>`).join("")}
-    upd()});
+    SFX.step();upd()});
   if($("rs"))$("rs").onclick=()=>{seq=[];$("seq").innerHTML="";btns.forEach(b=>{b.disabled=false;b.classList.remove("gone")});upd()};
-  if($("jk"))$("jk").onclick=()=>{S.jok--;const right=multi?c.a:[c.a];let wrong=shuffle(btns.filter(b=>!right.includes(+b.dataset.i)&&!b.disabled)).slice(0,2);wrong.forEach(b=>{b.disabled=true;b.classList.add("gone");b.classList.remove("sel")});sel=sel.filter(i=>right.includes(i)||!wrong.some(b=>+b.dataset.i===i));$("jk").remove();log("Joker eingesetzt: Anruf bei der Geschäftsstelle.");render();upd()};
-  if($("ck"))$("ck").onclick=()=>{if(multi){const ok=sel.length===c.a.length&&sel.every(i=>c.a.includes(i));finish(ok,sel)}else finish(seq.every((s,n)=>s===n),seq)};
+  if($("jk"))$("jk").onclick=()=>{ac();S.jok--;strikeWrong(2);$("jk").remove();log("Joker eingesetzt: Anruf bei der Geschäftsstelle.");SFX.bonus();say("joker","wow");render();upd()};
+  if($("ck"))$("ck").onclick=()=>{ac();if(multi){const ok=sel.length===c.a.length&&sel.every(i=>c.a.includes(i));finish(ok,sel)}else finish(seq.every((s,n)=>s===n),seq)};
   function finish(ok,chosen){
-    btns.forEach(b=>{const i=+b.dataset.i;b.disabled=true;if(c.t==="mc"||multi){const right=multi?c.a.includes(i):i===c.a;if(right)b.classList.add("right");else if(chosen.includes(i))b.classList.add("wrong")}});
+    btns.forEach(b=>{const i=+b.dataset.i;b.disabled=true;if(c.t!=="order"){if(right.includes(i))b.classList.add("right");else if(chosen.includes(i))b.classList.add("wrong")}});
     if(c.t==="order")$("seq").innerHTML=c.o.map((t,n)=>`<div class="opt ${seq[n]===n?"right":"wrong"}"><span class="k">${n+1}</span><span>${t}</span></div>`).join("");
-    const p=S.pl[S.cur];
-    if(ok){S.pts+=c.pts;if(c.gate!=null){S.open[c.gate]=true;log(`Meilenstein erreicht: ${GATES[c.gate].n}.`)}else log(`${p.n} löst die Karte richtig (+${c.pts}).`)}
-    else{S.hearts--;S.miss.push({q:c.q,e:c.e,s:c.s,r:c.t==="order"?c.o.join(" → "):multi?c.a.map(i=>c.o[i]).join("; "):c.o[c.a]});log(`${p.n}: Fehler – ein Herz Satzungstreue weniger.`)}
-    $("fb").innerHTML=`<div class="fb" style="border-left:5px solid ${ok?"var(--ok)":"var(--red)"}"><strong style="color:${ok?"var(--ok)":"var(--red)"}">${ok?(c.gate!=null?"Meilenstein geschafft!":"Richtig!"):"Leider nicht korrekt."}</strong>${c.t==="order"&&!ok?"Richtige Reihenfolge siehe oben. ":""}${c.e}<span class="src">Grundlage: ${c.s}</span></div>`;
+    let extra="";
+    if(ok){S.pts+=c.pts;floatPts(c.pts);
+      if(c.gate!=null){S.open[c.gate]=true;log(`Meilenstein erreicht: ${GATES[c.gate].n}.`);SFX.gate();burst(140);toast(GATES[c.gate].n+"!");say("gate","wow")}
+      else{log(`${p.n} löst die Karte richtig (+${c.pts}).`);SFX.ok();const r=$("dlg").getBoundingClientRect();burst(45,r.left+r.width/2,r.top+60);say("ok","happy")}}
+    else{
+      S.miss.push({q:c.q,e:c.e,s:c.s,r:c.t==="order"?c.o.join(" → "):multi?c.a.map(i=>c.o[i]).join("; "):c.o[c.a]});
+      if(c.gate!=null&&S.wl>0&&S.pl.some(q=>q.r===0)){S.wl--;extra=`<p class="note" style="margin:10px 0 0">„Ruhe im Saal!“ – die Wahlleitung rettet die Lage: kein Herz verloren. Versucht den Meilenstein im nächsten Zug erneut.</p>`;log("Wahlleitung verhindert den Herzverlust.");SFX.bonus()}
+      else{S.hearts--;lostFx=true;log(`${p.n}: Fehler – ein Herz Satzungstreue weniger.`)}
+      SFX.bad();shake($("dlg"));shake($("frame"));say("bad","sad")}
+    $("fb").innerHTML=`<div class="fb" style="border-left:5px solid ${ok?"var(--ok)":"var(--red)"}">${leo(ok?(c.gate!=null?"wow":"happy"):"sad")}<div><strong style="color:${ok?"var(--ok)":"var(--red)"}">${ok?(c.gate!=null?"Meilenstein geschafft!":"Richtig!"):"Leider nicht korrekt."}</strong>${c.t==="order"&&!ok?"Richtige Reihenfolge siehe oben. ":""}${c.e}<span class="src">Grundlage: ${c.s}</span></div></div>${extra}`;
     $("acts").innerHTML='<button class="btn" id="go">Weiter</button>';$("go").focus();
-    $("go").onclick=()=>{close();finishTurn()};render();save();
+    $("go").onclick=()=>{ac();close();finishTurn()};render();save();
   }
 }
 function finishTurn(){
   if(S.hearts<=0){S.over=true;busy=false;save();return end(false)}
   if(S.pl.every(p=>p.done)){S.over=true;busy=false;save();return end(true)}
   let n=S.cur;do{n=(n+1)%S.pl.length}while(S.pl[n].done);S.cur=n;busy=false;render();save();
+  const p=S.pl[n],gi=GATES.findIndex(g=>g.at===p.pos);if(gi>=0&&!S.open[gi])say("gateHere","wow");else say("roll","happy");
 }
 function end(win){
+  const miss=S.miss.filter((m,i,a)=>a.findIndex(x=>x.q===m.q)===i);
   const st=win?(S.hearts/S.max>=.75?3:S.hearts/S.max>=.4?2:1):0;
-  open(`<span class="chip">Niederschrift der Spielrunde</span><h3>${win?"Die Ortshauptversammlung ist gelungen!":"Wahlanfechtung erfolgreich"}</h3>
+  if(win){SFX.win();[0,500,1000,1600].forEach((t,i)=>setTimeout(()=>burst(120,innerWidth*(.2+.2*i),innerHeight*.3),t))}else SFX.bad();
+  open(`<div class="endLeo">${leo(win?"wow":"sad")}</div><span class="chip">Niederschrift der Spielrunde</span><h3>${win?"Die Ortshauptversammlung ist gelungen!":"Wahlanfechtung erfolgreich"}</h3>
    ${win?`<div class="stars" aria-label="${st} von 3 Sternen">${"★".repeat(st)}${"☆".repeat(3-st)}</div>`:""}
-   <p class="q">${win?`Alle Figuren sind im Ziel. Ihr habt ${S.pts} Punkte gesammelt und ${S.hearts} von ${S.max} Herzen Satzungstreue bewahrt.`:"Die Satzungstreue ist aufgebraucht – der übergeordnete Verband hebt die Wahlen auf, die Versammlung muss wiederholt werden. Nächstes Mal klappt es!"}</p>
-   ${S.miss.length?`<h3 style="font-size:19px;margin-top:6px">Zum Nachlesen (${S.miss.length})</h3><ol class="miss">${S.miss.map(m=>`<li><b>${m.q}</b><br>Richtig: ${m.r}<br><span class="src">${m.e} – ${m.s}</span></li>`).join("")}</ol>`:"<p>Fehlerfrei – ihr seid bereit für den Wahlkorridor.</p>"}
+   <p class="q">${win?`Alle Figuren sind im Ziel. Ihr habt ${S.pts} Punkte gesammelt und ${S.hearts} von ${S.max} Herzen Satzungstreue bewahrt. Leo brüllt vor Freude!`:"Die Satzungstreue ist aufgebraucht – der übergeordnete Verband hebt die Wahlen auf, die Versammlung muss wiederholt werden. Leo ist traurig, glaubt aber an euch!"}</p>
+   ${miss.length?`<h3 style="font-size:19px;margin-top:6px">Zum Nachlesen (${miss.length})</h3><ol class="miss">${miss.map(m=>`<li><b>${m.q}</b><br>Richtig: ${m.r}<br><span class="src">${m.e} – ${m.s}</span></li>`).join("")}</ol>`:"<p>Fehlerfrei – ihr seid bereit für den Wahlkorridor.</p>"}
    <div class="acts"><button class="btn" id="again">Neues Spiel</button></div>`,win?"var(--ok)":"var(--red)");
   $("again").onclick=setup;render();
 }
 
 function setup(){
   busy=false;
-  open(`<span class="chip">Neues Spiel</span><h3>Wer leitet mit?</h3>
-  <p class="q">Ihr spielt als Team: Jede Figur muss vom Start bis zur Niederschrift kommen. Falsche Antworten kosten gemeinsame Satzungstreue.</p>
+  open(`<div class="fb" style="margin:0 0 10px">${leo("happy")}<div><span class="chip" style="margin:0 0 6px">Neues Spiel</span><h3 style="margin:0">Wer leitet mit?</h3></div></div>
+  <p class="q">Ihr spielt als Team: Jede Figur muss vom Start bis zur Niederschrift kommen. Falsche Antworten kosten gemeinsame Satzungstreue. Jede Person übernimmt eine Rolle mit eigener Fähigkeit.</p>
   <form class="setup" id="sf"><label for="np">Anzahl Spielerinnen und Spieler</label><select id="np">${[1,2,3,4,5,6].map(n=>`<option ${n===3?"selected":""}>${n}</option>`).join("")}</select>
-  <label>Namen</label><div class="names" id="nm"></div>
+  <label>Namen und Rollen</label><div class="names" id="nm"></div>
   <label for="lv">Schwierigkeit</label><select id="lv"><option value="8">Einsteiger – 8 Herzen, 3 Joker</option><option value="6" selected>Ortsvorsitz – 6 Herzen, 2 Joker</option><option value="4">Geschäftsstelle – 4 Herzen, 1 Joker</option></select>
+  <details><summary>Die Rollen</summary><ul class="roles">${ROLES.map(r=>`<li><b>${r.n}</b> („${r.a}“): ${r.d}</li>`).join("")}</ul></details>
   <details><summary>Spielregeln</summary><ul>
   <li>Reihum würfeln und die eigene Figur vorziehen. Das Feld bestimmt die Karte: <b>?</b> Quiz, <b>§</b> Aufgabe (Mehrfachauswahl oder Reihenfolge), <b>!</b> Ereignis, <b>☎</b> Joker.</li>
   <li>Die Fragen passen zur Phase des Feldes – von der Vorbereitung über Eröffnung, Wahlausschuss und Berichte bis zu Neuwahlen und Abschluss.</li>
@@ -375,15 +506,19 @@ function setup(){
   <li>Beratet euch vor jeder Antwort – das Spiel ist gewonnen, wenn alle Figuren im Ziel sind.</li></ul></details>
   <div class="acts"><button class="btn" type="submit">Versammlung starten</button></div></form>`);
   const names=["Anna","Bernd","Claudia","Dominik","Eva","Franz"];
-  const draw=()=>{const n=+$("np").value,old=[...$("nm").querySelectorAll("input")].map(i=>i.value);$("nm").innerHTML=Array.from({length:n},(_,i)=>`<div><span class="pw" style="--c:${COLORS[i]}"></span><input id="n${i}" value="${old[i]||names[i]}" maxlength="16" aria-label="Name ${i+1}"></div>`).join("")};
-  draw();$("np").onchange=draw;
-  $("sf").onsubmit=e=>{e.preventDefault();const n=+$("np").value,h=+$("lv").value;
-    S={pl:Array.from({length:n},(_,i)=>({n:($("n"+i).value.trim()||names[i]).replace(/[<>&"]/g,""),c:COLORS[i],pos:0,done:false})),cur:0,hearts:h,max:h,jok:h===8?3:h===6?2:1,pts:0,open:GATES.map(()=>false),used:{},miss:[],log:[],over:false};
-    log("Die Ortshauptversammlung wird vorbereitet.");close();renderBoard();render();save()};
+  const fill=()=>{const n=+$("np").value,oldN=[...$("nm").querySelectorAll("input")].map(i=>i.value),oldR=[...$("nm").querySelectorAll("select")].map(s=>s.value);
+    $("nm").innerHTML=Array.from({length:n},(_,i)=>`<div><span class="pw" style="--c:${COLORS[i]}"></span><input id="n${i}" value="${oldN[i]||names[i]}" maxlength="16" aria-label="Name ${i+1}"><select id="r${i}" aria-label="Rolle ${i+1}">${ROLES.map((r,j)=>`<option value="${j}" ${(oldR[i]??i)==j?"selected":""}>${r.n}</option>`).join("")}</select></div>`).join("")};
+  fill();$("np").onchange=fill;
+  $("sf").onsubmit=e=>{e.preventDefault();ac();const n=+$("np").value,h=+$("lv").value;
+    S={pl:Array.from({length:n},(_,i)=>({n:($("n"+i).value.trim()||names[i]).replace(/[<>&"]/g,""),c:COLORS[i],r:+$("r"+i).value,pos:0,done:false})),cur:0,hearts:h,max:h,jok:h===8?3:h===6?2:1,wl:2,pts:0,open:GATES.map(()=>false),used:{},miss:[],log:[],over:false};
+    log("Die Ortshauptversammlung wird vorbereitet.");close();renderBoard();render();save();say("start","happy");burst(60)};
 }
 
 $("rollBtn").onclick=turn;$("newBtn").onclick=setup;
+$("sndBtn").onclick=()=>{ac();snd=!snd;try{localStorage.setItem("ohv-snd",snd?"1":"0")}catch(e){}render();if(snd)SFX.ok()};
+addEventListener("resize",()=>{fx.width=innerWidth;fx.height=innerHeight});
 document.addEventListener("keydown",e=>{if(e.key===" "&&$("ov").classList.contains("hidden")&&S&&!busy&&document.activeElement.tagName!=="INPUT"){e.preventDefault();turn()}});
+$("logoLeo").innerHTML=leo("happy");$("leoSide").innerHTML=leo("happy");
 try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.pl&&!r.over)S=r}catch(e){}
 renderBoard();showDie(1);
 if(S){render()}else{setup()}

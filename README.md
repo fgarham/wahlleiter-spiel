@@ -6,9 +6,10 @@ Ein kooperatives digitales Brettspiel, das mit den Aufgaben des Wahlleiters bei 
 
 ## So wird gespielt
 
-- 1 bis 6 Personen spielen als Team an einem Gerät und würfeln reihum.
+- 1 bis 6 Personen spielen als Team an einem Gerät und würfeln reihum. Löwe Leo moderiert und kommentiert.
+- Jede Person übernimmt eine Rolle mit eigener Fähigkeit: Wahlleiter/in, Schriftführer/in, Vorsitz Wahlausschuss, Schatzmeister/in, Digitalbeauftragte/r oder Ortsgeschäftsführer/in.
 - Das Spielfeld folgt der Tagesordnung in sechs Phasen: Vorbereitung, Eröffnung & Stimmrecht, Wahlausschuss, Berichte & Entlastung, Neuwahlen, Abschluss.
-- Feldarten: **?** Quiz, **§** Aufgabe (Mehrfachauswahl oder Reihenfolge), **!** Ereignis, **☎** Joker.
+- Feldarten: **?** Quiz, **§** Aufgabe (Mehrfachauswahl oder Reihenfolge), **!** Ereignis (mit lustigen Szenarien aus dem Versammlungsalltag), **☎** Joker.
 - **✓ Meilensteine** sind Pflichtstopps: Erst wenn das Team die Meilenstein-Aufgabe löst, ist der Weg für alle frei.
 - Richtige Antworten bringen Punkte, falsche kosten gemeinsame „Satzungstreue“. Ist sie aufgebraucht, gilt die Wahl als angefochten.
 - Gewonnen ist, wenn alle Figuren im Ziel sind. Am Ende zeigt die „Niederschrift der Spielrunde“ alle Fehler mit richtiger Lösung und Fundstelle.
@@ -19,4 +20,4 @@ Leitfaden „Parteiinterne Wahlen 2027 in den CSU-Ortsverbänden“ (Stand Novem
 
 ## Technik
 
-Eine einzige Datei `index.html` (HTML, CSS, JavaScript), ohne Server. Fragen und Antworten stehen im Skript in den Listen `C` (Feldkarten), `G` (Meilensteine) und `EV` (Ereignisse) und lassen sich dort ergänzen. Der Spielstand wird lokal im Browser gespeichert.
+Eine einzige Datei `index.html` (HTML, CSS, JavaScript), ohne Server. Fragen und Antworten stehen im Skript in den Listen `C` (Feldkarten), `G` (Meilensteine) und `EV` (Ereignisse) und lassen sich dort ergänzen. Der Spielstand wird lokal im Browser gespeichert. Soundeffekte lassen sich unter „Ton“ ausschalten. Personen in den Ereigniskarten sind erfunden.
