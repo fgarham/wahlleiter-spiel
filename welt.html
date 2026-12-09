@@ -14947,17 +14947,17 @@ const SPIEL = (() => {
     }
     // Kamera: wie die Grundeinstellung von Wolferlschlag, hinter der Figur am Zug
     const F = S.figuren[S.cur];
-    if (!F) { const f0 = S.felder[0] || [0, 0, 0]; cam.look.set(f0[0], groundAt(f0[0], f0[1]) + 1.6, f0[1]); cam.dist = 16; cam.pitch = 0.56; cam.yaw = f0[2] + Math.PI; }
+    if (!F) { const f0 = S.felder[0] || [0, 0, 0]; cam.look.set(f0[0], groundAt(f0[0], f0[1]) + 1.6, f0[1]); cam.dist = 26; cam.pitch = 0.62; cam.yaw = f0[2] + Math.PI; }
     else if (S.modus === "all") {
       cam.look.lerp(_v.set(0, groundAt(0, 0) + 2, 10), Math.min(1, dt * 2));
       cam.dist = lerp(cam.dist, 230, Math.min(1, dt * 2)); cam.pitch = lerp(cam.pitch, 0.95, Math.min(1, dt * 2));
     } else {
       const D = Fahrzeuge.DATEN[F.key], kd0 = (D.kam && D.kam.d) || 6.5, kh = (D.kam && D.kam.h) || 1;
       cam.look.lerp(_v.set(F.x, groundAt(F.x, F.z) + kh + 0.6, F.z), Math.min(1, dt * 6));
-      if (S.dreh) { cam.dist = lerp(cam.dist, kd0 + 9, Math.min(1, dt * 2)); cam.pitch = lerp(cam.pitch, 0.56, Math.min(1, dt * 2)); }
+      if (S.dreh) { cam.dist = lerp(cam.dist, kd0 + 18, Math.min(1, dt * 2)); cam.pitch = lerp(cam.pitch, 0.62, Math.min(1, dt * 2)); }
       const dyaw = Math.atan2(Math.sin(F.yaw + Math.PI - cam.yaw), Math.cos(F.yaw + Math.PI - cam.yaw));
-      cam.yaw += dyaw * Math.min(1, dt * 2.2); cam.dist = lerp(cam.dist, kd0 + 9, Math.min(1, dt * 2)); cam.pitch = lerp(cam.pitch, 0.56, Math.min(1, dt * 2));
-      if (S.dreh && Math.abs(cam.dist - kd0 - 9) < 0.3 && Math.abs(dyaw) < 0.05) S.dreh = false;
+      cam.yaw += dyaw * Math.min(1, dt * 2.2); cam.dist = lerp(cam.dist, kd0 + 18, Math.min(1, dt * 2)); cam.pitch = lerp(cam.pitch, 0.62, Math.min(1, dt * 2));
+      if (S.dreh && Math.abs(cam.dist - kd0 - 18) < 0.4 && Math.abs(dyaw) < 0.05) S.dreh = false;
     }
     av.x = cam.look.x; av.z = cam.look.z; av.speed = 0;
     const cp = Math.cos(cam.pitch), kx = Math.sin(cam.yaw) * cp, ky = Math.sin(cam.pitch), kz = Math.cos(cam.yaw) * cp;
