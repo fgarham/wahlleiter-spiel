@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Das Wahlleiter-Spiel</title>
+<meta name="claude:search" content="Kooperatives digitales Brettspiel zur Ortshauptversammlung mit Neuwahlen. 1 bis 6 Spieler würfeln reihum über ein Spielfeld von der Vorbereitung bis zur Niederschrift, beantworten Quizfragen, lösen Aufgaben und Ereigniskarten zu Ladungsfrist, Stimmrecht, Wahlausschuss, Auszählung und Stichwahl. Das Team teilt sich Satzungstreue-Herzen, Punkte und Joker. Brettspiel im Stil eines Leiterspiels mit weiß-blauem Rautenrahmen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: freundlich-sachlich, wie ein gut gemachtes Vereins-Lernspiel
+   IDEA: ein gedrucktes Brettspiel, dessen Weg die Tagesordnung ist
+   PICTURE: das Spielbrett selbst, gerahmt von weiß-blauen Rauten
+   COLOUR+TYPE: Himmelblau-Weiß mit tiefem Blau, Rot nur für Herzen/Fehler; Bitter + Source Sans 3
+   LAYOUT: Brett links groß, Team-Tafel rechts; unter 900px gestapelt */
+:root{color-scheme:light dark;--bg:light-dark(#eef4fa,#0c1622);--paper:light-dark(#ffffff,#132233);--ink:light-dark(#0d1f33,#e6eef7);--mute:light-dark(#4d6178,#9fb2c7);--blue:light-dark(#0a5aa8,#5aa9f0);--deep:light-dark(#08355f,#cfe4fb);--sky:light-dark(#d6e8f8,#1c3550);--line:light-dark(#c4d5e6,#29435f);--red:light-dark(#c62e2e,#ff7b70);--ok:light-dark(#1d7a4a,#5fd19a);--p1:light-dark(#e3effa,#16314d);--p2:light-dark(#fff3da,#3a2f17);--p3:light-dark(#e9e6fb,#2a2650);--p4:light-dark(#fde6e3,#41201f);--p5:light-dark(#e0f4ee,#173a31);--p6:light-dark(#f0ede6,#2f2c27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Bitter,Georgia,serif;line-height:1.1;margin:0;text-wrap:balance}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:10px 16px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn{background:var(--blue);color:light-dark(#fff,#08192b);font-weight:700}.btn:disabled{opacity:.45;cursor:default}
+.ghost{background:transparent;color:var(--blue);border:2px solid var(--blue);font-weight:600}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:18px max(4vw,16px) 10px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+.top h1{font-size:clamp(26px,3.4vw,40px);color:var(--deep)}
+.top p{margin:0;color:var(--mute);max-width:60ch}
+</style>
+<header class="top">
+  <h1>Das Wahlleiter-Spiel</h1>
+  <p>Gemeinsam durch die Ortshauptversammlung 2027: von der Einladung bis zur Niederschrift.</p>
+</header>
+
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;padding:0 max(4vw,16px) 32px;max-width:1400px;margin:0 auto}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.frame{padding:12px;border-radius:18px;background:repeating-conic-gradient(from 45deg,var(--blue) 0 25%,var(--paper) 0 50%) 0 0/22px 22px}
+.boardIn{background:var(--paper);border-radius:10px;padding:clamp(6px,1.2vw,14px)}
+.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(5,auto);gap:clamp(4px,.8vw,8px)}
+.f{position:relative;aspect-ratio:1/1;border-radius:10px;background:var(--pc);border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px;text-align:center}
+.f .n{position:absolute;top:3px;left:6px;font-size:11px;color:var(--mute)}
+.f .ic{width:clamp(22px,3.2vw,36px);height:clamp(22px,3.2vw,36px);border-radius:50%;display:grid;place-items:center;font:800 clamp(13px,1.8vw,20px) Bitter,serif;background:var(--paper);color:var(--deep);border:2px solid var(--line)}
+.f .lb{font-size:clamp(10px,1vw,12px);line-height:1.15;margin-top:3px;color:var(--mute)}
+.f.g{border-color:var(--deep);border-width:3px}.f.g .ic{background:var(--deep);color:var(--paper);border-color:var(--deep)}
+.f.g.open .ic{background:var(--ok);border-color:var(--ok)}
+.f.z .ic,.f.s .ic{background:var(--blue);color:var(--paper);border-color:var(--blue)}
+.f.e .ic{color:var(--red)}
+.f.hot{box-shadow:0 0 0 3px var(--blue)}
+.pawns{position:absolute;inset:auto 2px 3px 2px;display:flex;flex-wrap:wrap;justify-content:center;gap:1px}
+.pw{width:clamp(13px,1.7vw,20px);height:clamp(13px,1.7vw,20px);border-radius:50%;background:var(--c);color:#fff;font:700 clamp(8px,1vw,11px)/1 "Source Sans 3",sans-serif;display:grid;place-items:center;border:2px solid var(--paper);box-shadow:0 2px 3px rgba(0,0,0,.35);transition:transform .2s}
+.pw.act{transform:scale(1.25)}
+@media(max-width:600px){.f .lb{display:none}.f .n{font-size:9px;top:1px;left:3px}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:14px;height:14px;border-radius:4px;background:var(--pc);border:1px solid var(--line)}
+</style>
+<main class="wrap">
+<section>
+  <div class="frame"><div class="boardIn"><div class="board" id="board"></div></div></div>
+  <div class="legend" id="legend"></div>
+</section>
+
+<style>
+.side{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h2{font-size:20px;margin-bottom:8px;color:var(--deep)}
+.turn{display:flex;align-items:center;gap:12px}
+.turn .who{font:800 22px Bitter,serif}
+.die{width:64px;height:64px;border-radius:14px;background:var(--paper);border:3px solid var(--deep);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:8px;flex:none}
+.die b{width:11px;height:11px;border-radius:50%;background:var(--deep);place-self:center;visibility:hidden}
+.die.roll{animation:sp .5s}@keyframes sp{50%{transform:rotate(180deg) scale(.85)}}
+.stat{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center}
+.hearts{display:flex;flex-wrap:wrap;gap:3px}.hearts svg{width:20px;height:20px}
+.big{font:800 24px Bitter,serif}
+.ms{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px}
+.ms li{display:flex;gap:8px;align-items:center}.ms li i{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);flex:none}
+.ms li.ok i{background:var(--ok);border-color:var(--ok)}.ms li.ok{font-weight:600}
+.log{max-height:170px;overflow:auto;font-size:14px;color:var(--mute);margin:0;padding-left:18px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+</style>
+<aside class="side">
+  <div class="card">
+    <div class="turn"><div class="die" id="die"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+      <div><div style="font-size:13px;color:var(--mute)">Am Zug</div><div class="who" id="who">–</div></div></div>
+    <p id="hint" style="margin:10px 0;color:var(--mute);font-size:15px">Beratet euch als Team – die Person am Zug gibt die Antwort ein.</p>
+    <button class="btn" id="rollBtn" style="width:100%">Würfeln</button>
+  </div>
+  <div class="card">
+    <h2>Team-Tafel</h2>
+    <div class="stat">
+      <span>Satzungstreue</span><span class="hearts" id="hearts"></span>
+      <span>Punkte</span><span class="big" id="pts">0</span>
+      <span>Joker</span><span id="jok" title="Anruf bei der Geschäftsstelle: streicht falsche Antworten">0</span>
+    </div>
+  </div>
+  <div class="card"><h2>Meilensteine</h2><ul class="ms" id="ms"></ul></div>
+  <div class="card"><h2>Protokoll</h2><ol class="log" id="log"></ol>
+    <div class="row" style="margin-top:10px"><button class="ghost" id="newBtn">Neues Spiel</button></div></div>
+</aside>
+</main>
+
+<style>
+footer{padding:0 max(4vw,16px) 28px;color:var(--mute);font-size:13px;max-width:1400px;margin:0 auto}
+.ov{position:fixed;inset:0;background:rgba(5,15,28,.6);display:grid;place-items:center;padding:14px;z-index:10;overflow:auto}
+.dlg{background:var(--paper);color:var(--ink);border-radius:18px;max-width:640px;width:100%;padding:clamp(18px,3vw,28px);box-shadow:0 20px 60px rgba(0,0,0,.4);border-top:10px solid var(--tc,var(--blue));max-height:calc(100vh - 28px);overflow:auto}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--sky);color:var(--deep);margin-bottom:10px}
+.dlg h3{font-size:clamp(20px,2.6vw,26px);margin-bottom:10px}
+.q{font-size:17px;margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;background:var(--bg);color:var(--ink);border:2px solid var(--line);font-weight:600;display:flex;gap:10px;align-items:flex-start}
+.opt.sel{border-color:var(--blue);background:var(--sky)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--paper))}
+.opt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 15%,var(--paper))}
+.opt:disabled{cursor:default}.opt.gone{opacity:.3;text-decoration:line-through}
+.opt .k{flex:none;width:24px;height:24px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;font-size:13px}
+.seq{min-height:50px;border:2px dashed var(--line);border-radius:10px;padding:8px;display:grid;gap:6px;margin-bottom:10px}
+.seq:empty::before{content:"Klickt die Schritte unten in der richtigen Reihenfolge an";color:var(--mute);font-size:14px}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--bg);font-size:15px}
+.fb strong{display:block;font-size:17px;margin-bottom:4px}
+.src{display:block;margin-top:6px;font-size:13px;color:var(--mute)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;justify-content:flex-end}
+.setup label{display:block;font-weight:600;margin:12px 0 4px}
+.setup input,.setup select{font:inherit;font-size:16px;width:100%;padding:10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.names div{display:flex;gap:6px;align-items:center}.names .pw{flex:none;width:24px;height:24px}
+details{margin-top:14px;font-size:15px}summary{cursor:pointer;font-weight:700;color:var(--blue)}
+.stars{font:800 40px Bitter,serif;color:var(--blue);letter-spacing:4px}
+.miss{font-size:14px;padding-left:18px}.miss li{margin-bottom:8px}
+</style>
+<footer>Inhalte nach dem Leitfaden „Parteiinterne Wahlen 2027 in den CSU-Ortsverbänden“ (Stand November 2026), seinen Anlagen 1–4 und der CSU-Satzung. Paragraphen ohne Zusatz beziehen sich auf die Satzung. Das Spiel ersetzt nicht die Rücksprache mit der Bezirks- bzw. BWK-Geschäftsstelle.</footer>
+<div class="ov hidden" id="ov"><div class="dlg" id="dlg"></div></div>
+
+<script>
+{
+const PH={V:["Vorbereitung","--p1"],E:["Eröffnung & Stimmrecht","--p2"],W:["Wahlausschuss","--p3"],B:["Berichte & Entlastung","--p6"],N:["Neuwahlen","--p4"],A:["Abschluss","--p5"]};
+const COLORS=["#0a5aa8","#c62e2e","#1d7a4a","#8a4fc4","#d9831f","#2f8f9d"];
+// Feldbelegung: S Start, q Quiz, t Aufgabe, e Ereignis, j Joker, g Meilenstein, Z Ziel
+const LAY="S q t e q j q t g q e q t q g q e g q t e q j q q t e q q j g q e q t q e q g Z".split(" ");
+const phaseOf=i=>i<=8?"V":i<=14?"E":i<=17?"W":i<=23?"B":i<=34?"N":"A";
+const GATES=[{at:8,n:"Einladung fristgerecht versandt"},{at:14,n:"Versammlung ordnungsgemäß eröffnet"},{at:17,n:"Wahlausschuss berufen"},{at:30,n:"Ortsvorsitz gewählt"},{at:38,n:"Niederschrift & Meldung"}];
+
+// Karten: [Phase, Typ, Frage, Optionen, Lösung, Erklärung, Quelle]
+const C=[
+["V","mc","In welchem Zeitraum müssen die Ortsverbände 2027 ihre Ortshauptversammlung mit Neuwahlen abhalten?",["15. Januar bis 15. März 2027","1. Januar bis 31. März 2027","15. Januar bis 15. April 2027","1. Februar bis 30. April 2027"],0,"Der Parteivorstand hat den Wahlkorridor am 19. Oktober 2026 auf den 15.01. bis 15.03.2027 festgelegt.","Leitfaden S. 6; § 50 Abs. 2"],
+["V","mc","Für wie lange wird der neue Ortsvorstand gewählt?",["Ein Jahr","Zwei Jahre","Drei Jahre","Vier Jahre"],1,"Die Wahlperiode für parteiinterne Wahlen beträgt zwei Jahre. Vier Jahre gelten nur für die Schiedsgerichte.","§ 50 Abs. 1"],
+["V","mc","Welcher Stichtag gilt für die Mitgliederzahl, nach der sich Delegierten- und Beisitzerzahlen richten?",["Der Tag der Versammlung","31. Dezember 2026","15. Januar 2027","30. Juni 2026"],1,"Stichtag ist der 31.12.2026. Er gilt für die ganze Wahlperiode – Nachwahlen oder Nachrücken wegen geänderter Mitgliederzahlen sind ausgeschlossen. Die Zahlen gibt die Bezirks- bzw. BWK-Geschäftsstelle bekannt.","Leitfaden S. 6; § 50 Abs. 2"],
+["V","mc","Wie lang ist die Ladungsfrist für die Ortshauptversammlung bei normalem Briefversand?",["7 Tage","10 Tage","14 Tage","3 Wochen"],1,"Zehn Tage. Sieben Tage gelten nur für Vorstandssitzungen.","§ 43 Abs. 1"],
+["V","mc","Ihr verschickt die Einladung mit einer Versandart, die die übliche Postlaufzeit überschreiten darf. Welche Frist gilt jetzt?",["Weiterhin 10 Tage","12 Tage","14 Tage","21 Tage"],2,"Bei Versandarten mit längerer Laufzeit verlängert sich die Ladungsfrist von 10 auf 14 Tage.","§ 43 Abs. 1 S. 2; Leitfaden S. 6"],
+["V","mc","Womit beginnt die Ladungsfrist?",["Mit dem Tag, an dem die Einladung zur Post gegeben wird (Poststempel)","Mit dem Zugang beim Mitglied","Mit dem Tag nach dem Poststempel","Mit der Unterschrift des Ortsvorsitzenden"],0,"Maßgeblich ist der Poststempel. Der Versammlungstag selbst wird nicht mitgezählt.","§ 43 Abs. 1 S. 3"],
+["V","mc","Die Versammlung ist am Freitag, 26.02.2027 (normaler Briefversand). Welcher Poststempel wahrt die Ladungsfrist sicher?",["12.02.2027","20.02.2027","23.02.2027","25.02.2027"],0,"Nur der 12.02. liegt deutlich mehr als zehn Tage vor der Versammlung. Ab dem 20.02. bleiben weniger als zehn Tage – die Ladung wäre fehlerhaft.","§ 43 Abs. 1"],
+["V","multi","Was gilt für die Einladung zur Ortshauptversammlung? (alle richtigen wählen)",["Die Tagesordnung muss in der Einladung stehen","Probemitglieder müssen mit eingeladen werden","Die Einladung erfolgt schriftlich","Abwesende erhalten ein Vollmachtsformular","Gäste dürfen grundsätzlich nicht eingeladen werden"],[0,1,2],"Tagesordnung, schriftliche Einladung und Einladung der Probemitglieder sind Pflicht. Vollmachten gibt es nicht (persönliche Anwesenheit). Gäste dürfen ausdrücklich eingeladen werden.","Leitfaden S. 6 und 11; § 43; § 44 Abs. 1"],
+["V","mc","Wer beruft die Ortshauptversammlung ein?",["Der Kreisvorsitzende","Der Ortsvorsitzende","Der Schatzmeister","Die BWK-Geschäftsstelle"],1,"Die Einberufung erfolgt durch den Ortsvorsitzenden. Der Versand kann über die Bezirks- bzw. BWK-Geschäftsstelle laufen – bitte rechtzeitig ankündigen.","Leitfaden S. 6"],
+["V","mc","Wer erarbeitet den finanziellen Rechenschaftsbericht – und was muss rechtzeitig vorher passieren?",["Der Ortsvorsitzende; die Kreisgeschäftsstelle prüft","Der Schatzmeister; die Kassenprüfung ist rechtzeitig zu veranlassen","Der Schriftführer; eine Prüfung ist freiwillig","Die Kassenprüfer schreiben ihn selbst"],1,"Der Schatzmeister erstellt den Bericht. Die Kassenprüfung muss rechtzeitig veranlasst werden.","Leitfaden S. 8; § 14 Abs. 2 Nr. 2; § 73 Abs. 3 und 4"],
+["V","mc","Was gilt für die Stimmzettel?",["Ein Stimmzettel reicht für alle Wahlgänge","Für jeden Wahlgang ein eigener Stimmzettel, unterscheidbar durch Nummer oder Farbe","Leere Notizzettel genügen, wenn sie gefaltet werden","Nur der Ortsvorsitz braucht einen eigenen Stimmzettel"],1,"Jeder Wahlgang braucht einen eigenen, durch Nummer oder Farbe unterscheidbaren Stimmzettel – kleine für Einzel-, große für Sammelabstimmungen, dazu Zettel für Stichwahlen.","Leitfaden S. 8"],
+["V","mc","Worauf kommt es beim Versammlungsraum vor allem an?",["Eine Bühne für den Vorstand","Eine geheime Wahl muss möglich sein – ggf. mit Wahlblenden und passender Tischordnung","Ein Beamer ist Pflicht","Platz für doppelt so viele Personen wie Mitglieder"],1,"Stimmzettel müssen ohne Einsicht der Nachbarn ausgefüllt werden können. Für den Wahlausschuss gehört ein ruhiger Platz etwas abseits dazu.","Leitfaden S. 8"],
+["V","mc","Woher kommt die Anwesenheitsliste – und was zeigt sie euch zusätzlich?",["Selbst erstellen; sie zeigt die Beitragsstände","Von der Bezirks- bzw. BWK-Geschäftsstelle; sie zeigt, wer wegen der Karenzzeit kein aktives Stimmrecht hat","Vom Kreisvorstand; sie zeigt die Kandidaten","Sie ist bei Ortsversammlungen nicht nötig"],1,"Die Geschäftsstelle stellt die Liste bereit. Daraus ergibt sich auch die Karenzzeit nach § 6. Für Gäste führt ihr eine eigene Liste.","Leitfaden S. 7"],
+["V","order","Bringt die Schritte in die richtige Reihenfolge:",["Termin im Wahlkorridor mit Vorstand und Lokal festlegen","Einladung mit Tagesordnung zur Post geben","Ladungsfrist von 10 Tagen verstreichen lassen","Stimmberechtigte tragen sich eigenhändig in die Anwesenheitsliste ein","Wahlunterlagen aushändigen"],null,"Wahlunterlagen gibt es erst nach dem Eintrag in die Anwesenheitsliste.","Leitfaden S. 6–8; § 55 Abs. 1"],
+["V","mc","Dürft ihr Presse, Bürger und Sympathisanten zur Ortshauptversammlung einladen?",["Nein, die Versammlung ist nur für Mitglieder","Ja – der Vorsitzende kann Gäste und Presse zulassen; abstimmen dürfen sie nicht","Ja, und Gäste dürfen bei Sachfragen mitstimmen","Nur mit Zustimmung des Bezirksvorstands"],1,"Der Leitfaden empfiehlt den erweiterten Einladungskreis ausdrücklich – auch zur Mitgliederwerbung. Stimmberechtigt sind nur Mitglieder.","§ 45 Abs. 4; Leitfaden S. 4 und 11"],
+
+["E","mc","Wie viele Mitglieder müssen anwesend sein, damit die Ortshauptversammlung beschlussfähig ist?",["Mindestens die Hälfte","Mindestens ein Drittel","Mindestens sieben","Egal wie viele – sie ist immer beschlussfähig"],3,"Mitgliederversammlungen sind ohne Rücksicht auf die Zahl der Erschienenen beschlussfähig.","§ 46 Abs. 1 S. 1"],
+["E","mc","Ab wann hat ein neues Mitglied das aktive Stimmrecht?",["Sofort mit Aufnahme","Zwei Monate nach Wirksamkeit der Aufnahme","Sechs Monate nach Aufnahme","Nach Zahlung des ersten Jahresbeitrags"],1,"Aktiv nach zwei Monaten – passiv (wählbar) sofort. Ausnahme: einstimmiger Beschluss der Mitgliederversammlung in geheimer Abstimmung.","§ 6 Abs. 2"],
+["E","mc","Ein Mitglied ist vor vier Wochen aus einem anderen Ortsverband zu euch gewechselt. Darf es mitwählen?",["Ja, die Mitgliedschaft besteht ja schon lange","Nein – das aktive Stimmrecht ruht nach Verbandswechsel zwei Monate, außer die Versammlung beschließt einstimmig und geheim eine Ausnahme","Ja, wenn es einen Ausweis zeigt","Nein, erst im nächsten Jahr"],1,"Die Karenzzeit gilt auch beim Verbandswechsel.","§ 6 Abs. 2 S. 2 und 3"],
+["E","mc","Was gilt für Probemitglieder auf der Ortshauptversammlung?",["Sie dürfen nicht teilnehmen","Sie dürfen teilnehmen und abstimmen","Sie dürfen teilnehmen und sind wählbar, aber nicht stimmberechtigt","Sie dürfen nur zuhören, sind nicht wählbar"],2,"Probemitglieder haben Teilnahmerecht und passives Wahlrecht, aber kein aktives Stimmrecht.","§ 6 Abs. 6; Leitfaden S. 7"],
+["E","mc","Ein Mitglied ist krank und möchte seiner Frau eine Vollmacht für seine Stimme geben.",["Zulässig mit schriftlicher Vollmacht","Zulässig, wenn die Frau auch Mitglied ist","Unzulässig – zur Stimmabgabe ist persönliche Anwesenheit nötig","Zulässig nur für die Entlastung"],2,"Jedes Mitglied hat eine Stimme und muss persönlich anwesend sein.","§ 44 Abs. 1"],
+["E","mc","Ein Gastmitglied (ordentliches Mitglied in einem anderen OV) ist anwesend. Was darf es?",["Alles, wie ein eigenes Mitglied","Reden, Anträge stellen und Kandidaten vorschlagen – aber nicht wählen und abstimmen","Nur wählen, nicht reden","Gar nichts, es muss die Versammlung verlassen"],1,"Gastmitglieder haben Rede-, Antrags- und Vorschlagsrecht, nehmen aber an Wahlen und Abstimmungen nicht teil.","§ 6 Abs. 8"],
+["E","mc","Ein Teilnehmer behauptet, ein anderer sei gar nicht der, für den er sich ausgibt. Der Versammlungsleiter kennt die Person seit Jahren. Muss er den Ausweis kontrollieren?",["Ja, sobald irgendwer Zweifel äußert","Nein – zur Kontrolle ist er nur bei eigenen Zweifeln berechtigt, nicht verpflichtet, wenn nur Dritte zweifeln","Ja, aber nur die Geschäftsstelle darf kontrollieren","Nein, Ausweiskontrollen sind nie zulässig"],1,"Der Versammlungsleiter kann bei eigenen Identitätszweifeln eine Ausweiskontrolle durchführen. Zweifeln nur Dritte, ist er dazu nicht verpflichtet.","§ 45 Abs. 6; Leitfaden S. 9"],
+["E","mc","Wann muss eine Wahlprüfungskommission eingesetzt werden?",["Immer bei Neuwahlen","Auf Antrag eines Viertels der Vorstandsmitglieder oder von 10 % der Mitglieder","Auf Antrag eines einzelnen Mitglieds","Nur auf Anordnung des Kreisvorstands"],1,"Mindestens ein Kommissionsmitglied benennen dann die Antragsteller.","§ 55 Abs. 3; Leitfaden S. 9"],
+["E","mc","Wann dürfen die Wahlunterlagen ausgegeben werden?",["Beim Betreten des Saals","Erst nach der eigenhändigen Eintragung in die Anwesenheitsliste","Direkt vor jedem Wahlgang an alle im Raum","Schon mit der Einladung"],1,"Erst eintragen, dann Unterlagen.","§ 55 Abs. 1"],
+["E","mc","Ein Mitglied ist seit fünf Monaten mit dem Beitrag im Rückstand, wurde mit Hinweis auf die Folgen gemahnt, und der Ortsvorstand hat das Ruhen der Rechte beschlossen. Folge?",["Es darf trotzdem wählen","Seine Rechte ruhen – es ist nicht stimmberechtigt und auch nicht wählbar","Es darf wählen, aber nicht kandidieren","Es ist automatisch ausgetreten"],1,"Ruhende Mitgliedsrechte schließen aktives und passives Wahlrecht aus; Stimmen für die Person wären ungültig.","§ 6 Abs. 5; Anlage 4"],
+["E","mc","Wie viele Stimmen hat ein Mitglied, das zugleich Delegierter und Vorstandsmitglied ist?",["Zwei","Eine","So viele Stimmen wie Ämter","Keine, es muss sich enthalten"],1,"Jedes Mitglied hat auch bei mehrfachem Vertretungsrecht nur eine Stimme.","§ 44 Abs. 1 S. 1"],
+
+["W","mc","Aus wie vielen Personen besteht der Wahlausschuss mindestens?",["Eine Person","Zwei Personen","Drei Personen – darunter ein Vorsitzender und ein Schriftführer","Fünf Personen"],2,"Mindestens drei; einer wird Vorsitzender, ein weiterer Schriftführer. Helfer können hinzukommen.","Anlage 2, TOP 2.1"],
+["W","mc","Wie wird der Wahlausschuss berufen?",["Vom Ortsvorsitzenden allein","Durch die Versammlung in offener Abstimmung","In geheimer Wahl","Von der BWK-Geschäftsstelle"],1,"Die Versammlung beruft den Wahlausschuss in offener Abstimmung.","§ 55 Abs. 2 S. 1"],
+["W","mc","Wer übernimmt nach der Bildung des Wahlausschusses die Leitung der Versammlung?",["Weiterhin der Ortsvorsitzende","Der Vorsitzende des Wahlausschusses","Das älteste Mitglied","Der Schatzmeister"],1,"Ab TOP 2.1 leitet der Vorsitzende des Wahlausschusses die Versammlung.","Anlage 2"],
+["W","mc","Muss ein Mitglied des Wahlausschusses dem eigenen Ortsverband angehören?",["Ja, zwingend","Nein – es muss aber CSU-Mitglied sein","Nein, jeder Gast ist zulässig","Nur der Vorsitzende"],1,"Wahlausschussmitglieder müssen nicht dem wählenden Organ angehören, aber CSU-Mitglieder sein. Für Helfer genügt die Mitgliedschaft in einer AG oder einem AK.","§ 55 Abs. 2"],
+
+["B","mc","Der Arbeitsbericht liegt allen schriftlich vor. Muss der Versammlungsleiter ihn trotzdem aufrufen?",["Nein, schriftlich genügt","Ja – der Aufruf ist auch bei schriftlicher Vorlage erforderlich","Nur wenn jemand es verlangt","Nur beim Finanzbericht"],1,"Jeder Bericht wird aufgerufen, danach folgt die Aussprache.","Anlage 2, TOP 2.2–2.5"],
+["B","mc","Mit welcher Mehrheit und wie wird über die Entlastung des Vorstands abgestimmt?",["Zwei Drittel, geheim","Einfache Mehrheit der abgegebenen gültigen Stimmen, offen","Absolute Mehrheit der Anwesenden, geheim","Einstimmig"],1,"Offen mit einfacher Mehrheit – es sei denn, mindestens ein Fünftel der anwesenden Stimmberechtigten verlangt geheime Abstimmung.","§ 48 Abs. 1 und 2"],
+["B","mc","Wann wird über die Entlastung geheim abgestimmt?",["Nie","Wenn ein Mitglied es verlangt","Wenn mindestens ein Fünftel der anwesenden Stimmberechtigten es verlangt","Wenn der Vorstand es beantragt"],2,"Ein Fünftel der anwesenden stimmberechtigten Mitglieder reicht.","§ 48 Abs. 2"],
+["B","mc","Die Versammlung verweigert die Entlastung. Kann trotzdem neu gewählt werden?",["Nein, erst muss das Schiedsgericht entscheiden","Ja – die Entlastung ist keine Voraussetzung für die Neuwahl","Nur wenn der Kreisvorstand zustimmt","Nein, die Versammlung muss vertagt werden"],1,"Die Entlastung stellt den bisherigen Vorstand nur von möglichen Regressansprüchen frei.","Anlage 2, TOP 2.6"],
+["B","mc","Wer darf Kassenprüfer sein?",["Jedes Vorstandsmitglied außer dem Schatzmeister","Mitglieder, die nicht dem Vorstand des geprüften Verbands angehören","Nur der Schriftführer","Nur Externe"],1,"Kassenprüfer dürfen nicht Mitglied des Ortsvorstands sein. Sie prüfen mindestens einmal jährlich.","§ 73 Abs. 4"],
+["B","multi","Welche Berichte nimmt die Ortshauptversammlung entgegen? (alle richtigen wählen)",["Arbeitsbericht des Vorstands","Finanzieller Rechenschaftsbericht","Berichte der kommunalen Mandatsträger","Bericht über Mitgliederentwicklung und Teilhabe","Bericht des Parteischiedsgerichts","Haushaltsplan des Bezirksverbands"],[0,1,2,3],"Das sind die vier Berichte nach § 14 Abs. 2 Nr. 2–4 und Mustereinladung.","§ 14 Abs. 2; Anlage 1"],
+["B","order","Ordnet den Ablauf von TOP 2 nach der Mustereinladung:",["Bildung eines Wahlausschusses","Arbeitsbericht des Ortsvorstands","Finanzieller Rechenschaftsbericht, Bericht der Kassenprüfer","Berichte der kommunalen Mandatsträger","Bericht über Mitgliederentwicklung und Teilhabe","Entlastung des Ortsvorstands","Neuwahlen"],null,"So steht es in der Mustereinladung (Anlage 1) und im Ablaufplan (Anlage 2).","Anlage 1 und 2"],
+
+["N","mc","Wie wird der Ortsvorsitzende gewählt?",["Sammelabstimmung, relative Mehrheit","Einzelabstimmung, absolute Mehrheit der abgegebenen gültigen Stimmen","Einzelabstimmung, relative Mehrheit","Offene Abstimmung per Handzeichen"],1,"Vorsitzende sind zwingend in Einzelabstimmung mit absoluter Mehrheit zu wählen.","§ 54 Abs. 1; § 56 S. 1"],
+["N","mc","Wie werden Schatzmeister, Schriftführer und Digitalbeauftragter gewählt?",["Einzelabstimmung, relative Mehrheit der abgegebenen gültigen Stimmen","Einzelabstimmung, absolute Mehrheit","Gemeinsam in einer Sammelabstimmung, absolute Mehrheit","Offen per Akklamation"],0,"Jeweils Einzelabstimmung mit relativer Mehrheit – wer mehr Nein- als Ja-Stimmen erhält, ist nicht gewählt.","Anlage 2; § 56 S. 2"],
+["N","mc","Wie viele stellvertretende Ortsvorsitzende werden gewählt?",["Immer genau drei","Bis zu drei – die Versammlung entscheidet offen mit einfacher Mehrheit","Bis zu fünf","Das bestimmt der Ortsvorsitzende"],1,"Bis zu drei; über die Zahl beschließt die Versammlung offen mit einfacher Mehrheit.","§ 16 Abs. 1 Nr. 2; Anlage 2"],
+["N","mc","Welches Verfahren empfiehlt der Leitfaden für die Wahl der Stellvertreter?",["Sammelabstimmung, relative Mehrheit","Einzelabstimmung mit absoluter Mehrheit","Losverfahren","Offene Wahl"],1,"Zulässig ist beides; empfohlen wird die Einzelabstimmung mit absoluter Mehrheit wegen der herausgehobenen Stellung der Stellvertreter.","Anlage 4; § 54 Abs. 1"],
+["N","mc","Euer Ortsverband hat 180 Mitglieder. Wie viele weitere Vorstandsmitglieder (Beisitzer) dürfen höchstens gewählt werden?",["Bis zu 5","Bis zu 8","Bis zu 12","Bis zu 20"],1,"Bis 250 Mitglieder: bis zu acht, darüber bis zu zwölf Beisitzer.","§ 16 Abs. 1 Nr. 6"],
+["N","mc","Wie werden Stimmenthaltungen gewertet?",["Als Nein-Stimmen","Als ungültige Stimmen","Als Ja-Stimmen für den einzigen Kandidaten","Gar nicht – sie werden nicht ausgezählt"],1,"Enthaltungen sind bei allen Wahlen ungültige Stimmen.","§ 55 Abs. 5 S. 1"],
+["N","mc","Wie zählen Nein-Stimmen bei einer Einzelabstimmung (z. B. Wahl des Vorsitzenden)?",["Sie sind ungültig","Sie sind gültig und zählen für das Quorum mit; sie werden aber nicht von den Ja-Stimmen abgezogen","Sie werden von den Ja-Stimmen abgezogen","Sie zählen doppelt"],1,"Keine Gegenrechnung. Wer mehr Nein- als Ja-Stimmen erhält, ist aber nicht gewählt.","§ 55 Abs. 5; § 56; Anlage 4"],
+["N","mc","Und bei Sammelabstimmungen und Stichwahlen – wie zählen Nein-Stimmen dort?",["Gültig","Ungültig","Als Enthaltung, also gültig","Doppelt"],1,"Auf Nein lautende Stimmen sind nur bei Sammelabstimmungen und Stichwahlen ungültig.","§ 55 Abs. 5 S. 2"],
+["N","mc","Sammelabstimmung über 5 Beisitzer. Ein Stimmzettel trägt nur 2 Namen. Gültig?",["Ja, man darf weniger ankreuzen","Nein – mindestens die Hälfte der möglichen Stimmen (aufgerundet: 3) muss vergeben sein","Ja, aber nur eine Stimme zählt","Nein, es müssen genau 5 sein"],1,"Ungültig sind Stimmzettel mit weniger als der Hälfte der möglichen Stimmen (aufrunden!) oder mehr als den möglichen Stimmen.","§ 57 Abs. 4"],
+["N","mc","3 Delegierte und 3 Ersatzdelegierte werden in einer Sammelabstimmung gewählt. Ein Stimmzettel trägt 7 Namen.",["Gültig, die ersten 6 zählen","Ungültig – mehr als die 6 möglichen Stimmen","Gültig, alle 7 zählen","Gültig, wenn alle vorgeschlagen waren"],1,"Mögliche Stimmen = Delegierte plus Ersatzdelegierte = 6. Mehr macht den Zettel ungültig.","§ 57 Abs. 3 und 4"],
+["N","mc","Sammelabstimmung: 3 Delegierte + 3 Ersatzdelegierte. Ergebnis: A 79, B 54, C 94, D 77, E 32, F 24. Wer ist Delegierter?",["A, B und C","C, A und D","C, D und B","A, C und E"],1,"Reihenfolge nach Stimmen: C (94), A (79), D (77) sind Delegierte; B, E, F Ersatzdelegierte.","§ 57 Abs. 5; Anlage 4, Sammelabstimmung Fall 1"],
+["N","mc","Bei einer Einzelabstimmung schreiben einige den Namen eines nicht vorgeschlagenen, wählbaren Mitglieds auf. Wie zählen diese Stimmen?",["Immer ungültig","Gültig – sofern die Person nicht vorher ihr Einverständnis zur Kandidatur verweigert oder nur bedingt erklärt hat","Gültig nur, wenn sie anwesend ist","Als Nein-Stimmen"],1,"Bei Sammelabstimmungen ist das anders: Dort sind nur Vorgeschlagene wählbar, wenn mehr vorgeschlagen sind als zu wählen sind.","§ 55 Abs. 5; Anlage 4"],
+["N","mc","Bei einer Blockwahl (Liste im Ganzen) beantragt jemand, einen Namen auszutauschen. Was tut der Wahlleiter?",["Antrag ablehnen – Blockwahl ist unveränderlich","Änderungsanträge zulassen und vorweg in Einzelabstimmung abstimmen lassen","Den Kandidaten einfach tauschen","Die Blockwahl abbrechen"],1,"Änderungsanträge müssen zugelassen und vorweg einzeln abgestimmt werden. Streichungen auf dem Stimmzettel sind zulässig, der Zettel bleibt gültig.","§ 57 Abs. 6; Leitfaden S. 10"],
+["N","mc","Sammelabstimmung: Zwei Bewerber haben Stimmengleichheit um den letzten Platz. Was passiert?",["Neuer Wahlgang für alle","Losentscheid, sofern die Versammlung keine Stichwahl beschließt – das Los kann der Wahlausschuss auch nach Versammlungsende ziehen","Beide sind gewählt","Der Ältere ist gewählt"],1,"Bei Sammelabstimmungen ersetzt grundsätzlich das Los die Stichwahl.","§ 58 Abs. 4"],
+["N","mc","Eine Kandidatin für den Ortsvorsitz ist schon Vorsitzende eines JU-Ortsverbands und eines FU-Kreisverbands. Ist sie wählbar?",["Nein, nicht wählbar","Ja – ihre Wahl wird aber ungültig, wenn sie nicht unverzüglich ein anderes Vorsitzendenamt durch Rücktritt abgibt","Ja, ohne Folgen","Nur mit Zustimmung des Kreisvorstands"],1,"Maximal zwei Vorsitzendenämter. Betroffene sind wählbar, müssen aber unverzüglich zurücktreten.","§ 52; Leitfaden S. 10"],
+["N","mc","Kreisverband mit 800 Mitgliedern, euer OV hat 47 Mitglieder. Wie viele Delegierte in die Kreisvertreterversammlung wählt ihr?",["4 Delegierte + 4 Ersatz","5 Delegierte + 5 Ersatz","10 Delegierte + 10 Ersatz","3 Delegierte + 3 Ersatz"],1,"Kreisverband über 500 Mitglieder: je angefangene zehn Mitglieder ein Delegierter und ein Ersatzdelegierter → 47 ergibt 5.","§ 14 Abs. 2 Nr. 6 b"],
+["N","mc","Kreisverband mit 420 Mitgliedern, euer OV hat 23 Mitglieder. Wie viele Delegierte?",["2","3","4","5"],3,"Bis 500 Mitglieder im Kreisverband: je angefangene fünf Mitglieder einer → 23 ergibt 5.","§ 14 Abs. 2 Nr. 6 a"],
+["N","mc","Das Ergebnis ist verkündet. Was fragt der Wahlleiter als Nächstes?",["Ob jemand eine Neuauszählung möchte","Ob der Gewählte die Wahl annimmt","Ob jemand Einwände gegen das Lokal hat","Nichts, weiter zum nächsten Wahlgang"],1,"Nach jedem Wahlgang: „Nimmt der Gewählte die Wahl an?“ – die Annahme gehört ins Protokoll.","Anlage 2 und 3"],
+["N","mc","Wie sind die Kassenprüfer zu wählen?",["Immer geheim","Offen möglich, wenn nicht mehr als zwei Bewerber; sonst geheim schriftlich","Durch den Vorstand","Per Losentscheid"],1,"Kassenprüfer sind die Ausnahme vom Grundsatz der geheimen Wahl. Gewählt ist, wer die relative Mehrheit hat.","§ 55 Abs. 4; Anlage 2"],
+["N","mc","Welche Zielsetzung zur Repräsentanz von Frauen nennt der Leitfaden?",["Keine","Ein Drittel der Ämter","Die Hälfte der CSU-Ämter soll mit Frauen besetzt sein – darauf hinwirken","Mindestens eine Frau im Vorstand"],2,"Frauen und Männer sollen jeweils 50 % der Ämter innehaben.","§ 8 Abs. 2; Leitfaden S. 9"],
+["N","mc","Ein Probemitglied kandidiert als Beisitzer. Was empfiehlt der Leitfaden?",["Kandidatur ablehnen","Wählen lassen und auf die künftige Regelung hinweisen: Wer ein Parteiamt übernimmt, soll Vollmitglied werden","Erst nach Ende der Probezeit wählen lassen","Nur als Ersatzdelegierter zulassen"],1,"Probemitglieder sind wählbar. Mit der neuen Satzung (ab Eintragung 2027) wird der Übertritt bei Übernahme eines Parteiamts Pflicht – schon jetzt darauf hinweisen.","Leitfaden S. 5; § 6 Abs. 6"],
+["N","mc","Wahl des Schatzmeisters (relative Mehrheit), 95 gültige Stimmen: A 20, B 19, NEIN 50, C 6. Ergebnis?",["A ist gewählt","Stichwahl zwischen A und B – A hat mehr Nein- als Ja-Stimmen; in der Stichwahl sind Nein-Stimmen ungültig","Wahlgang mit neuen Vorschlägen wiederholen","B ist gewählt"],1,"Relative Mehrheit allein reicht nicht, wenn die Nein-Stimmen überwiegen.","§ 56 S. 2; § 55 Abs. 5; Anlage 4, rel. Mehrheit Fall 2"],
+["N","multi","Welche Stimmen sind bei einer Sammelabstimmung ungültig? (alle richtigen wählen)",["Enthaltungen","Nein-Stimmen","Stimmen für nicht Vorgeschlagene, wenn mehr vorgeschlagen sind als zu wählen sind","Stimmen für einen Bewerber, der vorher erklärt hat, nicht zu kandidieren","Stimmen für vorgeschlagene, wählbare Bewerber"],[0,1,2,3],"So steht es in der Bekanntgabe zum Wahlverfahren im Ablaufplan.","§ 55 Abs. 5; § 57 Abs. 2; Anlage 2"],
+["N","order","Ordnet einen Wahlgang nach dem Ablaufplan:",["Wahlgang aufrufen und Stimmzettel bekanntgeben","Vorschläge aufrufen","Vorschlagsliste schließen","Stimmzettel einsammeln","Auszählung durchführen","Ergebnis bekanntgeben","Annahme der Wahl erfragen"],null,"Dieser Ablauf wiederholt sich bei jedem Wahlgang.","Anlage 2"],
+
+["A","mc","Wer unterzeichnet die Niederschrift?",["Nur der neue Ortsvorsitzende","Der Vorsitzende (bei den Wahlen: des Wahlausschusses) und ein Schriftführer","Alle Vorstandsmitglieder","Der Kreisgeschäftsführer"],1,"Niederschriften sind vom Vorsitzenden und einem Schriftführer zu unterzeichnen; die Vorlage sieht den Vorsitzenden des Wahlausschusses und den Schriftführer vor.","§ 49; Anlage 3"],
+["A","mc","Wie lange wird die Niederschrift aufbewahrt?",["Bis zur nächsten Versammlung","Mindestens ein Jahr","Mindestens fünf Jahre bei den Akten des Verbands","Zehn Jahre bei der Landesleitung"],2,"Mindestens fünf Jahre.","§ 49"],
+["A","mc","Wie lange bewahrt ihr Anwesenheitsliste und Stimmzettel auf?",["Sie werden sofort vernichtet","Mindestens bis zum Ablauf der Anfechtungsfrist – bei Anfechtung bis zum Abschluss des Verfahrens","Fünf Jahre","Bis Jahresende"],1,"Erst danach dürfen sie vernichtet werden.","§ 59 Abs. 1 S. 2"],
+["A","mc","Ein Mitglied will die Wahl anfechten. Welche Frist gilt?",["Eine Woche, mündlich beim Ortsvorsitzenden","Zwei Wochen, schriftlich an den Vorstand des übergeordneten Verbands","Vier Wochen beim Schiedsgericht","Drei Monate"],1,"Der übergeordnete Vorstand entscheidet binnen weiterer zwei Wochen; danach ist das Parteischiedsgericht möglich.","§ 60 Abs. 1"],
+["A","mc","Wohin geht das Protokoll nach der Versammlung?",["Nirgendwohin, es bleibt im Ortsverband","Abschrift an die übergeordneten Verbände – unverzüglich an die BWK- bzw. Bezirksgeschäftsstelle","Nur an die Presse","An den Bundeswahlleiter"],1,"Den Vordruck zur Meldung der Wahlergebnisse gibt es bei der Geschäftsstelle.","§ 59 Abs. 1; Leitfaden S. 10"],
+["A","mc","Gegen einen Wahlgang werden Einwendungen erhoben, die sich nicht eindeutig ausräumen lassen. Was rät der Ablaufplan?",["Ignorieren und weitermachen","Den betreffenden Wahlgang wiederholen, um eine spätere Anfechtung zu vermeiden","Versammlung abbrechen","Die Geschäftsstelle entscheidet später"],1,"Zunächst Beschluss des Wahlausschusses oder der Versammlung herbeiführen; im Zweifel wiederholen.","Anlage 2"],
+["A","mc","Es war keine Presse da. Was empfiehlt der Leitfaden?",["Nichts veröffentlichen","Selbst einen Pressebericht schreiben und mit Bildern an die Redaktionen geben; dazu ein kompakter Bericht auf Social Media","Erst bei der nächsten Versammlung berichten","Nur die Ergebnisse an die Geschäftsstelle melden"],1,"Die gelungene Versammlung aktiv vermarkten – die CSU-KI kann beim Bericht helfen.","Leitfaden S. 4"],
+["A","mc","Mit welcher Frage schließt der Wahlleiter die Wahlen ab?",["„Möchte jemand noch kandidieren?“","„Werden Einwendungen gegen die durchgeführten Wahlen erhoben?“","„Wer hat noch Fragen zum Haushalt?“","„Sind alle mit dem Essen zufrieden?“"],1,"Danach dankt der neue Ortsvorsitzende dem Wahlausschuss, den Helfern und der Versammlung.","Anlage 2"]
+];
+
+const G=[
+[["mc","Versammlung am Samstag, 13.03.2027, Einladung per Brief mit Poststempel 05.03.2027. Passt das?",["Ja, eine Woche genügt","Nein – nur acht Tage, die Ladungsfrist von 10 Tagen ist verletzt","Ja, wenn alle erscheinen","Ja, weil die Versammlung im Wahlkorridor liegt"],1,"Vom 05.03. bis zum 12.03. sind es acht Tage (Versammlungstag zählt nicht). Zu knapp!","§ 43 Abs. 1"],
+ ["mc","Der Vorstand möchte die Ortshauptversammlung mit Neuwahlen am 20.03.2027 abhalten. Geht das?",["Ja","Nein – der Wahlkorridor endet am 15.03.2027","Ja, mit 14 Tagen Ladungsfrist","Ja, wenn der Kreisvorstand zustimmt"],1,"Termin innerhalb des Korridors vom 15.01. bis 15.03.2027 wählen.","Leitfaden S. 6"],
+ ["multi","Welche Punkte gehören laut Mustereinladung auf die Tagesordnung einer OHV mit Neuwahlen? (alle richtigen wählen)",["Bildung eines Wahlausschusses","Finanzieller Rechenschaftsbericht und Bericht der Kassenprüfer","Entlastung des Ortsvorstandes","Wahl von 2 Kassenprüfern","Wahl des Kreisvorsitzenden","Beschluss über die CSU-Satzung"],[0,1,2,3],"Kreisvorsitz und Satzung sind Sache anderer Organe.","Anlage 1"]],
+[["multi","Was muss bei der Eröffnung festgestellt werden? (alle richtigen wählen)",["Form- und fristgerechte Ladung","Beschlussfähigkeit","Erreichen einer Mindestteilnehmerzahl","Anwesenheit der Presse","Beitragszahlung aller Kandidaten"],[0,1],"Bei Bedarf kommen die Prüfung der Stimmberechtigung und der Wahlunterlagen dazu.","Leitfaden S. 9; § 43 Abs. 1; § 46 Abs. 1"],
+ ["mc","Wer eröffnet die Versammlung und trifft die Feststellungen?",["Der Vorsitzende des Wahlausschusses","Der Ortsvorsitzende oder einer seiner Stellvertreter","Das älteste Mitglied","Die Geschäftsstelle"],1,"Der Wahlausschuss wird erst unter TOP 2 gebildet.","Leitfaden S. 9"],
+ ["mc","Von 140 Mitgliedern sind 12 erschienen. Wie geht es weiter?",["Vertagen – zu wenige","Die Versammlung ist beschlussfähig und findet statt","Nur Berichte, keine Wahlen","Der Kreisvorstand muss zustimmen"],1,"Mitgliederversammlungen sind unabhängig von der Teilnehmerzahl beschlussfähig.","§ 46 Abs. 1 S. 1"]],
+[["multi","Wer darf in den Wahlausschuss bzw. als Helfer mitwirken? (alle richtigen wählen)",["Ein CSU-Mitglied aus dem Nachbar-Ortsverband als Beisitzer","Ein FU-Mitglied ohne CSU-Mitgliedschaft als Helfer","Ein CSU-Mitglied des eigenen OV als Vorsitzender","Ein interessierter Bürger ohne Mitgliedschaft als Schriftführer"],[0,1,2],"Mitglieder des Wahlausschusses müssen CSU-Mitglieder sein; für Helfer genügt die Mitgliedschaft in einer AG oder einem AK.","§ 55 Abs. 2"],
+ ["order","Ordnet TOP 2.1 – Bildung des Wahlausschusses:",["Vorschläge für Vorsitz, Beisitzer, Protokollführer und Helfer aufrufen","Berufung in offener Abstimmung","Vorsitzender des Wahlausschusses übernimmt die Leitung","Aufruf des Arbeitsberichts"],null,"Erst danach beginnen die Berichte.","Anlage 2"]],
+[["mc","Wahl Ortsvorsitz: 100 Stimmzettel, 5 ungültig. A erhält 49, NEIN 40, andere Personen 6. Ergebnis?",["A ist gewählt","Stichwahl","Neuer Wahlgang","Nicht gewählt, weil Nein-Stimmen abgezogen werden"],0,"Absolute Mehrheit von 95 gültigen Stimmen sind 48. A hat 49 – gewählt. Keine Gegenrechnung der Nein-Stimmen.","§ 56 S. 1; Anlage 4, abs. Mehrheit Fall 1"],
+ ["mc","Wahl Ortsvorsitz, 95 gültig: A 47, NEIN 41, B 4, C 3. Ergebnis?",["A ist gewählt","Stichwahl zwischen A und B","Neuer Wahlgang mit neuen Vorschlägen","B und C scheiden aus, A ist gewählt"],1,"Niemand hat 48. Alle Bewerber zusammen haben mehr als 50 % der gültigen Stimmen → Stichwahl der beiden Stärksten.","§ 58 Abs. 1; Anlage 4, Fall 2"],
+ ["mc","Wahl Ortsvorsitz, 95 gültig: A 20, B 21, NEIN 54. Ergebnis?",["Stichwahl A gegen B","B ist gewählt","Kein Bewerber gewählt – Wahlgang wird neu durchgeführt, neue Vorschläge möglich","Losentscheid"],2,"A und B haben zusammen weniger als 50 % der gültigen Stimmen – keine Stichwahl.","§ 58 Abs. 1; Anlage 4, Fall 4"],
+ ["mc","95 gültige Stimmen. Wie viele braucht ein Bewerber für die absolute Mehrheit?",["47","48","50","95"],1,"Mehr als die Hälfte: 47,5 → 48.","§ 56 S. 1; Anlage 4"]],
+[["multi","Was gehört in die Niederschrift über die Wahlen? (alle richtigen wählen)",["Zusammensetzung des Wahlausschusses","Abgegebene und ungültige Stimmzettel je Wahlgang","Stimmen je Bewerber","Erklärung der Gewählten zur Annahme","Wer welchen Bewerber gewählt hat","Privatadressen der Gäste"],[0,1,2,3],"Die Wahl ist geheim – wer wen gewählt hat, gehört nirgends hin.","Anlage 3; § 49"],
+ ["order","Ordnet den Abschluss:",["Fragen, ob Einwendungen gegen die Wahlen erhoben werden","Dank an Wahlausschuss, Helfer und Teilnehmer","Niederschrift durch Vorsitzenden und Schriftführer unterzeichnen","Abschrift unverzüglich an die BWK- bzw. Bezirksgeschäftsstelle"],null,"Anwesenheitsliste und Stimmzettel bleiben bis zum Ablauf der Anfechtungsfrist bei den Akten.","Anlage 2; § 49; § 59"]]
+];
+
+const EV=[
+{t:"mc",ti:"Hand hoch!",q:"Jemand ruft: „Lasst uns die Beisitzer per Handzeichen wählen, das geht schneller!“ Was sagt ihr?",o:["Gute Idee, wenn niemand widerspricht","Nein – die Wahlen sind geheim; nur bei den Kassenprüfern ist offene Abstimmung möglich","Ja, bei Beisitzern ist das erlaubt","Nur wenn der Kreisvorsitzende zustimmt"],a:1,e:"Grundsatz der geheimen Wahl.",s:"§ 55 Abs. 4"},
+{t:"mc",ti:"Blick auf den Zettel",q:"Ein Teilnehmer hält seinen ausgefüllten Stimmzettel stolz in die Runde, bevor er ihn einwirft.",o:["Ist seine Sache","Unzulässig – der Vorsitzende des Wahlausschusses unterbindet das","Der Zettel wird automatisch gültig","Er muss den Raum verlassen"],a:1,e:"Eine Offenlegung der Wahlentscheidung vor dem Einwurf ist unzulässig.",s:"Anlage 2"},
+{t:"mc",ti:"Die Briefwählerin",q:"Frau B. kann nicht kommen und schickt ihre ausgefüllten Stimmzettel per Post.",o:["Mitzählen","Nicht mitzählen – zur Stimmabgabe ist persönliche Anwesenheit nötig","Nur beim Ortsvorsitz mitzählen","Vom Wahlausschuss gewichten lassen"],a:1,e:"Keine Brief- oder Stellvertreterwahl.",s:"§ 44 Abs. 1"},
+{t:"mc",ti:"Nur unter einer Bedingung",q:"Ein abwesender Kandidat hat schriftlich erklärt: „Beisitzer mache ich nur, wenn ich auch Delegierter werde.“",o:["Stimmen für ihn sind gültig","Stimmen für ihn sind ungültig – bedingtes Einverständnis","Er gilt automatisch als gewählt","Es entscheidet das Los"],a:1,e:"Stimmen für Personen, die ihr Einverständnis nur bedingt erklärt haben, sind ungültig.",s:"§ 55 Abs. 5 S. 1"},
+{t:"mc",ti:"Ganz frisch dabei",q:"Herr K. ist seit sechs Wochen Mitglied und will mitwählen. Die Versammlung möchte das ermöglichen.",o:["Geht per offener Mehrheitsentscheidung","Geht nur mit einstimmigem Beschluss in geheimer Abstimmung","Geht gar nicht","Geht, wenn er den Jahresbeitrag bar bezahlt"],a:1,e:"Ausnahme von der Karenzzeit nur einstimmig und geheim.",s:"§ 6 Abs. 2 S. 3"},
+{b:1,ti:"Die Lokalzeitung ist da",q:"Eure Pressearbeit hat gewirkt: Ein Redakteur berichtet über die Versammlung.",pts:3},
+{b:1,ti:"Grußwort",q:"Eure Landtagsabgeordnete kommt vorbei und berichtet aus dem Landtag – ihr hattet früh eingeladen.",pts:2},
+{b:1,ti:"Neue Gesichter",q:"Zwei eingeladene Gäste aus dem Sportverein unterschreiben noch am Abend einen Aufnahmeantrag.",pts:4},
+{b:1,ti:"Gut vorbereitet",q:"Die BWK-Geschäftsstelle hat Stimmzettelblock und Zählbögen rechtzeitig geliefert.",jok:1},
+{b:1,ti:"Wahlblenden vergessen",q:"Ihr improvisiert mit Aktenordnern, damit trotzdem geheim gewählt werden kann. Das kostet Zeit.",pts:-2}
+];
+
+const HEART='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.8 8.2 3 4.5 6.6 4.5c2.1 0 3.9 1.2 5.4 3 1.5-1.8 3.3-3 5.4-3 3.6 0 5.8 3.7 4.2 7.3C19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>';
+const $=id=>document.getElementById(id);
+const KEY="ohv-wahlleiter-v1";
+let S=null,busy=false;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const log=t=>{S.log.unshift(t);if(S.log.length>40)S.log.pop()};
+
+function pos(i){const r=Math.floor(i/8),c=r%2?7-i%8:i%8;return [r+1,c+1]}
+function renderBoard(){
+  $("board").innerHTML=LAY.map((k,i)=>{const [r,c]=pos(i),ph=PH[phaseOf(i)],gi=GATES.findIndex(g=>g.at===i);
+    const ic={S:"Start",q:"?",t:"§",e:"!",j:"☎",g:"✓",Z:"★"}[k],lb={S:"Start",q:"Quiz",t:"Aufgabe",e:"Ereignis",j:"Joker",Z:"Ziel"}[k]||GATES[gi].n;
+    const open=gi>=0&&S&&S.open[gi];
+    return `<div class="f ${k.toLowerCase()==="s"?"s":k==="Z"?"z":k} ${open?"open":""}" style="grid-area:${r}/${c};--pc:var(${ph[1]})" id="f${i}" title="${ph[0]} – ${lb}"><span class="n">${i}</span><span class="ic">${k==="S"?"▶":ic}</span><span class="lb">${lb}</span><div class="pawns" id="p${i}"></div></div>`}).join("");
+  $("legend").innerHTML=Object.values(PH).map(p=>`<span><i style="--pc:var(${p[1]})"></i>${p[0]}</span>`).join("")+`<span><b>?</b> Quiz</span><span><b>§</b> Aufgabe</span><span><b>!</b> Ereignis</span><span><b>☎</b> Joker</span><span><b>✓</b> Meilenstein (Pflichtstopp)</span>`;
+}
+function render(){
+  if(!S)return;
+  document.querySelectorAll(".pawns").forEach(p=>p.innerHTML="");
+  document.querySelectorAll(".f.hot").forEach(f=>f.classList.remove("hot"));
+  S.pl.forEach((p,i)=>{$("p"+p.pos).insertAdjacentHTML("beforeend",`<span class="pw ${i===S.cur?"act":""}" style="--c:${p.c}" title="${p.n}">${p.n[0].toUpperCase()}</span>`)});
+  GATES.forEach((g,i)=>$("f"+g.at).classList.toggle("open",S.open[i]));
+  const p=S.pl[S.cur];$("f"+p.pos).classList.add("hot");
+  $("who").textContent=p.n;$("who").style.color=p.c;
+  $("hearts").innerHTML=Array.from({length:S.max},(_,i)=>`<span style="color:${i<S.hearts?"var(--red)":"var(--line)"}">${HEART}</span>`).join("");
+  $("pts").textContent=S.pts;$("jok").textContent=S.jok+" × Geschäftsstelle";
+  $("ms").innerHTML=GATES.map((g,i)=>`<li class="${S.open[i]?"ok":""}"><i></i>${g.n}</li>`).join("");
+  $("log").innerHTML=S.log.map(l=>`<li>${l}</li>`).join("");
+  const gi=GATES.findIndex(g=>g.at===p.pos);
+  $("rollBtn").textContent=gi>=0&&!S.open[gi]?"Meilenstein angehen":"Würfeln";
+  $("rollBtn").disabled=busy||S.over;
+}
+function showDie(n){const on={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]}[n]||[];[...$("die").children].forEach((b,i)=>b.style.visibility=on.includes(i)?"visible":"hidden")}
+
+async function turn(){
+  if(busy||S.over)return;busy=true;render();
+  const p=S.pl[S.cur],gi=GATES.findIndex(g=>g.at===p.pos);
+  if(gi>=0&&!S.open[gi]){return gateCard(gi)}
+  const d=1+(Math.random()*6|0);$("die").classList.remove("roll");void $("die").offsetWidth;$("die").classList.add("roll");
+  for(let k=0;k<6;k++){showDie(1+(Math.random()*6|0));await sleep(70)}showDie(d);
+  log(`${p.n} würfelt eine ${d}.`);
+  for(let s=0;s<d&&p.pos<39;s++){p.pos++;render();await sleep(230);const g=GATES.findIndex(x=>x.at===p.pos);if(g>=0&&!S.open[g])break}
+  land(p);
+}
+function land(p){
+  const k=LAY[p.pos],ph=phaseOf(p.pos);
+  if(k==="Z"){p.done=true;log(`${p.n} hat das Ziel erreicht.`);return finishTurn()}
+  if(k==="g"){const gi=GATES.findIndex(g=>g.at===p.pos);if(!S.open[gi])return gateCard(gi);return finishTurn()}
+  if(k==="j"){S.jok++;log(`${p.n}: Die Geschäftsstelle ist erreichbar – ein Joker mehr.`);return info("Geschäftsstelle erreichbar","Ihr habt die Durchwahl eurer Bezirks- bzw. BWK-Geschäftsstelle parat. Das Team erhält einen Joker: Er streicht bei einer Frage zwei falsche Antworten.","Joker",finishTurn)}
+  if(k==="e"){const e=draw("EV",EV.length);const ev=EV[e];if(ev.b){S.pts+=ev.pts||0;S.jok+=ev.jok||0;log(`Ereignis: ${ev.ti}`);return info(ev.ti,ev.q+(ev.pts?` (${ev.pts>0?"+":""}${ev.pts} Punkte)`:"")+(ev.jok?" (+1 Joker)":""),"Ereignis",finishTurn)}
+    return card({t:ev.t,q:ev.q,o:ev.o,a:ev.a,e:ev.e,s:ev.s,ti:ev.ti,chip:"Ereigniskarte",pts:2})}
+  const pool=C.map((c,i)=>i).filter(i=>C[i][0]===ph),want=k==="t"?pool.filter(i=>C[i][1]!=="mc"):pool.filter(i=>C[i][1]==="mc");
+  const list=want.length?want:pool,ix=pick("C"+ph+k,list),c=C[ix];
+  card({t:c[1],q:c[2],o:c[3],a:c[4],e:c[5],s:c[6],chip:(k==="t"?"Aufgabe · ":"Quiz · ")+PH[ph][0],pts:k==="t"?3:2});
+}
+function draw(key,n){return pick(key,[...Array(n).keys()])}
+function pick(key,list){S.used[key]=S.used[key]||[];let free=list.filter(i=>!S.used[key].includes(i));if(!free.length){S.used[key]=[];free=list}const i=free[Math.random()*free.length|0];S.used[key].push(i);return i}
+function gateCard(gi){const ix=draw("G"+gi,G[gi].length),c=G[gi][ix];card({t:c[0],q:c[1],o:c[2],a:c[3],e:c[4],s:c[5],chip:"Meilenstein: "+GATES[gi].n,gate:gi,pts:5,tc:"var(--deep)"})}
+
+function open(html,tc){$("dlg").style.setProperty("--tc",tc||"var(--blue)");$("dlg").innerHTML=html;$("ov").classList.remove("hidden");const f=$("dlg").querySelector("button,input");f&&f.focus()}
+function close(){$("ov").classList.add("hidden")}
+function info(ti,txt,chip,next){open(`<span class="chip">${chip}</span><h3>${ti}</h3><p class="q">${txt}</p><div class="acts"><button class="btn" id="go">Weiter</button></div>`);$("go").onclick=()=>{close();next()}}
+
+function card(c){
+  const opts=c.t==="order"?shuffle(c.o.map((t,i)=>({t,i}))):c.o.map((t,i)=>({t,i}));
+  const multi=c.t==="multi";let sel=[],seq=[];
+  open(`<span class="chip">${c.chip}</span><h3>${c.ti||(c.t==="order"?"Reihenfolge":c.t==="multi"?"Mehrfachauswahl":"Frage")}</h3><p class="q">${c.q}</p>
+   ${c.t==="order"?'<div class="seq" id="seq"></div>':""}<div class="opts" id="opts">${opts.map(o=>`<button class="opt" data-i="${o.i}">${c.t==="mc"?"":`<span class="k">${multi?"":"+"}</span>`}<span>${o.t}</span></button>`).join("")}</div>
+   <div id="fb"></div><div class="acts" id="acts">${c.t!=="order"&&S.jok>0?'<button class="ghost" id="jk">Joker: Geschäftsstelle anrufen</button>':""}${c.t==="order"?'<button class="ghost" id="rs">Zurücksetzen</button>':""}${c.t!=="mc"?'<button class="btn" id="ck" disabled>Prüfen</button>':""}</div>`,c.tc);
+  const btns=[...$("opts").children];
+  const upd=()=>{if($("ck"))$("ck").disabled=c.t==="order"?seq.length<c.o.length:sel.length===0};
+  btns.forEach(b=>b.onclick=()=>{const i=+b.dataset.i;
+    if(c.t==="mc")return finish(i===c.a,[i]);
+    if(multi){sel=sel.includes(i)?sel.filter(x=>x!==i):[...sel,i];b.classList.toggle("sel");b.querySelector(".k").textContent=sel.includes(i)?"✓":""}
+    else{seq.push(i);b.disabled=true;b.classList.add("gone");$("seq").innerHTML=seq.map((s,n)=>`<div class="opt sel"><span class="k">${n+1}</span><span>${c.o[s]}</span></div>`).join("")}
+    upd()});
+  if($("rs"))$("rs").onclick=()=>{seq=[];$("seq").innerHTML="";btns.forEach(b=>{b.disabled=false;b.classList.remove("gone")});upd()};
+  if($("jk"))$("jk").onclick=()=>{S.jok--;const right=multi?c.a:[c.a];let wrong=shuffle(btns.filter(b=>!right.includes(+b.dataset.i)&&!b.disabled)).slice(0,2);wrong.forEach(b=>{b.disabled=true;b.classList.add("gone");b.classList.remove("sel")});sel=sel.filter(i=>right.includes(i)||!wrong.some(b=>+b.dataset.i===i));$("jk").remove();log("Joker eingesetzt: Anruf bei der Geschäftsstelle.");render();upd()};
+  if($("ck"))$("ck").onclick=()=>{if(multi){const ok=sel.length===c.a.length&&sel.every(i=>c.a.includes(i));finish(ok,sel)}else finish(seq.every((s,n)=>s===n),seq)};
+  function finish(ok,chosen){
+    btns.forEach(b=>{const i=+b.dataset.i;b.disabled=true;if(c.t==="mc"||multi){const right=multi?c.a.includes(i):i===c.a;if(right)b.classList.add("right");else if(chosen.includes(i))b.classList.add("wrong")}});
+    if(c.t==="order")$("seq").innerHTML=c.o.map((t,n)=>`<div class="opt ${seq[n]===n?"right":"wrong"}"><span class="k">${n+1}</span><span>${t}</span></div>`).join("");
+    const p=S.pl[S.cur];
+    if(ok){S.pts+=c.pts;if(c.gate!=null){S.open[c.gate]=true;log(`Meilenstein erreicht: ${GATES[c.gate].n}.`)}else log(`${p.n} löst die Karte richtig (+${c.pts}).`)}
+    else{S.hearts--;S.miss.push({q:c.q,e:c.e,s:c.s,r:c.t==="order"?c.o.join(" → "):multi?c.a.map(i=>c.o[i]).join("; "):c.o[c.a]});log(`${p.n}: Fehler – ein Herz Satzungstreue weniger.`)}
+    $("fb").innerHTML=`<div class="fb" style="border-left:5px solid ${ok?"var(--ok)":"var(--red)"}"><strong style="color:${ok?"var(--ok)":"var(--red)"}">${ok?(c.gate!=null?"Meilenstein geschafft!":"Richtig!"):"Leider nicht korrekt."}</strong>${c.t==="order"&&!ok?"Richtige Reihenfolge siehe oben. ":""}${c.e}<span class="src">Grundlage: ${c.s}</span></div>`;
+    $("acts").innerHTML='<button class="btn" id="go">Weiter</button>';$("go").focus();
+    $("go").onclick=()=>{close();finishTurn()};render();save();
+  }
+}
+function finishTurn(){
+  if(S.hearts<=0){S.over=true;busy=false;save();return end(false)}
+  if(S.pl.every(p=>p.done)){S.over=true;busy=false;save();return end(true)}
+  let n=S.cur;do{n=(n+1)%S.pl.length}while(S.pl[n].done);S.cur=n;busy=false;render();save();
+}
+function end(win){
+  const st=win?(S.hearts/S.max>=.75?3:S.hearts/S.max>=.4?2:1):0;
+  open(`<span class="chip">Niederschrift der Spielrunde</span><h3>${win?"Die Ortshauptversammlung ist gelungen!":"Wahlanfechtung erfolgreich"}</h3>
+   ${win?`<div class="stars" aria-label="${st} von 3 Sternen">${"★".repeat(st)}${"☆".repeat(3-st)}</div>`:""}
+   <p class="q">${win?`Alle Figuren sind im Ziel. Ihr habt ${S.pts} Punkte gesammelt und ${S.hearts} von ${S.max} Herzen Satzungstreue bewahrt.`:"Die Satzungstreue ist aufgebraucht – der übergeordnete Verband hebt die Wahlen auf, die Versammlung muss wiederholt werden. Nächstes Mal klappt es!"}</p>
+   ${S.miss.length?`<h3 style="font-size:19px;margin-top:6px">Zum Nachlesen (${S.miss.length})</h3><ol class="miss">${S.miss.map(m=>`<li><b>${m.q}</b><br>Richtig: ${m.r}<br><span class="src">${m.e} – ${m.s}</span></li>`).join("")}</ol>`:"<p>Fehlerfrei – ihr seid bereit für den Wahlkorridor.</p>"}
+   <div class="acts"><button class="btn" id="again">Neues Spiel</button></div>`,win?"var(--ok)":"var(--red)");
+  $("again").onclick=setup;render();
+}
+
+function setup(){
+  busy=false;
+  open(`<span class="chip">Neues Spiel</span><h3>Wer leitet mit?</h3>
+  <p class="q">Ihr spielt als Team: Jede Figur muss vom Start bis zur Niederschrift kommen. Falsche Antworten kosten gemeinsame Satzungstreue.</p>
+  <form class="setup" id="sf"><label for="np">Anzahl Spielerinnen und Spieler</label><select id="np">${[1,2,3,4,5,6].map(n=>`<option ${n===3?"selected":""}>${n}</option>`).join("")}</select>
+  <label>Namen</label><div class="names" id="nm"></div>
+  <label for="lv">Schwierigkeit</label><select id="lv"><option value="8">Einsteiger – 8 Herzen, 3 Joker</option><option value="6" selected>Ortsvorsitz – 6 Herzen, 2 Joker</option><option value="4">Geschäftsstelle – 4 Herzen, 1 Joker</option></select>
+  <details><summary>Spielregeln</summary><ul>
+  <li>Reihum würfeln und die eigene Figur vorziehen. Das Feld bestimmt die Karte: <b>?</b> Quiz, <b>§</b> Aufgabe (Mehrfachauswahl oder Reihenfolge), <b>!</b> Ereignis, <b>☎</b> Joker.</li>
+  <li>Die Fragen passen zur Phase des Feldes – von der Vorbereitung über Eröffnung, Wahlausschuss und Berichte bis zu Neuwahlen und Abschluss.</li>
+  <li><b>✓ Meilensteine</b> sind Pflichtstopps. Wer dort ankommt, bleibt stehen, bis das Team die Meilenstein-Aufgabe löst. Danach ist der Weg für alle frei.</li>
+  <li>Richtig: Punkte (Quiz 2, Aufgabe 3, Meilenstein 5). Falsch: ein Herz Satzungstreue weniger. Bei null Herzen ist die Wahl angefochten.</li>
+  <li>Ein Joker („Geschäftsstelle anrufen“) streicht zwei falsche Antworten.</li>
+  <li>Beratet euch vor jeder Antwort – das Spiel ist gewonnen, wenn alle Figuren im Ziel sind.</li></ul></details>
+  <div class="acts"><button class="btn" type="submit">Versammlung starten</button></div></form>`);
+  const names=["Anna","Bernd","Claudia","Dominik","Eva","Franz"];
+  const draw=()=>{const n=+$("np").value,old=[...$("nm").querySelectorAll("input")].map(i=>i.value);$("nm").innerHTML=Array.from({length:n},(_,i)=>`<div><span class="pw" style="--c:${COLORS[i]}"></span><input id="n${i}" value="${old[i]||names[i]}" maxlength="16" aria-label="Name ${i+1}"></div>`).join("")};
+  draw();$("np").onchange=draw;
+  $("sf").onsubmit=e=>{e.preventDefault();const n=+$("np").value,h=+$("lv").value;
+    S={pl:Array.from({length:n},(_,i)=>({n:($("n"+i).value.trim()||names[i]).replace(/[<>&"]/g,""),c:COLORS[i],pos:0,done:false})),cur:0,hearts:h,max:h,jok:h===8?3:h===6?2:1,pts:0,open:GATES.map(()=>false),used:{},miss:[],log:[],over:false};
+    log("Die Ortshauptversammlung wird vorbereitet.");close();renderBoard();render();save()};
+}
+
+$("rollBtn").onclick=turn;$("newBtn").onclick=setup;
+document.addEventListener("keydown",e=>{if(e.key===" "&&$("ov").classList.contains("hidden")&&S&&!busy&&document.activeElement.tagName!=="INPUT"){e.preventDefault();turn()}});
+try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.pl&&!r.over)S=r}catch(e){}
+renderBoard();showDie(1);
+if(S){render()}else{setup()}
+}
+</script>
+</body>
+</html>
