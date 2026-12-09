@@ -655,7 +655,7 @@ try{
   const poleM=new THREE.MeshStandardMaterial({color:0xc9d3dc,metalness:.8,roughness:.25});
   const spin=new THREE.Group();scene.add(shadow);spin.add(puck);scene.add(spin);
   const figs=[],fans=[],loader=new GLTFLoader();
-  await Promise.all(FILES.map(async(n,i)=>{const g=(await loader.loadAsync("models/"+n+".glb")).scene,c=CFG[i],holder=new THREE.Group();
+  await Promise.all(FILES.map(async(n,i)=>{const g=(await loader.loadAsync("models/"+n+".json")).scene,c=CFG[i],holder=new THREE.Group();
     g.traverse(o=>{if(o.isMesh){o.castShadow=false;if(o.material&&o.material.type==="MeshBasicMaterial"){const m=o.material;o.material=new THREE.MeshStandardMaterial({color:m.color,map:m.map,roughness:.6})}}if(/fan/i.test(o.name))fans[i]=o});
     g.rotation.set(c.rx||0,c.ry||0,0);const box=new THREE.Box3().setFromObject(g),sz=box.getSize(new THREE.Vector3()),ct=box.getCenter(new THREE.Vector3());
     const k=c.pole?c.h/Math.max(sz.x,sz.z,sz.y):c.h/sz.y;g.scale.setScalar(k);g.position.set(-ct.x*k,-box.min.y*k+c.lift,-ct.z*k);holder.add(g);
