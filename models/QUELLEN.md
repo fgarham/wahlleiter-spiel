@@ -48,3 +48,10 @@ Permission is hereby granted, free of charge, to any person obtaining a copy of 
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+## Spielwelt (welt.html)
+Die Spielwelt läuft auf der Technik von „Wolferlschlag“ (eigenes Artefakt des Projekts) mit three.js r128.
+Bäume, Gras, Blumen, Wiesenboden und Baustoff-Fotos: Poly Haven (CC0). Tiere: Microsoft Rocketbox Library (MIT, Lizenz oben).
+Fahrzeuge (CC BY 4.0): Traktor („Tractor“ von sheldon.bean), Oldtimer-Traktor („Tractor“ von le0tard), Sportwagen und Coupé („Saba V12 '95“ und „Tiara GT '83 Tuned“ von Daniel Zhabotinsky), Motorrad („Three Cylinder Naked Street Bike“ von Jamie Hamel-Smith), Custom-Motorrad („Motorcycle - Custom Bike JAWA“ von kreems), Fischerboot („Fisher boat“ von Batuhan13), Ruderboot („Rowing Boat“ von J.J.West).
+Löwe: 3D-Scan von noe-3d.at (CC0).
+Hinweis: Im Repository fehlen noch einige Texturen der Spielwelt; vollständig ist die Fassung im Claude-Artefakt.

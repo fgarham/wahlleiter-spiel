@@ -1,0 +1,14 @@
+s=open('/tmp/wolf/index.html').read()
+mod=open('/home/claude/welt/spiel_modul.js').read()
+def rep(a,b):
+    global s
+    assert a in s, a[:60]
+    s=s.replace(a,b,1)
+rep("/* ======================= Start ======================= */", mod+"\n/* ======================= Start ======================= */")
+rep("const loaded = load();","SPIEL.ruhig(); const loaded = SPIEL.laden(); SPIEL.routeVorbereiten();")
+rep("function updateAvatar(dt, t) {\n","function updateAvatar(dt, t) {\n  if (SPIEL.takt(dt, t)) return;\n")
+rep("function pick(cx, cy) {\n","function pick(cx, cy) {\n  if (!SPIEL.S.bauen) return;\n")
+rep("    spec, koerper, modell, platzieren, bereit, weg,","    laden, faerben, spec, koerper, modell, platzieren, bereit, weg,")
+rep("</head>","<style>body>*:not(#scene):not(script){display:none!important}#scene{position:fixed;inset:0;width:100%;height:100%}</style>\n</head>")
+rep("return { start, takt, vorRender,","return { modellLaden, start, takt, vorRender,")
+open('/home/claude/welt/welt.html','w').write(s)
