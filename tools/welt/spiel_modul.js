@@ -136,7 +136,7 @@ const SPIEL = (() => {
       cam.look.lerp(_v.set(F.x, groundAt(F.x, F.z) + kh + 0.6, F.z), Math.min(1, dt * 6));
       if (S.dreh) { cam.dist = lerp(cam.dist, kd0 + 2, Math.min(1, dt * 3)); cam.pitch = lerp(cam.pitch, 0.3, Math.min(1, dt * 3)); }
       const dyaw = Math.atan2(Math.sin(F.yaw + Math.PI - cam.yaw), Math.cos(F.yaw + Math.PI - cam.yaw));
-      if (!gesture && (Math.abs(F.v) > 0.5 || S.dreh)) cam.yaw += dyaw * Math.min(1, dt * 2.2);
+      cam.yaw += dyaw * Math.min(1, dt * 2.2); cam.dist = lerp(cam.dist, kd0 + 2, Math.min(1, dt * 3)); cam.pitch = lerp(cam.pitch, 0.3, Math.min(1, dt * 3));
       if (S.dreh && Math.abs(cam.dist - kd0 - 2) < 0.2 && Math.abs(dyaw) < 0.05) S.dreh = false;
     }
     av.x = cam.look.x; av.z = cam.look.z; av.speed = 0;
@@ -156,6 +156,42 @@ const SPIEL = (() => {
     get world() { return world; }, av, create, addTerrain, rebuildTerrain, groundAt, Wege, Gewaesser, setGround, setEnv, save: () => JSON.stringify(world),
     setzen(x, z, yaw = 0) { av.x = x; av.z = z; av.yaw = yaw; },
   };
+  /* ---------- Bild: weich und rundlich, mit weniger Einzelheiten (Kuwahara-Malfilter) ---------- */
+  let PP = null; const _sz = new T.Vector2();
+  function bild() {
+    if (BAUEN) { renderer.render(scene, camera); return; }
+    renderer.getDrawingBufferSize(_sz); const w = Math.max(2, Math.round(_sz.x * 0.6)), h = Math.max(2, Math.round(_sz.y * 0.6));
+    if (!PP) {
+      const rt = new T.WebGLRenderTarget(w, h, { depthBuffer: true, minFilter: T.LinearFilter, magFilter: T.LinearFilter });
+      rt.texture.encoding = renderer.outputEncoding;
+      const mat = new T.ShaderMaterial({ uniforms: { tD: { value: rt.texture }, px: { value: new T.Vector2(1 / w, 1 / h) } }, depthTest: false, depthWrite: false, toneMapped: false,
+        vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
+        fragmentShader: `uniform sampler2D tD; uniform vec2 px; varying vec2 vUv;
+          void main(){
+            vec3 m0=vec3(0.),m1=vec3(0.),m2=vec3(0.),m3=vec3(0.), q0=vec3(0.),q1=vec3(0.),q2=vec3(0.),q3=vec3(0.); float n0=0.,n1=0.,n2=0.,n3=0.;
+            for (int j = -3; j <= 3; j++) for (int i = -3; i <= 3; i++) {
+              float fi = float(i), fj = float(j); if (fi*fi + fj*fj > 10.5) continue;
+              vec3 c = texture2D(tD, vUv + vec2(fi, fj) * px * 1.15).rgb, c2 = c * c;
+              if (i <= 0 && j <= 0) { m0 += c; q0 += c2; n0 += 1.; }
+              if (i >= 0 && j <= 0) { m1 += c; q1 += c2; n1 += 1.; }
+              if (i <= 0 && j >= 0) { m2 += c; q2 += c2; n2 += 1.; }
+              if (i >= 0 && j >= 0) { m3 += c; q3 += c2; n3 += 1.; }
+            }
+            m0/=n0; m1/=n1; m2/=n2; m3/=n3;
+            vec3 v0=q0/n0-m0*m0, v1=q1/n1-m1*m1, v2=q2/n2-m2*m2, v3=q3/n3-m3*m3;
+            float s0=v0.r+v0.g+v0.b, s1=v1.r+v1.g+v1.b, s2=v2.r+v2.g+v2.b, s3=v3.r+v3.g+v3.b;
+            // weich gewichtet statt hart gewählt: keine eckigen Kanten
+            float w0=1./pow(max(s0,0.)+.0015,2.), w1=1./pow(max(s1,0.)+.0015,2.), w2=1./pow(max(s2,0.)+.0015,2.), w3=1./pow(max(s3,0.)+.0015,2.);
+            vec3 c = (m0*w0+m1*w1+m2*w2+m3*w3)/(w0+w1+w2+w3);
+            float l = dot(c, vec3(.299,.587,.114)); c = mix(vec3(l), c, 1.12);
+            gl_FragColor = vec4(c, 1.0);
+          }` });
+      const sc = new T.Scene(); sc.add(new T.Mesh(new T.PlaneGeometry(2, 2), mat));
+      PP = { rt, mat, sc, cam: new T.OrthographicCamera(-1, 1, 1, -1, 0, 1) };
+    }
+    if (PP.rt.width !== w || PP.rt.height !== h) { PP.rt.setSize(w, h); PP.mat.uniforms.px.value.set(1 / w, 1 / h); }
+    renderer.setRenderTarget(PP.rt); renderer.clear(); renderer.render(scene, camera); renderer.setRenderTarget(null); renderer.render(PP.sc, PP.cam);
+  }
   window.SPIEL_DEBUG = S; S.kam = () => [camera.position.toArray().map(v => +v.toFixed(1)), cam.look.toArray().map(v => +v.toFixed(1)), +cam.dist.toFixed(1), +cam.pitch.toFixed(2)];
-  return { laden, ruhig, takt, routeVorbereiten, S, get aktiv() { return S.aktiv; }, FIG, FIG_NAME };
+  return { bild, laden, ruhig, takt, routeVorbereiten, S, get aktiv() { return S.aktiv; }, FIG, FIG_NAME };
 })();
