@@ -218,6 +218,9 @@ footer{padding:0 max(4vw,16px) 28px;color:var(--mute);font-size:13px;max-width:1
 .fb svg{width:56px;height:62px;flex:none}
 .fb strong{display:block;font-size:17px;margin-bottom:4px}
 .src{display:block;margin-top:6px;font-size:13px;color:var(--mute)}
+.scene{font-size:15px;font-style:italic;color:inherit;opacity:.92;margin:0 0 10px;padding:8px 12px;border-left:4px solid #d9a531;background:rgba(217,165,49,.14);border-radius:6px}
+.story p{font-size:16px;line-height:1.5;margin:0 0 10px}
+.cast{font-size:14px;padding-left:18px}
 .note{font-size:14px;color:var(--mute);margin:-6px 0 12px;padding:6px 10px;border-radius:8px;background:var(--bg)}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;justify-content:flex-end}
 .setup label{display:block;font-weight:600;margin:12px 0 4px}
@@ -445,7 +448,82 @@ const C=[
 ["A","mc","Bei Einwendungen gegen einen Wahlgang: Wer entscheidet darüber?",["Der Kreisvorstand am nächsten Tag","Der Wahlausschuss oder die Ortshauptversammlung per Beschluss","Der Wirt","Die Presse"],1,"Lassen sich die Einwendungen nicht eindeutig ausräumen, sollte der Wahlgang wiederholt werden.","Anlage 2"],
 ["A","multi","Was muss nach der Versammlung aufbewahrt bzw. weitergegeben werden? (alle richtigen wählen)",["Niederschrift mindestens fünf Jahre bei den Akten","Abschrift der Niederschrift an die übergeordneten Verbände","Anwesenheitsliste und Stimmzettel bis zum Ablauf der Anfechtungsfrist","Stimmzettel sofort vernichten"],[0,1,2],"Anwesenheitsliste und Stimmzettel bei Anfechtung bis zum Abschluss des Verfahrens aufbewahren.","§ 49; § 59 Abs. 1"],
 ["A","order","Ordnet die Schritte bei einer Wahlanfechtung:",["Anfechtung innerhalb von zwei Wochen schriftlich an den Vorstand des übergeordneten Verbands","Entscheidung innerhalb weiterer zwei Wochen","Entscheidung wird den Beteiligten unverzüglich zugestellt","Ggf. Anrufung des Parteischiedsgerichts binnen zwei Wochen"],null,"So regelt es § 60.","§ 60 Abs. 1"],
-["A","mc","Was erhaltet ihr von der BWK- bzw. Bezirksgeschäftsstelle für die Meldung der Wahlergebnisse?",["Nichts","Den Vordruck für das Protokoll","Eine Urkunde für jeden Gewählten","Einen Stempel"],1,"Das Protokoll unverzüglich erstellen und weiterleiten.","Leitfaden S. 10"]
+["A","mc","Was erhaltet ihr von der BWK- bzw. Bezirksgeschäftsstelle für die Meldung der Wahlergebnisse?",["Nichts","Den Vordruck für das Protokoll","Eine Urkunde für jeden Gewählten","Einen Stempel"],1,"Das Protokoll unverzüglich erstellen und weiterleiten.","Leitfaden S. 10"],
+["V","mc","Kathi will den Termin auf den Abend der Jahreshauptversammlung des Schützenvereins legen – „da sind eh alle im Ort“. Was rät der Leitfaden?",["Gute Idee, dann kommen mehr","Den Veranstaltungskalender vor Ort beachten und Überschneidungen mit großen Vereinen möglichst vermeiden","Das ist egal","Gemeinsam mit dem Schützenverein tagen"],1,"Terminüberschneidungen mit großen Vereinen sollten möglichst vermieden werden.","Leitfaden S. 11"],
+["V","mc","Welche Satzungsfassung gilt für die Löwenbacher Wahl im Februar 2027?",["Die neue Satzung vom Parteitag im Oktober 2026","Die Satzung in der Fassung vom 13. Dezember 2025","Die Satzung von 2019","Der Ortsverband darf wählen"],1,"Die Änderungen vom Parteitag Oktober 2026 treten erst nach dem Wahlkorridor mit Eintragung ins Vereinsregister in Kraft.","Leitfaden S. 2"],
+["V","mc","Wer hat den Wahlkorridor vom 15.01. bis 15.03.2027 festgelegt?",["Der Kreisvorstand","Der Parteivorstand (Beschluss vom 19. Oktober 2026)","Der Landtag","Jeder Ortsverband selbst"],1,"Der Parteivorstand beschließt die Termine für die parteiinternen Wahlen.","§ 50 Abs. 2; Leitfaden S. 6"],
+["V","mc","Wie lange dauert die Wahlperiode, für die Sepp oder Kathi gewählt wird?",["Ein Jahr","Zwei Jahre","Vier Jahre","Sechs Jahre wie im Gemeinderat"],1,"Die Wahlperiode für parteiinterne Wahlen beträgt zwei Jahre. Nur bei den Schiedsgerichten sind es vier.","§ 50 Abs. 1"],
+["V","mc","Hans fragt: „Kann die Geschäftsstelle die Einladungen für uns verschicken?“",["Nein, das muss der OV selbst machen","Ja – das ist möglich, bitte rechtzeitig ankündigen","Nur per E-Mail","Nur gegen Gebühr"],1,"Der Versand über die Bezirks- bzw. BWK-Geschäftsstelle ist möglich.","Leitfaden S. 6"],
+["V","mc","Lukas hat zwei Probemitglieder geworben. Werden sie zur Versammlung eingeladen?",["Nein, sie sind ja keine richtigen Mitglieder","Ja – Probemitglieder müssen mit eingeladen werden, sind aber nicht stimmberechtigt","Ja, und sie dürfen mitwählen","Nur wenn sie Beitrag zahlen"],1,"Probemitglieder werden eingeladen und haben Teilnahmerecht, aber kein Stimmrecht.","Leitfaden S. 6; § 6 Abs. 6"],
+["V","mc","Was empfiehlt der Leitfaden für Probemitglieder, die ein Parteiamt übernehmen wollen?",["Gar nichts","Schon jetzt auf die künftige Regelung hinweisen und so den Übertritt zur ordentlichen Mitgliedschaft beschleunigen","Sie von Ämtern ausschließen","Sie zum Austritt bewegen"],1,"Die Satzungsänderung vom Oktober 2026 macht den Übertritt bei Übernahme eines Parteiamts künftig zur Pflicht.","Leitfaden S. 5"],
+["V","mc","Toni bietet seinen kleinen Stüberl-Raum an: 40 Plätze, Tische dicht an dicht. Ihr erwartet 60 Leute. Was ist das Problem?",["Gar keins","Der Raum muss eine geheime Wahl ermöglichen – und es braucht Platz für den Wahlausschuss","Nur die Garderobe ist zu klein","Es gibt zu wenige Steckdosen"],1,"Raumgröße und Sitzordnung müssen das verdeckte Ausfüllen erlauben; der Wahlausschuss braucht Platz, idealerweise etwas abseits.","Leitfaden S. 8"],
+["V","mc","Wo sollte der Wahlausschuss im Saal sitzen?",["Mitten zwischen den Kandidaten","Mit genügend Platz, idealerweise etwas abseits, damit ungestört und schnell ausgezählt werden kann","Am Stammtisch","Draußen vor der Tür"],1,"So steht es unter „Versammlungsraum“ im Leitfaden.","Leitfaden S. 8"],
+["V","mc","Vroni fragt: „Wie unterscheiden wir die Stimmzettel der vielen Wahlgänge?“",["Gar nicht, das sieht man schon","Durch Nummerierung oder Farbe – für jeden Wahlgang einen eigenen Stimmzettel","Durch Unterschrift des Wählers","Durch den Namen des Kandidaten"],1,"Für jeden Wahlgang ist ein eigener, unterscheidbarer Stimmzettel erforderlich.","Leitfaden S. 8"],
+["V","mc","Kathi plant zusätzlich zu den Wahlen eine Diskussion über das neue Baugebiet. Was sagt der Leitfaden dazu?",["Verboten – nur Wahlen auf die Tagesordnung","Empfohlen – weitere spannende Themen vor Ort machen die Versammlung lebendig","Nur mit Zustimmung des Kreisverbands","Nur nach Mitternacht"],1,"Der Leitfaden empfiehlt zusätzliche politische Themen und echte Mitwirkungsmöglichkeiten.","Leitfaden S. 11"],
+["V","multi","Sepp und Kathi wollen die Versammlung bewerben. Was empfiehlt der Leitfaden? (alle richtigen wählen)",["Den Termin vorab auf Social Media bewerben","Die lokale Presse einladen","Bürger des Orts als Gäste einladen","Den Termin geheim halten, damit nur Mitglieder kommen"],[0,1,2],"Die Satzung erlaubt, Presse und Öffentlichkeit als Gäste einzuladen – das soll man nutzen.","Leitfaden S. 4"],
+["E","mc","Ein Mann im Trachtenjanker will einen Stimmzettel. Vroni kennt ihn nicht, und Maria auch nicht. Was darf Maria als Versammlungsleiterin tun?",["Nichts, sie muss ihm den Zettel geben","Bei Zweifeln an seiner Identität den Ausweis verlangen","Ihn wegschicken, ohne zu fragen","Den Wirt fragen"],1,"Bei Identitätszweifeln kann der Versammlungsleiter eine Ausweiskontrolle durchführen.","§ 45 Abs. 6; Leitfaden S. 9"],
+["E","mc","Ein Stammgast behauptet, Kathis Freund sei „gar nicht der, für den er sich ausgibt“. Maria selbst kennt ihn gut. Muss sie eine Ausweiskontrolle durchführen?",["Ja, sobald irgendwer Zweifel äußert","Nein – zweifeln nur Dritte und hat sie selbst keine Zweifel, ist sie nicht dazu verpflichtet","Ja, bei allen Anwesenden","Nur wenn die Presse da ist"],1,"Entscheidend sind die Zweifel des Versammlungsleiters.","Leitfaden S. 9; § 45 Abs. 6"],
+["E","mc","Frau Kerschbaumer ist vor sechs Wochen aus dem OV Moosdorf nach Löwenbach gewechselt. Darf sie mitwählen?",["Ja, sie war ja vorher schon Mitglied","Nein – bei einem Verbandswechsel ruht das aktive Wahlrecht zwei Monate, außer die Versammlung beschließt einstimmig und geheim eine Ausnahme","Ja, wenn Moosdorf zustimmt","Nur bei den Delegierten"],1,"Die Karenzzeit gilt auch beim Verbandswechsel.","§ 6 Abs. 2 S. 2–3; Leitfaden S. 7"],
+["E","mc","Lukas ist seit drei Wochen Mitglied. Darf er für den Vorstand kandidieren?",["Nein, erst nach zwei Monaten","Ja – das passive Wahlrecht beginnt sofort mit der Mitgliedschaft","Nur als Kassenprüfer","Nur mit Zustimmung von Maria"],1,"Aktiv wählen darf er (ohne Ausnahmebeschluss) noch nicht, gewählt werden aber schon.","§ 6 Abs. 2 S. 4; Leitfaden S. 7"],
+["E","mc","Das Probemitglied Anna wird an diesem Abend von Lukas überzeugt und will sofort Vollmitglied werden. Darf sie heute mitwählen?",["Ja, ab Unterschrift","Nein – auch nach dem Übertritt gilt grundsätzlich die Karenzzeit von zwei Monaten, außer die Versammlung beschließt einstimmig und geheim eine Ausnahme","Ja, wenn sie einen Monatsbeitrag zahlt","Nur bei den Kassenprüfern"],1,"Für Probemitglieder, die die ordentliche Mitgliedschaft erwerben, gilt § 6 Abs. 2 S. 1 und 3 entsprechend.","§ 6 Abs. 6 S. 4"],
+["E","mc","Der Sohn eines Mitglieds ist als Gast da und hat sich in die Gästeliste eingetragen. Er will einen Stimmzettel „nur zum Spaß“.",["Geht, solange er ihn nicht einwirft","Nein – Wahlunterlagen gibt es nur für Stimmberechtigte nach Eintrag in die Anwesenheitsliste","Ja, wenn der Vater zustimmt","Ja, bei Sammelabstimmungen"],1,"Wahlunterlagen werden nur an Stimmberechtigte ausgegeben.","§ 55 Abs. 1; Leitfaden S. 8"],
+["E","mc","Wann darf Vroni einem Mitglied den Stimmzettelblock aushändigen?",["Sobald es den Saal betritt","Erst nach der eigenhändigen Eintragung in die Anwesenheitsliste","Nach dem ersten Bier","Erst bei Beginn der Neuwahlen, egal ob eingetragen"],1,"Die Wahlunterlagen dürfen erst nach Eintragung ausgehändigt werden.","§ 55 Abs. 1 S. 3"],
+["E","mc","Maria hat eine Erkältung und will per Videoanruf mitwählen. Geht das in der Präsenzversammlung?",["Ja, Video zählt als anwesend","Nein – zur Stimmabgabe ist persönliche Anwesenheit erforderlich","Ja, wenn jemand ihr Handy hochhält","Nur beim Ortsvorsitz"],1,"Virtuelle Teilnahme gibt es nur bei ausdrücklich virtuell oder teilvirtuell durchgeführten Versammlungen.","§ 44 Abs. 1 S. 2; § 42 Abs. 1a"],
+["E","multi","Was stellt Maria bei der Eröffnung fest oder prüft sie bei Bedarf? (alle richtigen wählen)",["Form- und fristgerechte Ladung","Beschlussfähigkeit","Bei Bedarf: Stimmberechtigung und Ordnungsmäßigkeit der Wahlunterlagen","Die Wahlsieger"],[0,1,2],"So steht es im Leitfaden unter „Eröffnung“.","Leitfaden S. 9"],
+["E","order","Was passiert am Eingang mit Lukas? Bringt es in die richtige Reihenfolge:",["Vroni sucht seinen Namen in der Liste der Geschäftsstelle","Lukas trägt sich eigenhändig ein und unterschreibt","Er erhält seine Wahlunterlagen","Er setzt sich auf seinen Platz"],null,"Die Anwesenheitsliste der Geschäftsstelle zeigt auch, wer wegen der Karenzzeit nicht stimmberechtigt ist.","Leitfaden S. 7–8; § 55 Abs. 1"],
+["W","mc","Sepp will, dass sein Bruder Franz im Wahlausschuss zählt. Kathi protestiert. Was ist rechtlich entscheidend?",["Verwandte von Kandidaten sind gesetzlich ausgeschlossen","Die Versammlung beruft den Wahlausschuss in offener Abstimmung – wer das Vertrauen der Mehrheit hat, wird berufen","Kathi darf ein Veto einlegen","Der Kreisvorsitzende entscheidet"],1,"Die Satzung verlangt die Berufung durch die Versammlung in offener Abstimmung. Ein ausgewogener Wahlausschuss schafft Vertrauen.","§ 55 Abs. 2"],
+["W","mc","Gerda gehört dem OV Moosdorf an, nicht Löwenbach. Darf sie den Wahlausschuss leiten?",["Nein, nur Mitglieder des eigenen OV","Ja – Mitglieder des Wahlausschusses müssen nicht dem wählenden Organ angehören, aber CSU-Mitglied sein","Nur als Helferin","Nur mit Erlaubnis des Bezirks"],1,"So regelt es die Satzung ausdrücklich.","§ 55 Abs. 2 S. 2"],
+["W","mc","Wer leitet die Versammlung ab TOP 2.1?",["Weiterhin Maria","Der Vorsitzende des Wahlausschusses – hier Gerda","Die Kandidaten abwechselnd","Der Schatzmeister"],1,"Der Vorsitzende des Wahlausschusses übernimmt ab hier die Leitung.","Anlage 2; Anlage 3"],
+["W","mc","Wer schreibt im Wahlausschuss das Protokoll über die Wahlen?",["Niemand","Der Protokollführer des Wahlausschusses","Der Redakteur der Lokalzeitung","Ein Kandidat"],1,"Der Wahlausschuss besteht aus Vorsitzendem, Beisitzern, Protokollführer und Helfern.","Anlage 3, TOP 2.1"],
+["W","mc","Lukas fragt: „Kann ich als Helfer zählen, obwohl ich erst seit drei Wochen Mitglied bin?“",["Nein, Helfer brauchen Stimmrecht","Ja – Helfer müssen nicht stimmberechtigt sein; Mitglied in CSU, Arbeitsgemeinschaft oder Arbeitskreis genügt","Nur wenn er volljährig ist und Stimmrecht hat","Nein, nur Vorstandsmitglieder zählen"],1,"Die Satzung verlangt für Helfer nur die Mitgliedschaft (für Helfer genügt AG oder AK).","§ 55 Abs. 2"],
+["W","mc","Wann gibt Gerda bekannt, welche Wahlunterlagen die Mitglieder erhalten haben?",["Gar nicht","Zu Beginn von TOP 2.7 Neuwahlen, zusammen mit der Zahl der anwesenden Stimmberechtigten","Erst nach dem letzten Wahlgang","Nur auf Nachfrage"],1,"Das gehört zu den allgemeinen Feststellungen vor den Wahlgängen.","Anlage 3, TOP 2.7"],
+["W","mc","Im Stimmzettelblock für die Einzelwahlen sind die Zettel nummeriert. Wofür?",["Zur Dekoration","Damit für jeden Wahlgang der richtige, unterscheidbare Zettel verwendet wird","Damit man weiß, wer gewählt hat","Für die Tombola"],1,"Die Muster-Niederschrift nennt einen Block nummerierter Stimmzettel für die Einzelwahlen.","Anlage 3; Leitfaden S. 8"],
+["W","multi","Welche Wahlunterlagen erhalten die Löwenbacher laut Muster-Niederschrift? (alle richtigen wählen)",["Block mit nummerierten Stimmzetteln für die Einzelwahlen","Stimmzettel für die Beisitzer in Sammelabstimmung","Stimmzettel für Delegierte und Ersatzdelegierte in die Kreisvertreterversammlung","Einen Briefwahlschein"],[0,1,2],"Briefwahl gibt es bei der Ortshauptversammlung nicht.","Anlage 3, TOP 2.7"],
+["B","mc","Lukas fragt in der Aussprache kritisch nach der Sommerfest-Bühne. Hans wird rot. Ist die Frage zulässig?",["Nein, Kritik am Vorstand ist unzulässig","Ja – nach dem Finanzbericht ist Aussprache vorgesehen, Fragen gehören dazu","Nur schriftlich","Nur wenn die Kassenprüfer zustimmen"],1,"Jedes Mitglied darf an der Willensbildung durch Diskussion mitwirken.","§ 6 Abs. 1; Anlage 2, TOP 2.3"],
+["B","mc","Wer hat die Kasse vor der Versammlung geprüft?",["Der Schatzmeister selbst","Die beiden Kassenprüfer – die Prüfung muss rechtzeitig veranlasst werden","Die Presse","Der Wirt"],1,"Rechtzeitig die Kassenprüfung veranlassen.","§ 73 Abs. 4; Leitfaden S. 8"],
+["B","mc","Sepp ruft: „Die Berichte kennen wir doch, lasst uns gleich wählen!“ Darf Gerda die Berichte überspringen?",["Ja, wenn die Mehrheit klatscht","Nein – die Berichte sind Pflichtaufgaben der Ortshauptversammlung und stehen auf der Tagesordnung","Ja, außer dem Finanzbericht","Ja, wenn Maria zustimmt"],1,"Die Entgegennahme der Berichte gehört zu den Aufgaben der Ortshauptversammlung.","§ 14 Abs. 2 Nr. 2–4; Anlage 1"],
+["B","mc","Maria berichtet über die Teilhabe von Frauen. Welches Ziel nennt der Leitfaden für die Besetzung von CSU-Ämtern?",["Ein Drittel","Die Hälfte der CSU-Ämter soll mit Frauen besetzt sein","Ein Viertel","Es gibt kein Ziel"],1,"Bei den Wahlen soll auf diese Zielsetzung hingewirkt werden.","Leitfaden S. 9"],
+["B","mc","Die Entlastung wird offen abgestimmt: 31 dafür, 9 dagegen, 6 Enthaltungen. Ergebnis?",["Abgelehnt, weil Enthaltungen mitzählen","Entlastet – einfache Mehrheit der abgegebenen gültigen Stimmen","Unentschieden","Nur Teilentlastung"],1,"Enthaltungen sind keine gültigen Stimmen.","§ 48 Abs. 1; § 55 Abs. 5"],
+["B","mc","Hans soll entlastet werden, ist aber selbst stimmberechtigtes Mitglied. Was sagt der Ablaufplan zur Entlastung des Vorstands?",["Er muss den Saal verlassen","Beschluss mit einfacher Mehrheit in offener Abstimmung, wenn nicht ein Fünftel geheime Abstimmung verlangt","Nur die Kassenprüfer stimmen ab","Der Kreisvorstand entlastet"],1,"Der Ablaufplan regelt Form und Mehrheit der Entlastung.","Anlage 2/3, TOP 2.6"],
+["B","mc","Die Entlastung wird verweigert. Darf Hans trotzdem erneut als Schatzmeister kandidieren?",["Nein, nie mehr","Ja – die Entlastung ist keine Voraussetzung für eine Neuwahl","Nur nach einem Jahr Pause","Nur als Beisitzer"],1,"Die Entlastung stellt nur von möglichen Regressansprüchen frei.","Anlage 2, TOP 2.6"],
+["B","mc","Ein Mitglied stellt in der Aussprache den Antrag, der OV solle sich für einen Radweg einsetzen. Geht das, obwohl der Antrag nicht vorher eingereicht war?",["Nein, Anträge müssen immer zwei Wochen vorher kommen","Ja – Anträge zu Tagesordnungspunkten können in der Sitzung mündlich gestellt werden","Nur schriftlich","Nur wenn Maria zustimmt"],1,"Fristen gelten für eigenständige Anträge, die auf die Tagesordnung sollen; zu Tagesordnungspunkten ist ein mündlicher Antrag möglich.","§ 47 Abs. 3–4"],
+["B","mc","Wie lange sollte es höchstens dauern, bis ein Antragsteller über das Ergebnis seines Antrags informiert wird?",["Zwei Wochen","Spätestens binnen sechs Monaten","Zwei Jahre","Gar nicht"],1,"Der Vorstand berichtet außerdem mindestens einmal jährlich über die Anträge.","§ 47 Abs. 6"],
+["B","multi","Welche Berichte stehen in Löwenbach auf der Tagesordnung? (alle richtigen wählen)",["Arbeitsbericht der Ortsvorsitzenden","Finanzieller Rechenschaftsbericht und Bericht der Kassenprüfer","Berichte der kommunalen Mandatsträger","Bericht über Mitgliederentwicklung und Teilhabe","Bericht des Wirts über den Umsatz"],[0,1,2,3],"Das sind die Pflichtberichte nach Satzung und Mustereinladung.","§ 14 Abs. 2; Anlage 1"],
+["N","mc","Gerda will Sepp und Kathi in einem gemeinsamen Wahlgang mit den Stellvertretern wählen lassen. Geht das?",["Ja, das spart Zeit","Nein – Vorsitzende sind in Einzelabstimmung zu wählen","Ja, in Blockwahl","Ja, wenn beide zustimmen"],1,"Der Ortsvorsitz wird in Einzelabstimmung mit absoluter Mehrheit gewählt.","§ 54 Abs. 1; § 56 S. 1"],
+["N","mc","Ortsvorsitz: 96 gültige Stimmen. Sepp 47, Kathi 46, NEIN 3. Ergebnis?",["Sepp ist gewählt","Stichwahl zwischen Sepp und Kathi","Neuer Wahlgang mit neuen Vorschlägen","Losentscheid"],1,"Absolute Mehrheit wären 49. Die Bewerber zusammen haben über 50 % → Stichwahl der beiden.","§ 56 S. 1; § 58 Abs. 1"],
+["N","mc","In der Stichwahl um den Ortsvorsitz: Sepp 48, Kathi 48, NEIN 2. Was jetzt?",["Neue Stichwahl bis jemand gewinnt","Das Los entscheidet – Nein-Stimmen sind in der Stichwahl ungültig","Sepp gewinnt, weil er älter ist","Maria bleibt im Amt"],1,"Bei Stichwahlen entscheidet bei Stimmengleichheit das Los.","§ 58 Abs. 1 S. 4; § 55 Abs. 5 S. 2"],
+["N","mc","Ortsvorsitz, drei Bewerber: Sepp 40, Kathi 25, Xaver 25, 100 gültig. Was passiert?",["Stichwahl Sepp gegen Kathi","Zuerst Stichwahl zwischen Kathi und Xaver; der Sieger tritt dann in der Stichwahl gegen Sepp an","Sepp ist gewählt","Neuer Wahlgang"],1,"Bei Gleichstand zwischen zweitem und drittem Bewerber gibt es zuerst eine Stichwahl zwischen diesen beiden.","§ 58 Abs. 1 S. 2–3"],
+["N","mc","Werden die Stellvertreter in Einzel- oder Sammelabstimmung gewählt?",["Immer in Sammelabstimmung","Grundsätzlich frei – auf Beschluss der Versammlung in Einzelabstimmung (dann mit absoluter Mehrheit)","Immer per Handzeichen","Durch die Ortsvorsitzende ernannt"],1,"Der Ablaufplan sieht für die Stellvertreter einzelne Wahlgänge vor.","§ 54 Abs. 1–2; Anlage 2"],
+["N","mc","Beisitzerwahl in Sammelabstimmung: 10 Vorschläge für 8 Plätze. Auf einem Zettel steht ein Name, der nicht vorgeschlagen wurde. Was gilt?",["Die Stimme zählt","Diese Stimme ist ungültig – wählbar sind nur Vorgeschlagene, wenn es mehr Vorschläge als Plätze gibt","Der ganze Wahlgang ist ungültig","Der Name kommt automatisch auf die Liste"],1,"Gibt es nicht mehr Vorschläge als Plätze, sind auch andere Personen wählbar.","§ 57 Abs. 2; Anlage 3"],
+["N","mc","Beisitzerwahl als Blockwahl über eine vorbereitete Liste. Ein Mitglied streicht einen Namen auf seinem Zettel. Gültig?",["Nein, Streichungen machen den Zettel ungültig","Ja – Streichungen sind zulässig, der Stimmzettel bleibt gültig","Nur wenn höchstens ein Name gestrichen wird","Nur mit Unterschrift"],1,"So regeln es Satzung und Leitfaden zur Blockwahl.","§ 57 Abs. 6; Leitfaden S. 10"],
+["N","mc","Bei der Blockwahl beantragt Lukas, eine weitere Person auf die Liste zu setzen. Was muss Gerda tun?",["Den Antrag ablehnen – Listen sind fix","Den Änderungsantrag zulassen und vorweg in Einzelabstimmung darüber abstimmen lassen","Lukas von der Wahl ausschließen","Den Kreisvorstand anrufen"],1,"Änderungsanträge müssen zugelassen werden.","§ 57 Abs. 6 S. 3"],
+["N","mc","Beisitzer, Sammelabstimmung: Platz 8 und 9 haben gleich viele Stimmen. Was passiert?",["Beide sind gewählt","Losentscheid – außer die Versammlung beschließt eine Stichwahl","Der Ältere ist gewählt","Neuwahl aller Beisitzer"],1,"Bei Sammelabstimmungen entscheidet beim letzten Platz grundsätzlich das Los.","§ 58 Abs. 4"],
+["N","mc","Der Losentscheid um Platz 8 der Ersatzdelegierten kann nicht mehr am Abend stattfinden, weil Toni schließt. Was nun?",["Die Wahl ist ungültig","Der Wahlausschuss kann den Losentscheid nach Ende der Versammlung nachholen","Beide sind Ersatzdelegierte","Es entscheidet die Kreisgeschäftsstelle"],1,"Das sieht die Satzung ausdrücklich vor.","§ 58 Abs. 4 S. 2"],
+["N","mc","Kathi wird Ortsvorsitzende und ist schon Vorsitzende der Frauen-Union im Kreis. Darf sie beide Ämter haben?",["Nein, nur ein Vorsitzendenamt","Ja – bis zu zwei Vorsitzendenämter sind erlaubt (eines soll es sein)","Nur mit Erlaubnis des Bezirks","Nein, FU-Ämter sind unvereinbar"],1,"Jedes Mitglied soll nur eines und darf höchstens zwei Vorsitzendenämter ausüben.","§ 52 Abs. 1"],
+["N","mc","Ein Kandidat für den Vorsitz arbeitet hauptberuflich bei der CSU-Kreisgeschäftsstelle. Darf er Kreisvorsitzender werden?",["Ja, ohne Einschränkung","Nein – hauptberufliche Mitarbeiter können nicht Vorsitzende des Verbands sein, in dem sie beschäftigt sind","Nur ehrenamtlich","Nur wenn er kündigt, nach zwei Jahren"],1,"Für den Ortsvorsitz in Löwenbach spräche dagegen nichts gegen ihn.","§ 52 Abs. 1 S. 3"],
+["N","mc","Kathi hat bisher den Internetbeauftragten gemacht. Gibt es diese Funktion noch, wenn eine Digitalbeauftragte gewählt wird?",["Nein, sie fällt weg","Ja – der Internetbeauftragte wird vom Vorstand bestimmt und kann in Personalunion vom Digitalbeauftragten ausgeübt werden","Er wird von der Versammlung gewählt","Nur in Großstädten"],1,"Der Digitalbeauftragte ist gewähltes Vorstandsmitglied.","Leitfaden S. 10; § 16 Abs. 1 Nr. 5"],
+["N","mc","Wer gehört dem Ortsvorstand mit beratender Stimme an?",["Der Kassenprüfer","Der Ortsgeschäftsführer","Der Wirt","Der Redakteur"],1,"Der Ortsgeschäftsführer wird vom Ortsvorstand auf Vorschlag des Ortsvorsitzenden berufen.","§ 16 Abs. 1 Nr. 10; Abs. 2 Nr. 9"],
+["N","mc","Die JU-Ortsvorsitzende sitzt im Ortsvorstand. Muss sie dafür heute gewählt werden?",["Ja, als Beisitzerin","Nein – sie gehört dem Ortsvorstand kraft Amtes an","Ja, in Einzelabstimmung","Nur wenn sie über 25 ist"],1,"Ebenso die Vorsitzenden von Frauen-Union und Senioren-Union.","§ 16 Abs. 1 Nr. 7–9"],
+["N","mc","Ein gewählter Beisitzer ist nicht anwesend, hat aber vorher schriftlich zugesagt, die Wahl anzunehmen. Was gilt?",["Die Wahl ist ungültig","Seine schriftliche Zustimmung genügt, die Wahl zählt","Er muss bis Mitternacht kommen","Ein Ersatzbeisitzer rückt nach"],1,"Nur ein verweigertes oder bedingtes Einverständnis macht Stimmen ungültig.","§ 55 Abs. 5; Anlage 2"],
+["N","mc","Löwenbach liegt mit zwei anderen OV in einer Gemeinde. Zusammen haben sie 650 Mitglieder. Was gilt für die Gemeindeversammlung?",["Alle Mitglieder kommen wie bisher","Sie setzt sich mit Beginn der nächsten Wahlperiode aus Delegierten der Ortsverbände zusammen","Es gibt keine Gemeindeversammlung","Der Kreisvorstand entscheidet"],1,"Ab 600 Mitgliedern ist die Delegiertenversammlung Pflicht, ab 300 kann sie beschlossen werden.","§ 15 Abs. 2"],
+["N","mc","Für die Gemeindeversammlung wählt Löwenbach (46 Mitglieder) Delegierte. Wie viele?",["5","10","4","46"],1,"Je angefangene fünf Mitglieder ein Delegierter und ein Ersatzdelegierter: 46 → 10.","§ 15 Abs. 2 S. 3"],
+["N","mc","Kreisverband mit 450 Mitgliedern, Löwenbach hat 46. Wie viele Delegierte in die Kreisvertreterversammlung?",["5","10","4","3"],1,"Bis 500 Mitglieder im Kreisverband: je angefangene fünf → 46 ergibt 10.","§ 14 Abs. 2 Nr. 6 a"],
+["N","mc","Kreisverband mit 2.400 Mitgliedern, OV mit 46 Mitgliedern. Wie viele Delegierte?",["3","4","5","10"],1,"Über 2.000 Mitglieder: je angefangene fünfzehn → 46 ergibt 4.","§ 14 Abs. 2 Nr. 6 c"],
+["N","mc","Ein frisch gewählter Delegierter zieht im Sommer weg und scheidet aus. Was passiert?",["Nachwahl in einer neuen Versammlung","Der Ersatzdelegierte mit der nächsthöchsten Stimmenzahl rückt für den Rest der Wahlperiode nach","Der Platz bleibt leer","Maria bestimmt einen Nachfolger"],1,"Deshalb ist die Reihenfolge der Ersatzdelegierten so wichtig.","§ 51 Abs. 3"],
+["N","multi","Wer ist bei der Wahl zum Ortsvorsitz NICHT wählbar? (alle richtigen wählen)",["Ein Nichtmitglied","Ein Mitglied, dessen Rechte ruhen","Ein Probemitglied","Ein Mitglied seit drei Wochen"],[0,1],"Probemitglieder und Neumitglieder sind wählbar – das passive Wahlrecht beginnt mit der Mitgliedschaft.","Leitfaden S. 7; Anlage 4"],
+["N","order","Ordnet die Stichwahl-Kette, wenn beim Ortsvorsitz zwischen Platz 2 und 3 Gleichstand herrscht:",["Wahlgang ohne absolute Mehrheit, Bewerber zusammen über 50 %","Stichwahl zwischen Platz 2 und Platz 3","Stichwahl zwischen dem Sieger daraus und Platz 1","Bei Gleichstand in der letzten Stichwahl: Los"],null,"So regelt es § 58 Abs. 1.","§ 58 Abs. 1"],
+["A","mc","Ein Stammgast will die Wahl anfechten, weil „das Ergebnis eh abgesprochen war“. An wen muss er sich wenden?",["An die Presse","Schriftlich innerhalb von zwei Wochen an den Vorstand des übergeordneten Verbands","An den Wirt","An das Amtsgericht"],1,"Der übergeordnete Verband entscheidet innerhalb weiterer zwei Wochen.","§ 60 Abs. 1"],
+["A","mc","Der Kreisvorstand gibt einer Anfechtung statt. Kann er anordnen, dass seine Entscheidung sofort gilt?",["Nein, erst nach dem Schiedsgericht","Ja – er kann den sofortigen Vollzug bis zur rechtskräftigen Klärung anordnen","Nur mit Zustimmung des OV","Nur im Wahlkorridor"],1,"Er kann die Geschäfte auch einem Mitglied übertragen.","§ 60 Abs. 2"],
+["A","mc","Hans will die Stimmzettel gleich ins Altpapier werfen: „Ist doch alles erledigt.“ Was sagst du?",["Passt","Nein – bis zum Ablauf der Anfechtungsfrist aufbewahren, bei einer Anfechtung bis zum Abschluss des Verfahrens","Nur die ungültigen aufheben","Alle sofort verbrennen"],1,"Ebenso die Anwesenheitsliste.","§ 59 Abs. 1 S. 2"],
+["A","mc","Vroni fragt: „Wie lange heben wir die Niederschrift auf?“",["Zwei Wochen","Mindestens fünf Jahre bei den Akten des Verbands","Bis zur nächsten Wahl","Gar nicht, die Geschäftsstelle hat eine Kopie"],1,"Niederschriften sind mindestens fünf Jahre aufzubewahren.","§ 49"],
+["A","mc","Was fragt Gerda ganz am Ende aller Wahlgänge?",["Wer Nachtisch möchte","Ob Einwendungen gegen die durchgeführten Wahlen erhoben werden","Ob jemand noch kandidieren will","Ob die Presse zufrieden ist"],1,"Bei Einwendungen ist ein Beschluss herbeizuführen; im Zweifel den Wahlgang wiederholen.","Anlage 2"],
+["A","mc","Ein Gewählter erklärt am nächsten Tag seinen Rücktritt als Beisitzer per WhatsApp an Kathi. Reicht das?",["Ja, WhatsApp ist schriftlich genug","Der Rücktritt ist schriftlich gegenüber der Vorsitzenden zu erklären – eine formlose Nachricht reicht nicht sicher","Ja, wenn Kathi mit Daumen hoch antwortet","Rücktritte sind nicht erlaubt"],1,"Am besten einen unterschriebenen Brief an die Ortsvorsitzende.","§ 51 Abs. 1"],
+["A","mc","Ein Beisitzer tritt im Herbst zurück. Wann wird nachgewählt?",["Gar nicht, bis zur nächsten Wahl","Bei der nächsten Versammlung, für den Rest der Wahlperiode","Sofort per Umlaufbeschluss","Durch den Kreisvorstand"],1,"Für Vorstandsmitglieder und Kassenprüfer gilt das gleichermaßen.","§ 51 Abs. 2"],
+["A","mc","Kathi will auf Social Media über den Abend berichten. Was empfiehlt der Leitfaden?",["Nur ein Foto vom Buffet","Einen kompakten Bericht mit den zentralen Inhalten und den schönsten Fotos – mit Hilfe der CSU-KI","Gar nichts posten","Das Wahlprotokoll abfotografieren"],1,"Ist keine Presse vor Ort, schreibt man selbst einen Pressebericht.","Leitfaden S. 4"],
+["A","mc","Der Redakteur musste vor den Wahlen gehen. Was tut der OV?",["Nichts","Selbst einen Pressebericht schreiben und mit geeigneten Bildern an die Redaktionen geben","Bei der Zeitung anrufen und schimpfen","Warten, bis jemand fragt"],1,"So empfiehlt es der Leitfaden.","Leitfaden S. 4"],
+["A","mc","Wo findet der neue Vorstand laufend aktuelle Informationen der Landesleitung?",["Nur im Gemeindeblatt","Über die Bezirks- bzw. BWK-Geschäftsstelle, auf csu.de und im Mitgliedercockpit","Bei Toni am Stammtisch","Nirgends"],1,"Das Material kann man den Mitgliedern auch auf der Versammlung mitgeben.","Leitfaden S. 12"],
+["A","multi","Was steht in Vronis Niederschrift über die Wahlen? (alle richtigen wählen)",["Zusammensetzung des Wahlausschusses","Zahl der anwesenden Stimmberechtigten","Ergebnisse jedes Wahlgangs","Annahme der Wahl durch die Gewählten","Wer für Sepp und wer für Kathi gestimmt hat"],[0,1,2,3],"Die Wahl ist geheim – wer wen gewählt hat, steht nirgends.","Anlage 3; § 55 Abs. 4"],
+["A","order","Was macht der neue Vorstand nach der Wahlnacht? Ordnet es:",["Niederschrift unterschreiben","Niederschrift unverzüglich an die BWK- bzw. Bezirksgeschäftsstelle","Anwesenheitsliste und Stimmzettel bis zum Ablauf der Anfechtungsfrist aufbewahren","Niederschrift mindestens fünf Jahre bei den Akten behalten"],null,"Aufbewahrung und Weitergabe sind Pflicht.","§ 49; § 59; Leitfaden S. 10"]
 ];
 
 const G=[
@@ -490,6 +568,114 @@ const EV=[
 {b:1,ti:"Falsche Folie",q:"Der Beamer zeigt statt der Wahlvorschläge das Urlaubsfoto vom Ortsvorsitzenden in Badehose. Großes Gelächter, kurze Pause.",pts:-1},
 {b:1,ti:"Leberkäs alle",q:"Die Leberkässemmeln sind schon vor TOP 2 aus. Die Aussprache zu den Berichten wird … lebhaft.",pts:-2}
 ];
+
+// ===================== Geschichte: Die Löwenbacher Wahl =====================
+// Fiktiver CSU-Ortsverband Löwenbach. Alle Personen sind frei erfunden.
+const CAST={
+ maria:"Maria Seidl (Ortsvorsitzende, tritt nicht mehr an)",
+ sepp:"Sepp Gruber (Landwirt, langjähriger Stellvertreter, kandidiert für den Vorsitz)",
+ kathi:"Kathi Brunner (29, Digitalbeauftragte, kandidiert für den Vorsitz)",
+ hans:"Hans Wimmer (Schatzmeister)",
+ vroni:"Vroni Maier (Schriftführerin)",
+ lukas:"Lukas Hofer (19, Neumitglied aus der JU)",
+ gerda:"Dr. Gerda Lindner (Notarin a. D., leitet später den Wahlausschuss)",
+ toni:"Toni (Wirt im Gasthaus „Zum Goldenen Löwen“)"
+};
+const STORY={
+ prolog:{ti:"Prolog: Ein Abschied kündigt sich an",txt:"Löwenbach, Mitte Dezember 2026. Auf der Weihnachtsfeier des Ortsverbands klopft Maria Seidl an ihr Glas: „Nach acht Jahren als Ortsvorsitzende trete ich im Frühjahr nicht mehr an.“ Stille – dann tuscheln alle. Noch am selben Abend erklären zwei, dass sie kandidieren wollen: Sepp Gruber, Landwirt und seit Jahren Marias Stellvertreter, und Kathi Brunner, die junge Digitalbeauftragte. Maria sieht euch an: „Ihr übernehmt die Wahlleitung. Egal wer gewinnt – die Wahl muss so sauber sein, dass sie niemand anfechten kann.“ Euer Weg führt vom Gruberhof bis zum Löwen-Denkmal am Dorfplatz. Leo begleitet euch."},
+ kap:{
+  V:{ti:"Kapitel 1 · Am Küchentisch auf dem Gruberhof",txt:"Januar. Auf Sepps Küchentisch liegen Mitgliederliste, Kalender und ein Teller Schmalznudeln. Der Wahlkorridor läuft vom 15. Januar bis 15. März. Toni hat im „Goldenen Löwen“ nur noch den Freitag, 26. Februar frei. Jetzt muss alles stimmen: Termin, Einladung, Tagesordnung, Stimmzettel. Ein Formfehler jetzt – und im Februar gibt es Streit."},
+  E:{ti:"Kapitel 2 · Freitag, 19:00 Uhr – der Saal füllt sich",txt:"Im Nebenzimmer des „Goldenen Löwen“ riecht es nach Schweinsbraten. Vroni sitzt am Eingang mit der Anwesenheitsliste, daneben ein Stapel Stimmzettelblöcke. Es kommen Stammgäste, Neugierige, ein Redakteur der Lokalzeitung – und erstaunlich viele junge Leute, die Kathi mitgebracht hat. Sepps Stammtischbrüder sind auch alle da. Wer darf heute mitstimmen und wer nur zuhören?"},
+  W:{ti:"Kapitel 3 · Wer zählt, trägt Verantwortung",txt:"Maria eröffnet die Versammlung, dann wird es ernst: Ein Wahlausschuss muss her. Die Stimmung ist angespannt, beide Lager beäugen sich. Maria schlägt Dr. Gerda Lindner vor, Notarin im Ruhestand aus dem Nachbarort – „die kennt keiner von uns gut genug, um parteiisch zu sein“. Jetzt braucht es ein Team, dem alle vertrauen."},
+  B:{ti:"Kapitel 4 · Bilanz und Rechenschaft",txt:"Gerda hat die Leitung übernommen. Maria hält ihren letzten Arbeitsbericht, dann legt Hans seine Kassenbücher auf den Tisch. Lukas aus der JU hebt die Hand: „Wieso haben wir eigentlich so viel für die Sommerfest-Bühne ausgegeben?“ Gemurmel. Jetzt zeigt sich, ob die Berichte sauber sind – und ob der alte Vorstand entlastet wird."},
+  N:{ti:"Kapitel 5 · Die Stunde der Wahl",txt:"21:14 Uhr. Gerda tippt ans Mikrofon: „Wir kommen zu den Neuwahlen.“ Sepp richtet seine Krawatte, Kathi atmet tief durch. Die Stimmzettel liegen bereit, die Wahlblenden stehen. Ortsvorsitz, Stellvertreter, Schatzmeister, Schriftführer, Digitalbeauftragte, Beisitzer, Kassenprüfer, Delegierte – jeder Wahlgang muss sitzen. Ein falsch gezählter Zettel kann heute alles kippen."},
+  A:{ti:"Kapitel 6 · Nach dem letzten Wahlgang",txt:"Kurz vor Mitternacht. Die Gewählten haben die Wahl angenommen, Toni bringt eine Runde Spezi. Doch fertig seid ihr noch nicht: Vroni sitzt mit rauchendem Kopf über der Niederschrift, Hans sammelt die Stimmzettel ein. Erst wenn alles unterschrieben, aufbewahrt und gemeldet ist, steht die Wahl wirklich. Das Löwen-Denkmal am Dorfplatz ist schon in Sichtweite."}
+ },
+ tor:[ // nach gelöstem Meilenstein
+  "Die Einladungen sind pünktlich auf der Post. Sepp und Kathi bekommen dieselbe Post am selben Tag – niemand kann sich beschweren.",
+  "Maria klopft aufs Glas: „Ich stelle fest: form- und fristgerecht geladen, beschlussfähig.“ Vroni notiert es. Die Versammlung ist eröffnet.",
+  "Der Wahlausschuss ist in offener Abstimmung berufen – mit Gerda an der Spitze und Helfern aus beiden Lagern. Selbst die Stammtischbrüder nicken.",
+  "Der Ortsvorsitz ist gewählt. Gerda verkündet das Ergebnis, der Saal applaudiert – auch das unterlegene Lager, denn alles lief korrekt.",
+  "Die Niederschrift ist unterschrieben und an die Geschäftsstelle unterwegs. Die Löwenbacher Wahl ist amtlich."
+ ],
+ sieg:k=>(k?"Kathi Brunner ist neue Ortsvorsitzende. Sepp Gruber hat ihr als Erster gratuliert und ist ihr neuer Stellvertreter.":"Sepp Gruber ist neuer Ortsvorsitzender. Kathi Brunner hat ihm als Erste gratuliert und ist seine neue Stellvertreterin.")+" Am nächsten Morgen schreibt die Lokalzeitung: „Löwenbach hat gewählt – fair und mit Rekordbeteiligung.“ Maria lehnt sich zurück: „Genau so hab ich mir das gewünscht.“ Lukas hat drei Freunde zum Eintritt überredet, und Toni verbucht den besten Umsatz seit der Fußball-EM. Am Löwen-Denkmal macht ihr ein Erinnerungsfoto – Leo brüllt vor Freude.",
+ niederlage:"Zwei Wochen später liegt beim Kreisvorstand eine Anfechtung auf dem Tisch. Zu viele Fehler, zu viele offene Fragen – die Wahlen werden aufgehoben. Sepp und Kathi sind beide enttäuscht, Maria muss kommissarisch weitermachen. Die Ortshauptversammlung wird wiederholt. Leo legt euch die Pfote auf die Schulter: „Nächstes Mal schaffen wir das. Ihr wisst jetzt, worauf es ankommt.“"
+};
+// Kurze Szenen vor jeder Quiz- und Aufgabenkarte, passend zur Phase
+const SZENE={
+ V:["Sepp schiebt dir einen Zettel über den Küchentisch: „Schau mal drüber, bevor wir was falsch machen.“",
+    "Kathi tippt am Laptop eine Mail an die Geschäftsstelle und hält inne: „Moment, eine Frage noch …“",
+    "Maria ruft an, im Hintergrund klappert Geschirr: „Ich will nur sichergehen, dass wir an alles denken.“",
+    "Hans blättert im Ordner „OHV 2025“ und runzelt die Stirn: „Wie war das noch mal?“",
+    "Vroni hat eine Checkliste mit 31 Punkten angelegt. Bei einem Punkt steht ein dickes Fragezeichen.",
+    "Toni wischt den Tresen: „Den Saal kriegt ihr. Aber sagt mir, was ihr sonst noch braucht.“",
+    "Lukas schreibt in die JU-Gruppe: „Wer weiß das?“ Keiner antwortet. Er fragt euch.",
+    "Am Gruberhof bellt der Hofhund. Sepp seufzt: „Die Satzung ist dicker als mein Milchbuch.“",
+    "Die Geschäftsstelle ruft zurück und will vorher noch eine Sache von euch wissen.",
+    "Kathi und Sepp sind sich ausnahmsweise einig: „Das fragen wir lieber das Wahlleitungs-Team.“"],
+ E:["Vroni schaut von der Anwesenheitsliste auf und winkt dich heran.",
+    "Ein Mann im Trachtenjanker steht am Eingang und will einen Stimmzettel. Vroni zögert.",
+    "Maria flüstert dir zu, bevor sie aufs Podium geht: „Bei der Eröffnung darf nichts schiefgehen.“",
+    "Am Tisch von Kathis Freunden wird diskutiert, wer eigentlich mitwählen darf.",
+    "Sepps Stammtischbrüder rücken die Stühle zusammen und rufen nach dir.",
+    "Der Redakteur der Lokalzeitung zückt den Block: „Darf ich Sie dazu etwas fragen?“",
+    "Toni stellt die erste Runde Getränke ab und raunt: „Da hinten gibt’s Diskussionen.“",
+    "Lukas steht etwas verloren am Eingang: „Ich bin neu – was gilt denn jetzt für mich?“",
+    "Hans zählt die ausgegebenen Stimmzettelblöcke nach und stutzt.",
+    "Eine ältere Dame aus dem Nachbarort tippt dir auf die Schulter: „Junger Mensch, eine Frage …“"],
+ W:["Gerda setzt die Lesebrille auf: „Bevor ich das mache, will ich eins geklärt haben.“",
+    "Sepp und Kathi schlagen beide Helfer für den Wahlausschuss vor. Maria schaut fragend zu dir.",
+    "Am Zähltisch in der Ecke legt Vroni Zählbögen und Kugelschreiber bereit.",
+    "Ein Stammgast ruft: „Muss das alles so kompliziert sein?“ – Gerda blickt zu dir.",
+    "Lukas meldet sich freiwillig als Helfer – und hat gleich eine Frage.",
+    "Die Wahlblenden aus Pappe wackeln. Toni bringt Klebeband, Gerda eine Frage.",
+    "Kathis Unterstützer tuscheln: „Wer kontrolliert eigentlich den Wahlausschuss?“",
+    "Maria übergibt das Mikrofon und sagt leise: „Ab jetzt muss jeder Schritt stimmen.“"],
+ B:["Hans schlägt das Kassenbuch auf und räuspert sich.",
+    "Lukas hebt schon wieder die Hand. Diesmal sieht er sehr entschlossen aus.",
+    "Maria legt ihr Redemanuskript zur Seite: „Bevor ich berichte, kurz zur Form …“",
+    "Ein Gemeinderat schiebt seinen Bericht über den Tisch: „Muss ich den jetzt vorlesen?“",
+    "Gerda blickt auf die Tagesordnung und dann zu dir: „Wie machen wir hier weiter?“",
+    "Im Saal wird es unruhig. Sepps Stammtisch will die Berichte „abkürzen“.",
+    "Die beiden Kassenprüfer flüstern miteinander und nicken dann zu Gerda.",
+    "Vroni hört auf zu schreiben: „Wie soll ich das ins Protokoll nehmen?“"],
+ N:["Gerda hält den Stimmzettelblock hoch: „Bevor wir anfangen …“",
+    "Am Zähltisch türmen sich die Zettel. Ein Helfer winkt dich heran.",
+    "Sepp tupft sich die Stirn, Kathi starrt auf ihr Handy. Gerda braucht eine Entscheidung.",
+    "Ein Zettel liegt auf dem Boden. Lukas hebt ihn auf: „Was machen wir damit?“",
+    "Vroni flüstert: „Ich muss das exakt so ins Protokoll schreiben – stimmt das so?“",
+    "Toni bleibt mit dem Tablett stehen, weil es im Saal plötzlich still wird.",
+    "Der Redakteur notiert eifrig mit: „Und wie geht es jetzt weiter?“",
+    "Maria sitzt zum ersten Mal seit Jahren nicht vorne – und ist trotzdem nervös.",
+    "Die Helfer zählen zum zweiten Mal nach. Gerda blickt dich über die Brille an.",
+    "Kathis Freunde und Sepps Stammtisch schauen gleichzeitig zum Zähltisch."],
+ A:["Vroni schiebt dir die Niederschrift hin: „Noch einmal drüberschauen, bitte.“",
+    "Hans hält einen Karton voller Stimmzettel hoch: „Wohin damit?“",
+    "Gerda packt ihre Lesebrille ein: „Eine letzte Sache noch …“",
+    "Toni stellt die Stühle hoch, während ihr noch einen Punkt klärt.",
+    "Am nächsten Morgen ruft die Geschäftsstelle an.",
+    "Ein Stammgast grummelt beim Gehen: „Das fecht ich an!“ – Maria schaut zu dir.",
+    "Sepp und Kathi stehen zusammen am Tresen und wollen noch etwas wissen."]
+};
+const EV2=[
+{t:"mc",ti:"Sepps Stammtisch",q:"Sepps Stammtischbrüder haben zehn vorausgefüllte Stimmzettel mit „Sepp Gruber“ dabei: „Die verteilen wir einfach, spart Zeit.“",o:["Lassen – jeder darf ja Sepp wählen","Unterbinden – nur die ausgegebenen Stimmzettel gelten, und jeder füllt seinen selbst und verdeckt aus","Erlauben, wenn Kathis Leute auch welche bekommen","Nur beim Ortsvorsitz verbieten"],a:1,e:"Die Wahl ist geheim; verwendet werden nur die ausgegebenen Wahlunterlagen.",s:"§ 55 Abs. 4; Leitfaden S. 8"},
+{t:"mc",ti:"Kathis Live-Stream",q:"Kathi will die ganze Versammlung inklusive Stimmabgabe live auf Instagram streamen – „für die Transparenz!“",o:["Super Idee","Die Stimmabgabe darf nicht gefilmt werden – das Wahlgeheimnis geht vor; Berichte und Reden sind etwas anderes","Nur in Schwarz-Weiß","Nur wenn Sepp zustimmt"],a:1,e:"Niemand darf einsehen können, wie jemand wählt. Über Gäste und Presse entscheidet die Vorsitzende.",s:"§ 55 Abs. 4; § 45 Abs. 4"},
+{t:"mc",ti:"Der verschwundene Stimmzettel",q:"Beim Auszählen des Ortsvorsitzes sind 61 Stimmzettel in der Urne, aber nur 60 Stimmberechtigte haben einen Block bekommen.",o:["Einfach einen Zettel wegwerfen","Der Wahlgang ist fragwürdig – im Zweifel wiederholen, um eine Anfechtung zu vermeiden","Den Zettel für Kathi zählen","Egal, kommt vor"],a:1,e:"Lassen sich Unstimmigkeiten nicht ausräumen, sollte der Wahlgang wiederholt werden.",s:"Anlage 2"},
+{t:"mc",ti:"Toni will mitzählen",q:"Toni, der Wirt, ist kein Mitglied, aber „gut im Rechnen“ und bietet an, im Wahlausschuss zu helfen.",o:["Gerne – Rechnen ist Rechnen","Nicht als Mitglied des Wahlausschusses; Helfer müssen mindestens Mitglied einer Arbeitsgemeinschaft oder eines Arbeitskreises sein","Nur als Vorsitzender","Ja, wenn er Freibier gibt"],a:1,e:"Mitglieder des Wahlausschusses müssen CSU-Mitglieder sein, für Helfer genügt die Mitgliedschaft in AG oder AK.",s:"§ 55 Abs. 2"},
+{t:"mc",ti:"Marias Zwischenruf",q:"Mitten in der Auszählung ruft Maria: „Ich bin noch Vorsitzende, ich übernehme jetzt wieder die Leitung!“",o:["Sie hat recht","Die Leitung liegt seit TOP 2.1 beim Vorsitzenden des Wahlausschusses","Abstimmen per Handzeichen","Sepp entscheidet"],a:1,e:"Der Vorsitzende des Wahlausschusses leitet ab der Bildung des Wahlausschusses.",s:"Anlage 2"},
+{t:"mc",ti:"Die Wette",q:"Zwei Mitglieder haben gewettet und wollen ihre Stimmzettel tauschen, „damit jeder sieht, dass der andere ehrlich wählt“.",o:["Harmlos","Unterbinden – Offenlegen der Wahlentscheidung ist unzulässig","Nur nach der Auszählung","Nur bei Sammelabstimmungen"],a:1,e:"Jeder füllt seinen Stimmzettel verdeckt aus.",s:"§ 55 Abs. 4; Anlage 2"},
+{t:"mc",ti:"Lukas und die Kandidatur",q:"Lukas (19, seit drei Wochen Mitglied) wird spontan als Beisitzer vorgeschlagen. Ein Stammgast: „Der darf ja noch nicht mal wählen!“",o:["Stimmt, dann darf er auch nicht kandidieren","Er ist trotzdem wählbar – das passive Wahlrecht beginnt mit der Mitgliedschaft","Nur mit Zustimmung der JU","Er muss 21 sein"],a:1,e:"Aktives Wahlrecht nach zwei Monaten, passives sofort.",s:"§ 6 Abs. 2"},
+{t:"mc",ti:"Hans’ Rechenfehler",q:"Hans hat beim Rechenschaftsbericht eine Spalte vergessen. Die Kassenprüfer haben den Fehler aber vorher gefunden und berichten ihn offen.",o:["Sofort die Polizei rufen","Transparent machen, in der Aussprache klären und dann über die Entlastung abstimmen","Den Bericht verschweigen","Hans absetzen"],a:1,e:"Dafür gibt es Kassenprüfung und Aussprache.",s:"§ 73 Abs. 4; Anlage 2, TOP 2.3"},
+{b:1,ti:"Maria hat vorgesorgt",q:"Maria hat schon im Dezember eine Checkliste aus dem Leitfaden gebastelt. Euch fällt ein Fehler früh genug auf.",jok:1},
+{b:1,ti:"Lukas bringt Verstärkung",q:"Lukas hat fünf Freunde aus der JU mitgebracht. Drei füllen noch am Abend einen Mitgliedsantrag aus.",pts:4},
+{b:1,ti:"Gerdas Ruhe",q:"Als es im Saal laut wird, sagt Gerda nur: „Meine Damen und Herren.“ Sofort ist Ruhe. Alles läuft wie am Schnürchen.",pts:3},
+{b:1,ti:"Versöhnung am Tresen",q:"Sepp und Kathi trinken in der Pause ein Spezi zusammen und lachen. Die Stimmung im Saal entspannt sich.",pts:2},
+{b:1,ti:"Stromausfall",q:"Kurz vor dem Wahlgang fällt der Strom aus. Toni holt Kerzen, Gerda lässt die Urne nicht aus den Augen. Es dauert, aber alles bleibt korrekt.",pts:-1},
+{b:1,ti:"Falscher Stapel",q:"Ein Helfer hat die Zettel für die Beisitzer mit denen für die Delegierten vermischt. Ihr müsst neu sortieren.",pts:-2},
+{b:1,ti:"Die Kapelle spielt zu früh",q:"Die Blaskapelle beginnt den Tusch für den Sieger, bevor das Ergebnis feststeht. Peinlich – aber Gerda bleibt korrekt.",pts:-1}
+];
+
+EV.push(...EV2);
 
 // Löwenkopf-Generator: style "nat" (naturalistisch), "line" (Kupferstich), "flat" (modern flach); mood "happy" | "sad" | "wow"
 let LID=0;
@@ -690,6 +876,7 @@ async function turn(){
 }
 function land(p){
   const k=LAY[p.pos],ph=phaseOf(p.pos);
+  S.kap=S.kap||{};if(k!=="Z"&&!S.kap[ph]){S.kap[ph]=1;save();return kapitel(ph,()=>land(p))}
   if(k==="Z"){p.done=true;log(`${p.n} hat das Ziel erreicht.`);pop(`${p.n} ist im Ziel – brüllend gut!`,"wow");burst(80);SFX.gate();toast(`${p.n} ist im Ziel!`);return finishTurn()}
   if(k==="g"){const gi=GATES.findIndex(g=>g.at===p.pos);if(!S.open[gi])return gateCard(gi);return finishTurn()}
   if(k==="j"){const n=p.r===4?2:1;S.jok+=n;log(`${p.n}: Die Geschäftsstelle ist erreichbar – ${n} Joker mehr.`);SFX.bonus();say("joker","wow");return info("Geschäftsstelle erreichbar",`Ihr habt die Durchwahl eurer Bezirks- bzw. BWK-Geschäftsstelle parat. Das Team erhält ${n===2?"zwei Joker (Digitalbeauftragte/r: Guter Draht!)":"einen Joker"}. Ein Joker streicht bei einer Frage zwei falsche Antworten.`,"Joker",finishTurn,"wow")}
@@ -703,8 +890,16 @@ function land(p){
   say(k==="t"?"t":"q","happy");
   const pool=C.map((c,i)=>i).filter(i=>C[i][0]===ph),want=k==="t"?pool.filter(i=>C[i][1]!=="mc"):pool.filter(i=>C[i][1]==="mc");
   const list=want.length?want:pool,c=C[pick("C"+ph+k,list)];
-  card({t:c[1],q:c[2],o:c[3],a:c[4],e:c[5],s:c[6],chip:(k==="t"?"Aufgabe · ":"Quiz · ")+PH[ph][0],pts:k==="t"?(p.r===1?6:3):2,dbl:k==="t"&&p.r===1,ph});
+  const sz=SZENE[ph]?SZENE[ph][pick("SZ"+ph,[...SZENE[ph].keys()])]:"";
+  card({sz,t:c[1],q:c[2],o:c[3],a:c[4],e:c[5],s:c[6],chip:(k==="t"?"Aufgabe · ":"Quiz · ")+PH[ph][0],pts:k==="t"?(p.r===1?6:3):2,dbl:k==="t"&&p.r===1,ph});
 }
+function kapitel(ph,next){const K=STORY.kap[ph];SFX.gate&&SFX.gate();
+  open(`<span class="chip">Neues Kapitel · ${PH[ph][0]}</span><h3>${K.ti}</h3><div class="fb story" style="margin:0 0 4px">${leo("wow")}<p>${K.txt}</p></div><div class="acts"><button class="btn" id="go">Los geht’s</button></div>`,`var(${PH[ph][1]})`);
+  log(K.ti);$("go").onclick=()=>{ac();close();next()}}
+function prolog(next){const P=STORY.prolog;
+  open(`<span class="chip">Die Löwenbacher Wahl</span><h3>${P.ti}</h3><div class="fb story" style="margin:0 0 4px">${leo("happy")}<p>${P.txt}</p></div>
+  <details><summary>Wer ist wer?</summary><ul class="cast">${Object.values(CAST).map(c=>`<li>${c}</li>`).join("")}</ul></details>
+  <div class="acts"><button class="btn" id="go">Auf zum Gruberhof</button></div>`,"var(--deep)");$("go").onclick=()=>{ac();close();next()}}
 function draw(key,n){return pick(key,[...Array(n).keys()])}
 let SEEN={};try{SEEN=JSON.parse(localStorage.getItem("ohv-gesehen")||"{}")}catch(e){}
 function pick(key,list){S.used[key]=S.used[key]||[];let free=list.filter(i=>!S.used[key].includes(i));if(!free.length){S.used[key]=[];free=list}
@@ -714,7 +909,7 @@ function pick(key,list){S.used[key]=S.used[key]||[];let free=list.filter(i=>!S.u
   const i=free[Math.random()*free.length|0];S.used[key].push(i);
   if(id(i)){SEEN[id(i)]=(SEEN[id(i)]||0)+1;try{localStorage.setItem("ohv-gesehen",JSON.stringify(SEEN))}catch(e){}}
   return i}
-function gateCard(gi){const c=G[gi][draw("G"+gi,G[gi].length)];say("gateHere","wow");card({t:c[0],q:c[1],o:c[2],a:c[3],e:c[4],s:c[5],chip:"Meilenstein: "+GATES[gi].n,gate:gi,pts:5,tc:"var(--deep)",ph:phaseOf(GATES[gi].at)})}
+function gateCard(gi){const c=G[gi][draw("G"+gi,G[gi].length)],ph=phaseOf(GATES[gi].at),L=SZENE[ph]||[],sz=L.length?L[pick("SZ"+ph,[...L.keys()])]:"";say("gateHere","wow");card({sz,t:c[0],q:c[1],o:c[2],a:c[3],e:c[4],s:c[5],chip:"Meilenstein: "+GATES[gi].n,gate:gi,pts:5,tc:"var(--deep)",ph:phaseOf(GATES[gi].at)})}
 
 function open(html,tc){const d=$("dlg");d.style.setProperty("--tc",tc||"var(--blue)");d.innerHTML=html;d.style.animation="none";void d.offsetWidth;d.style.animation="";$("ov").classList.remove("hidden");const f=d.querySelector("button,input");f&&f.focus()}
 function close(){$("ov").classList.add("hidden")}
@@ -725,7 +920,7 @@ function card(c){
   const multi=c.t==="multi",p=S.pl[S.cur];let sel=[],seq=[];
   const strike=c.ph==="N"&&p.r===2&&c.t!=="order";
   const notes=[];if(strike)notes.push("Vorsitz Wahlausschuss: Nachgezählt – eine falsche Antwort ist schon gestrichen.");if(c.dbl)notes.push("Schriftführer/in: Alles im Protokoll – doppelte Punkte!");if(c.gate!=null&&S.wl>0&&S.pl.some(q=>q.r===0))notes.push(`Wahlleiter/in im Team: Ein Fehler hier kostet kein Herz (noch ${S.wl}×).`);
-  open(`<span class="chip">${c.chip}</span><h3>${c.ti||(c.t==="order"?"Reihenfolge":c.t==="multi"?"Mehrfachauswahl":"Frage")}</h3>${notes.map(n=>`<p class="note">${n}</p>`).join("")}<p class="q">${c.q}</p>
+  open(`<span class="chip">${c.chip}</span><h3>${c.ti||(c.t==="order"?"Reihenfolge":c.t==="multi"?"Mehrfachauswahl":"Frage")}</h3>${c.sz?`<p class="scene">${c.sz}</p>`:""}${notes.map(n=>`<p class="note">${n}</p>`).join("")}<p class="q">${c.q}</p>
    ${c.t==="order"?'<div class="seq" id="seq"></div>':""}<div class="opts" id="opts">${opts.map(o=>`<button class="opt" data-i="${o.i}">${c.t==="mc"?"":`<span class="k">${multi?"":"+"}</span>`}<span>${o.t}</span></button>`).join("")}</div>
    <div id="fb"></div><div class="acts" id="acts">${c.t!=="order"&&S.jok>0?'<button class="ghost" id="jk">Joker: Geschäftsstelle anrufen</button>':""}${c.t==="order"?'<button class="ghost" id="rs">Zurücksetzen</button>':""}${c.t!=="mc"?'<button class="btn" id="ck" disabled>Prüfen</button>':""}</div>`,c.tc);
   const btns=[...$("opts").children],right=multi?c.a:[c.a];
@@ -752,7 +947,7 @@ function card(c){
       if(c.gate!=null&&S.wl>0&&S.pl.some(q=>q.r===0)){S.wl--;extra=`<p class="note" style="margin:10px 0 0">„Ruhe im Saal!“ – die Wahlleitung rettet die Lage: kein Herz verloren. Versucht den Meilenstein im nächsten Zug erneut.</p>`;log("Wahlleitung verhindert den Herzverlust.");SFX.bonus()}
       else{S.hearts--;lostFx=true;log(`${p.n}: Fehler – ein Herz Satzungstreue weniger.`)}
       SFX.bad();shake($("dlg"));shake($("stage"));say("bad","sad")}
-    $("fb").innerHTML=`<div class="fb" style="border-left:5px solid ${ok?"var(--ok)":"var(--red)"}">${leo(ok?(c.gate!=null?"wow":"happy"):"sad")}<div><strong style="color:${ok?"var(--ok)":"var(--red)"}">${ok?(c.gate!=null?"Meilenstein geschafft!":"Richtig!"):"Leider nicht korrekt."}</strong>${c.t==="order"&&!ok?"Richtige Reihenfolge siehe oben. ":""}${c.e}<span class="src">Grundlage: ${c.s}</span></div></div>${extra}`;
+    $("fb").innerHTML=`<div class="fb" style="border-left:5px solid ${ok?"var(--ok)":"var(--red)"}">${leo(ok?(c.gate!=null?"wow":"happy"):"sad")}<div><strong style="color:${ok?"var(--ok)":"var(--red)"}">${ok?(c.gate!=null?"Meilenstein geschafft!":"Richtig!"):"Leider nicht korrekt."}</strong>${ok&&c.gate!=null?`<em style="display:block;margin:4px 0">${STORY.tor[c.gate]}</em>`:""}${c.t==="order"&&!ok?"Richtige Reihenfolge siehe oben. ":""}${c.e}<span class="src">Grundlage: ${c.s}</span></div></div>${extra}`;
     $("acts").innerHTML='<button class="btn" id="go">Weiter</button>';$("go").focus();
     $("go").onclick=()=>{ac();close();finishTurn()};render();save();
   }
@@ -769,7 +964,7 @@ function end(win){
   pop(win?"Wir haben es geschafft! Die Versammlung ist gelungen!":"Kopf hoch – nächstes Mal klappt’s!",win?"wow":"sad");if(win){SFX.win();[0,500,1000,1600].forEach((t,i)=>setTimeout(()=>burst(120,innerWidth*(.2+.2*i),innerHeight*.3),t))}else SFX.bad();
   open(`<div class="endLeo">${leo(win?"wow":"sad")}</div><span class="chip">Niederschrift der Spielrunde</span><h3>${win?"Die Ortshauptversammlung ist gelungen!":"Wahlanfechtung erfolgreich"}</h3>
    ${win?`<div class="stars" aria-label="${st} von 3 Sternen">${"★".repeat(st)}${"☆".repeat(3-st)}</div>`:""}
-   <p class="q">${win?`Alle Figuren sind im Ziel. Ihr habt ${S.pts} Punkte gesammelt und ${S.hearts} von ${S.max} Herzen Satzungstreue bewahrt. Leo brüllt vor Freude!`:"Die Satzungstreue ist aufgebraucht – der übergeordnete Verband hebt die Wahlen auf, die Versammlung muss wiederholt werden. Leo ist traurig, glaubt aber an euch!"}</p>
+   <div class="fb story"><p>${win?STORY.sieg(S.sieger):STORY.niederlage}</p></div><p class="q">${win?`Alle Figuren sind im Ziel. Ihr habt ${S.pts} Punkte gesammelt und ${S.hearts} von ${S.max} Herzen Satzungstreue bewahrt. Leo brüllt vor Freude!`:"Die Satzungstreue ist aufgebraucht – der übergeordnete Verband hebt die Wahlen auf, die Versammlung muss wiederholt werden. Leo ist traurig, glaubt aber an euch!"}</p>
    ${miss.length?`<h3 style="font-size:19px;margin-top:6px">Zum Nachlesen (${miss.length})</h3><ol class="miss">${miss.map(m=>`<li><b>${m.q}</b><br>Richtig: ${m.r}<br><span class="src">${m.e} – ${m.s}</span></li>`).join("")}</ol>`:"<p>Fehlerfrei – ihr seid bereit für den Wahlkorridor.</p>"}
    <div class="acts"><button class="btn" id="again">Neues Spiel</button></div>`,win?"var(--ok)":"var(--red)");
   $("again").onclick=setup;render();
@@ -785,7 +980,7 @@ function setup(){
   <details><summary>Die Rollen</summary><ul class="roles">${ROLES.map(r=>`<li><b>${r.n}</b> („${r.a}“): ${r.d}</li>`).join("")}</ul></details>
   <details><summary>Spielregeln</summary><ul>
   <li>Jede Person wählt einen Löwen als Spielfigur: Blau, Rot, Grün, Lila, Gold oder Weiß.</li>
-  <li>Die Route führt über 40 Städte quer durch Bayern – von Aschaffenburg bis zum Ziel in München. Die Kamera folgt der Figur am Zug; über „Ganze Karte“ seht ihr das ganze Brett.</li>
+  <li>Ihr erlebt die Ortshauptversammlung des (erfundenen) Ortsverbands Löwenbach: Maria Seidl hört als Vorsitzende auf, Sepp Gruber und Kathi Brunner wollen ihr nachfolgen. Ihr seid die Wahlleitung. Der Weg führt in 40 Feldern vom Gruberhof bis zum Löwen-Denkmal; jede Phase beginnt mit einem neuen Kapitel.</li>
   <li>Reihum würfeln und die eigene Figur vorziehen. Das Feld bestimmt die Karte: <b>?</b> Quiz, <b>§</b> Aufgabe (Mehrfachauswahl oder Reihenfolge), <b>!</b> Ereignis, <b>☎</b> Joker.</li>
   <li>Die Fragen passen zur Phase des Feldes – von der Vorbereitung über Eröffnung, Wahlausschuss und Berichte bis zu Neuwahlen und Abschluss.</li>
   <li><b>✓ Meilensteine</b> sind Pflichtstopps. Wer dort ankommt, bleibt stehen, bis das Team die Meilenstein-Aufgabe löst. Danach ist der Weg für alle frei.</li>
@@ -800,7 +995,7 @@ function setup(){
   fill();$("np").onchange=fill;
   $("sf").onsubmit=e=>{e.preventDefault();ac();const n=+$("np").value,h=+$("lv").value;
     S={pl:Array.from({length:n},(_,i)=>({n:($("n"+i).value.trim()||names[i]).replace(/[<>&"]/g,""),c:COLORS[i],r:+$("r"+i).value,f:+$("g"+i).value,pos:0,done:false})),cur:0,hearts:h,max:h,jok:h===8?3:h===6?2:1,wl:2,pts:0,open:GATES.map(()=>false),used:{},miss:[],log:[],over:false};
-    log("Die Ortshauptversammlung wird vorbereitet.");close();renderBoard();render();save();say("start","happy");burst(60)};
+    S.sieger=Math.random()<.5?1:0;S.kap={};log("Die Ortshauptversammlung wird vorbereitet.");close();renderBoard();render();save();prolog(()=>{S.kap.V=1;save();kapitel("V",()=>{say("start","happy");burst(60)})})};
 }
 
 window.OHV={state:()=>S,render:()=>render()};$("menuBtn").onclick=()=>{const o=$("side").classList.toggle("open");$("menuBtn").setAttribute("aria-expanded",o);$("menuBtn").textContent=o?"✕":"☰"};$("rollBtn").onclick=turn;$("camFollow").onclick=()=>setCam("follow");$("camAll").onclick=()=>setCam("all");addEventListener("resize",()=>{if(S)cam(S.pl[S.cur].pos)});$("newBtn").onclick=setup;
