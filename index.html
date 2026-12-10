@@ -1073,7 +1073,11 @@ if(S){render()}else{setup()}
     sync(S){if(!S)return;zuletzt={t:"sync",pl:S.pl.map((p,i)=>({pos:p.pos,f:p.f??i,c:p.c})),cur:S.cur,open:(S.open||[]).slice()};senden(zuletzt)},
     mode(m){modus={t:"modus",m};senden(modus)},
     film(F,fertig){if(!bereit)return fertig();let aus=false;const sk=document.createElement("button");sk.id="filmSkip";sk.textContent="Überspringen ⏭";document.body.appendChild(sk);document.documentElement.classList.add("filmlauf");
-      const zu=()=>{if(aus)return;aus=true;removeEventListener("message",h);clearTimeout(to);sk.remove();document.documentElement.classList.remove("filmlauf");fertig()};
+      // Vorfahren dürfen das Vollbild nicht einsperren (perspective/transform/overflow machen "fixed" relativ zu ihnen)
+      const alt=[];for(let e=fr.parentElement;e&&e!==document.documentElement;e=e.parentElement){alt.push([e,e.style.cssText]);e.style.setProperty("perspective","none","important");e.style.setProperty("transform","none","important");e.style.setProperty("filter","none","important");e.style.setProperty("contain","none","important");e.style.setProperty("overflow","visible","important");e.style.setProperty("will-change","auto","important");e.style.setProperty("backdrop-filter","none","important");e.style.setProperty("translate","none","important");e.style.setProperty("rotate","none","important");e.style.setProperty("scale","none","important")}
+      const frAlt=fr.style.cssText;fr.style.cssText+=";position:fixed!important;left:0!important;top:0!important;right:auto!important;bottom:auto!important;width:100vw!important;height:100vh!important;max-width:none!important;max-height:none!important;margin:0!important;transform:none!important;z-index:9000!important;border-radius:0!important";
+      const zurueck=()=>{alt.forEach(([e,c])=>e.style.cssText=c);fr.style.cssText=frAlt};
+      const zu=()=>{if(aus)return;aus=true;zurueck();removeEventListener("message",h);clearTimeout(to);sk.remove();document.documentElement.classList.remove("filmlauf");fertig()};
       const h=e=>{if(e.source===fr.contentWindow&&e.data&&e.data.t==="filmEnde")zu()};addEventListener("message",h);
       sk.onclick=()=>{senden({t:"filmStopp"});zu()};const to=setTimeout(()=>{senden({t:"filmStopp"});zu()},150000);senden({t:"film",F})},
     vorladen(cast){senden({t:"filmVorladen",cast})},
