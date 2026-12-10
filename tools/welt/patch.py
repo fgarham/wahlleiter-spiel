@@ -14,6 +14,7 @@ rep("return { start, takt, vorRender,","return { modellLaden, start, takt, vorRe
 rep("  Palast.vorRender();\n  renderer.render(scene, camera);","  Palast.vorRender();\n  SPIEL.bild();")
 rep("</head>","<style>body.spiel #scene{pointer-events:none;touch-action:none}</style>\n</head>")
 rep("SPIEL.ruhig(); const loaded","if (!SPIEL.S.bauen) document.body.classList.add('spiel'); SPIEL.ruhig(); const loaded")
+rep('Sound.init = function () {\n  if (this.ctx || !this.on) return;','Sound.init = function () {\n  if (this.ctx || !this.on || !SPIEL.S.bauen) return; // im Spiel keine Umgebungsgeräusche')
 # Schärfe: im Spiel nie unter die volle Auflösung (max. 2) fallen, Absenken erst bei sehr wenig Bildern
 rep('const quality = { mode: "auto", pr: Math.min(window.devicePixelRatio || 1, 1.5),','const quality = { mode: "auto", pr: Math.min(window.devicePixelRatio || 1, 2),')
 rep('if (quality.fps < 42 && quality.pr > 0.55) {','if (quality.fps < 24 && quality.pr > Math.min(max, 1.5) + 0.01) {')
