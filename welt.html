@@ -14989,9 +14989,9 @@ const SPIEL = (() => {
     const NAME = { maria: "Maria", kathi: "Kathi", vroni: "Vroni", gerda: "Gerda", sepp: "Sepp", hans: "Hans", lukas: "Lukas", toni: "Toni" };
     const cache = {}, animC = {};
     const ld = u => new Promise((ok, no) => new T.GLTFLoader().load(PFAD + u, ok, undefined, no));
-    const animSet = g => animC[g] || (animC[g] = ld("anim_" + g + ".glb").then(G => { const m = {}; for (const c of G.animations) { c.tracks = c.tracks.filter(t => t.name.indexOf("Bip01") === 0); m[c.name] = c; } return m; }));
+    const animSet = g => animC[g] || (animC[g] = ld("anim_" + g + ".json").then(G => { const m = {}; for (const c of G.animations) { c.tracks = c.tracks.filter(t => t.name.indexOf("Bip01") === 0); m[c.name] = c; } return m; }));
     function person(k) {
-      return cache[k] || (cache[k] = Promise.all([ld(k + ".glb"), animSet(GESCHL[k])]).then(([G, A]) => {
+      return cache[k] || (cache[k] = Promise.all([ld(k + ".json"), animSet(GESCHL[k])]).then(([G, A]) => {
         const m = G.scene; m.scale.setScalar(0.01); let kopf = null, gesicht = null;
         m.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; o.frustumCulled = false; if (o.morphTargetDictionary) gesicht = o; for (const st of [].concat(o.material)) st.envMapIntensity = 0.75; } if (o.name === "Bip01_Head") kopf = o; });
         const g = new T.Group(); g.add(m);
