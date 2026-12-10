@@ -218,6 +218,8 @@ footer{padding:0 max(4vw,16px) 28px;color:var(--mute);font-size:13px;max-width:1
 .fb svg{width:56px;height:62px;flex:none}
 .fb strong{display:block;font-size:17px;margin-bottom:4px}
 .src{display:block;margin-top:6px;font-size:13px;color:var(--mute)}
+html.filmlauf body *{visibility:hidden!important}html.filmlauf .welt,html.filmlauf #filmSkip{visibility:visible!important}html.filmlauf .welt{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:9000!important;pointer-events:none}
+#filmSkip{position:fixed;right:14px;top:14px;z-index:9001;font:700 15px system-ui,sans-serif;padding:10px 16px;border-radius:99px;border:0;background:rgba(0,0,0,.55);color:#fff;backdrop-filter:blur(4px);cursor:pointer}
 .scene{font-size:15px;font-style:italic;color:inherit;opacity:.92;margin:0 0 10px;padding:8px 12px;border-left:4px solid #d9a531;background:rgba(217,165,49,.14);border-radius:6px}
 .story p{font-size:16px;line-height:1.5;margin:0 0 10px}
 .cast{font-size:14px;padding-left:18px}
@@ -677,6 +679,53 @@ const EV2=[
 
 EV.push(...EV2);
 
+// ===================== Einspieler (3D-Szenen in der Spielwelt) =====================
+function filmDaten(id){
+  const k=!!(S&&S.sieger),W=k?"kathi":"sepp",V=k?"sepp":"kathi",wN=k?"Kathi Brunner":"Sepp Gruber";
+  const T="gestic_talk_neutral_01",X="gestic_talk_excited_01",SA=g=>g==="f"?"gestic_talk_self-assured_01":"gestic_talk_relaxed_01";
+  const F={
+   prolog:{ort:0,cast:["sepp","maria","kathi","lukas"],zeilen:[
+     {w:"maria",txt:"Nach acht Jahren als Ortsvorsitzende trete ich im Frühjahr nicht mehr an.",a:T,kam:"weit"},
+     {w:"sepp",txt:"Maria … dann kandidiere ich. Ich kenne den Ortsverband wie meinen eigenen Hof.",a:"gestic_talk_relaxed_01"},
+     {w:"kathi",txt:"Ich auch! Löwenbach braucht frischen Wind – und mehr junge Leute.",a:X},
+     {w:"maria",txt:"Dann gibt es eine echte Wahl. Umso wichtiger: Alles muss genau nach Satzung laufen.",a:SA("f")},
+     {w:"maria",txt:"Ihr übernehmt die Wahlleitung. Sorgt dafür, dass niemand die Wahl anfechten kann.",a:T,kam:"zwei"},
+     {w:"lukas",txt:"Ich helf mit! Wo fangen wir an?",a:"wave_01",alle:"gestic_laugh_low",kam:"weit"}]},
+   tor0:{ort:8,cast:["hans","vroni","sepp"],zeilen:[
+     {w:"vroni",txt:"Sechsundvierzig Einladungen – jede mit der kompletten Tagesordnung.",a:T,kam:"weit"},
+     {w:"hans",txt:"Heute geht alles zur Post. Der Poststempel zählt – zehn Tage Frist, das passt.",a:"gestic_talk_relaxed_01"},
+     {w:"sepp",txt:"Gut. Dann kann hinterher keiner sagen, er hätt’ von nix gewusst.",a:"gestic_talk_relaxed_01",alle:"gestic_listen_accept_01"}]},
+   tor1:{ort:14,cast:["kathi","maria","sepp"],zeilen:[
+     {w:"maria",txt:"Ich stelle fest: Es wurde form- und fristgerecht geladen.",a:SA("f"),kam:"weit"},
+     {w:"maria",txt:"Die Versammlung ist beschlussfähig. Hiermit eröffne ich die Ortshauptversammlung.",a:T},
+     {w:"kathi",txt:"Jetzt geht’s los!",a:"claphands_01",alle:"claphands_01",kam:"weit",d:3.2}]},
+   tor2:{ort:17,cast:["maria","gerda","lukas"],zeilen:[
+     {w:"maria",txt:"Der Wahlausschuss ist in offener Abstimmung berufen. Gerda, ab jetzt leitest du.",a:T,kam:"weit"},
+     {w:"gerda",txt:"Danke. Ich bitte um Ruhe – und darum, beim Ausfüllen die Wahlblenden zu benutzen.",a:SA("f")},
+     {w:"lukas",txt:"Ich zähle mit. Versprochen: ganz genau.",a:"gestic_talk_excited_01"}]},
+   tor3:{ort:30,cast:[V,"gerda",W],zeilen:[
+     {w:"gerda",txt:"Das Ergebnis der Wahl zum Ortsvorsitz liegt vor.",a:T,kam:"weit",alle:"idle_nervous_01"},
+     {w:"gerda",txt:`Gewählt ist ${wN}. Nehmen Sie die Wahl an?`,a:SA("f"),hoer:{[W]:"idle_nervous_01",[V]:"gestic_listen_sad_01"}},
+     {w:W,txt:"Ja, ich nehme die Wahl an. Danke für euer Vertrauen!",a:X,hoer:{gerda:"claphands_01",[V]:"claphands_01"}},
+     {w:V,txt:k?"Herzlichen Glückwunsch, Kathi. Ich bin dabei – als dein Stellvertreter, wenn ihr mich wollt.":"Herzlichen Glückwunsch, Sepp. Ich bin dabei – als deine Stellvertreterin, wenn ihr mich wollt.",a:"gestic_talk_relaxed_01".replace("relaxed",k?"relaxed":"neutral"),kam:"zwei"}]},
+   tor4:{ort:38,cast:["hans","vroni","gerda"],zeilen:[
+     {w:"vroni",txt:"Die Niederschrift ist fertig. Bitte hier unterschreiben.",a:T,kam:"weit"},
+     {w:"gerda",txt:"Unterschrieben. Morgen geht die Abschrift an die Geschäftsstelle.",a:SA("f")},
+     {w:"hans",txt:"Und die Stimmzettel heben wir auf, bis die Anfechtungsfrist vorbei ist.",a:"gestic_talk_relaxed_01",alle:"gestic_listen_accept_01"}]},
+   sieg:{ort:39,laecheln:1,cast:["lukas",W,"maria",V,"toni"],zeilen:[
+     {w:"toni",txt:"Auf die neue Vorstandschaft – eine Runde Spezi für alle!",a:X,kam:"weit",alle:"claphands_01"},
+     {w:W,txt:"Danke euch allen. Und danke an die Wahlleitung – sauberer geht’s nicht.",a:SA(W==="kathi"?"f":"m")},
+     {w:"maria",txt:"Genau so hab ich mir das gewünscht.",a:"gestic_laugh_low"},
+     {w:"lukas",txt:"Foto am Löwen-Denkmal! Alle zusammen!",a:"cheer_01",alle:"cheer_01",kam:"weit",d:4}]},
+   niederlage:{ort:39,cast:["sepp","maria","kathi"],zeilen:[
+     {w:"maria",txt:"Der Kreisvorstand hat der Anfechtung stattgegeben. Die Wahlen sind aufgehoben.",a:"gestic_talk_sad_01".replace("talk_sad","listen_sad"),alle:"gestic_listen_sad_01",kam:"weit"},
+     {w:"sepp",txt:"Dann machen wir das Ganze eben noch einmal.",a:"gestic_talk_relaxed_01",alle:"gestic_listen_sad_01"},
+     {w:"kathi",txt:"Und diesmal ohne Fehler. Wir haben daraus gelernt.",a:"gestic_talk_self-assured_01",alle:"gestic_listen_accept_01"}]}
+  };
+  return F[id];
+}
+function film(id,next){const D=filmDaten(id);if(!D||!window.B3D||!B3D.film)return next();B3D.film(D,next)}
+
 // Löwenkopf-Generator: style "nat" (naturalistisch), "line" (Kupferstich), "flat" (modern flach); mood "happy" | "sad" | "wow"
 let LID=0;
 function lionSVG(style, mood) {
@@ -949,7 +998,7 @@ function card(c){
       SFX.bad();shake($("dlg"));shake($("stage"));say("bad","sad")}
     $("fb").innerHTML=`<div class="fb" style="border-left:5px solid ${ok?"var(--ok)":"var(--red)"}">${leo(ok?(c.gate!=null?"wow":"happy"):"sad")}<div><strong style="color:${ok?"var(--ok)":"var(--red)"}">${ok?(c.gate!=null?"Meilenstein geschafft!":"Richtig!"):"Leider nicht korrekt."}</strong>${ok&&c.gate!=null?`<em style="display:block;margin:4px 0">${STORY.tor[c.gate]}</em>`:""}${c.t==="order"&&!ok?"Richtige Reihenfolge siehe oben. ":""}${c.e}<span class="src">Grundlage: ${c.s}</span></div></div>${extra}`;
     $("acts").innerHTML='<button class="btn" id="go">Weiter</button>';$("go").focus();
-    $("go").onclick=()=>{ac();close();finishTurn()};render();save();
+    $("go").onclick=()=>{ac();close();if(ok&&c.gate!=null)film("tor"+c.gate,finishTurn);else finishTurn()};render();save();
   }
 }
 function finishTurn(){
@@ -959,6 +1008,7 @@ function finishTurn(){
   const p=S.pl[n],gi=GATES.findIndex(g=>g.at===p.pos);if(gi>=0&&!S.open[gi])say("gateHere","wow");else{say("roll","happy",false);pop([`${p.n}, du bist dran!`,`Auf geht’s, ${p.n}!`,`${p.n}, der Würfel wartet!`,`Jetzt zeig, was du kannst, ${p.n}!`][Math.random()*4|0],"happy")}
 }
 function end(win){
+  if(!S.filmEnde){S.filmEnde=1;save();return film(win?"sieg":"niederlage",()=>end(win))}
   const miss=S.miss.filter((m,i,a)=>a.findIndex(x=>x.q===m.q)===i);
   const st=win?(S.hearts/S.max>=.75?3:S.hearts/S.max>=.4?2:1):0;
   pop(win?"Wir haben es geschafft! Die Versammlung ist gelungen!":"Kopf hoch – nächstes Mal klappt’s!",win?"wow":"sad");if(win){SFX.win();[0,500,1000,1600].forEach((t,i)=>setTimeout(()=>burst(120,innerWidth*(.2+.2*i),innerHeight*.3),t))}else SFX.bad();
@@ -995,7 +1045,7 @@ function setup(){
   fill();$("np").onchange=fill;
   $("sf").onsubmit=e=>{e.preventDefault();ac();const n=+$("np").value,h=+$("lv").value;
     S={pl:Array.from({length:n},(_,i)=>({n:($("n"+i).value.trim()||names[i]).replace(/[<>&"]/g,""),c:COLORS[i],r:+$("r"+i).value,f:+$("g"+i).value,pos:0,done:false})),cur:0,hearts:h,max:h,jok:h===8?3:h===6?2:1,wl:2,pts:0,open:GATES.map(()=>false),used:{},miss:[],log:[],over:false};
-    S.sieger=Math.random()<.5?1:0;S.kap={};log("Die Ortshauptversammlung wird vorbereitet.");close();renderBoard();render();save();prolog(()=>{S.kap.V=1;save();kapitel("V",()=>{say("start","happy");burst(60)})})};
+    S.sieger=Math.random()<.5?1:0;S.kap={};log("Die Ortshauptversammlung wird vorbereitet.");close();renderBoard();render();save();film("prolog",()=>prolog(()=>{S.kap.V=1;save();kapitel("V",()=>{say("start","happy");burst(60)})}))};
 }
 
 window.OHV={state:()=>S,render:()=>render()};$("menuBtn").onclick=()=>{const o=$("side").classList.toggle("open");$("menuBtn").setAttribute("aria-expanded",o);$("menuBtn").textContent=o?"✕":"☰"};$("rollBtn").onclick=turn;$("camFollow").onclick=()=>setCam("follow");$("camAll").onclick=()=>setCam("all");addEventListener("resize",()=>{if(S)cam(S.pl[S.cur].pos)});$("newBtn").onclick=setup;
@@ -1018,10 +1068,15 @@ if(S){render()}else{setup()}
   let bereit=false, zuletzt=null, modus=null;
   const daten=()=>{const O=window.OHVDATA;return O?{LAY:O.LAY,GATES:O.GATES.map(g=>({at:g.at})),phasen:O.LAY.map((_,i)=>O.phaseOf(i))}:null};
   const senden=m=>{try{if(bereit&&m)fr.contentWindow.postMessage(m,"*")}catch(_){}};
-  addEventListener("message",e=>{if(e.source!==fr.contentWindow||!e.data)return;if(e.data.t==="weltBereit"&&!bereit){bereit=true;senden({t:"daten",D:daten()});if(modus)senden(modus);senden(zuletzt)}});
+  addEventListener("message",e=>{if(e.source!==fr.contentWindow||!e.data)return;if(e.data.t==="weltBereit"&&!bereit){bereit=true;senden({t:"daten",D:daten()});senden({t:"filmVorladen",cast:["maria","sepp","kathi","lukas"]});if(modus)senden(modus);senden(zuletzt)}});
   window.B3D={
     sync(S){if(!S)return;zuletzt={t:"sync",pl:S.pl.map((p,i)=>({pos:p.pos,f:p.f??i,c:p.c})),cur:S.cur,open:(S.open||[]).slice()};senden(zuletzt)},
     mode(m){modus={t:"modus",m};senden(modus)},
+    film(F,fertig){if(!bereit)return fertig();let aus=false;const sk=document.createElement("button");sk.id="filmSkip";sk.textContent="Überspringen ⏭";document.body.appendChild(sk);document.documentElement.classList.add("filmlauf");
+      const zu=()=>{if(aus)return;aus=true;removeEventListener("message",h);clearTimeout(to);sk.remove();document.documentElement.classList.remove("filmlauf");fertig()};
+      const h=e=>{if(e.source===fr.contentWindow&&e.data&&e.data.t==="filmEnde")zu()};addEventListener("message",h);
+      sk.onclick=()=>{senden({t:"filmStopp"});zu()};const to=setTimeout(()=>{senden({t:"filmStopp"});zu()},150000);senden({t:"film",F})},
+    vorladen(cast){senden({t:"filmVorladen",cast})},
     land(){}
   };
 })();

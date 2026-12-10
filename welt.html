@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>body>*:not(#scene):not(script){display:none!important}#scene{position:fixed;inset:0;width:100%;height:100%}</style>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>body>*:not(#scene):not(script):not(#filmUT){display:none!important}#filmUT{position:fixed;left:50%;bottom:7%;transform:translateX(-50%);width:min(92vw,760px);text-align:center;font:600 19px/1.35 system-ui,sans-serif;color:#fff;text-shadow:0 2px 6px #000,0 0 2px #000;transition:opacity .3s;pointer-events:none;z-index:5}#filmUT b{display:block;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#ffd27a;margin-bottom:3px}#scene{position:fixed;inset:0;width:100%;height:100%}</style>
 <style>body.spiel #scene{pointer-events:none;touch-action:none}</style>
 </head><body>
 <title>Wolferlschlag</title>
@@ -14932,6 +14932,9 @@ const SPIEL = (() => {
     if (d.t === "daten") { S.D = d.D; felderZeigen(d.D); }
     else if (d.t === "sync") sync(d);
     else if (d.t === "modus") { S.modus = d.m; S.dreh = true; }
+    else if (d.t === "film") FILM.start(d.F);
+    else if (d.t === "filmStopp") { if (FILM.aktiv) { FILM.stopp(); } }
+    else if (d.t === "filmVorladen") FILM.vorladen(d.cast || []);
   });
   /* ---------- Takt: Figuren fahren, Kamera folgt ---------- */
   const _v = new T.Vector3();
@@ -14953,6 +14956,7 @@ const SPIEL = (() => {
       F.g.position.set(F.x, y + auf + 0.02, F.z); F.g.rotation.set(0, 0, 0); F.g.rotateY(F.yaw); F.g.rotateX(-Math.atan2(yv - yh, 3));
       if (F.kipp) { const h = Math.abs(F.v) > 0.3 ? Math.abs(Math.sin(t * 9 + F.wipp)) * 0.35 : 0; F.kipp.position.y = lerp(F.kipp.position.y, h, Math.min(1, dt * 12)); }
     }
+    if (FILM.aktiv) { FILM.takt(dt, t); return true; }
     // Kamera: wie die Grundeinstellung von Wolferlschlag, hinter der Figur am Zug
     const F = S.figuren[S.cur];
     if (!F) { const f0 = S.felder[0] || [0, 0, 0]; cam.look.set(f0[0], groundAt(f0[0], f0[1]) + 1.6, f0[1]); cam.dist = 26; cam.pitch = 0.62; cam.yaw = f0[2] + Math.PI; }
@@ -14979,13 +14983,129 @@ const SPIEL = (() => {
     if (!S.gemeldet) { S.gemeldet = true; try { parent.postMessage({ t: "weltBereit" }, "*"); } catch (_) {} }
     return true;
   }
+  /* ---------- Film: kurze Einspieler mit Figuren aus der Microsoft Rocketbox Library (MIT) ---------- */
+  const FILM = (() => {
+    const PFAD = "film/", GESCHL = { maria: "f", kathi: "f", vroni: "f", gerda: "f", sepp: "m", hans: "m", lukas: "m", toni: "m" };
+    const NAME = { maria: "Maria", kathi: "Kathi", vroni: "Vroni", gerda: "Gerda", sepp: "Sepp", hans: "Hans", lukas: "Lukas", toni: "Toni" };
+    const cache = {}, animC = {};
+    const ld = u => new Promise((ok, no) => new T.GLTFLoader().load(PFAD + u, ok, undefined, no));
+    const animSet = g => animC[g] || (animC[g] = ld("anim_" + g + ".glb").then(G => { const m = {}; for (const c of G.animations) { c.tracks = c.tracks.filter(t => t.name.indexOf("Bip01") === 0); m[c.name] = c; } return m; }));
+    function person(k) {
+      return cache[k] || (cache[k] = Promise.all([ld(k + ".glb"), animSet(GESCHL[k])]).then(([G, A]) => {
+        const m = G.scene; m.scale.setScalar(0.01); let kopf = null, gesicht = null;
+        m.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; o.frustumCulled = false; if (o.morphTargetDictionary) gesicht = o; for (const st of [].concat(o.material)) st.envMapIntensity = 0.75; } if (o.name === "Bip01_Head") kopf = o; });
+        const g = new T.Group(); g.add(m);
+        return { k, g, m, A, kopf, gesicht, mixer: new T.AnimationMixer(m), akt: null, blink: 1 + Math.random() * 3, bz: 0, mund: 0, spricht: false, ph: Math.random() * 9 };
+      }));
+    }
+    const F = { aktiv: false, P: [], zeilen: [], i: -1, tz: 0, kpos: new T.Vector3(), klook: new T.Vector3(), zpos: new T.Vector3(), zlook: new T.Vector3(), schnitt: true };
+    let ut = null;
+    function untertitel(name, txt) {
+      if (!ut) { ut = document.createElement("div"); ut.id = "filmUT"; document.body.appendChild(ut); }
+      ut.innerHTML = txt ? (name ? `<b>${name}</b>` : "") + `<span>${txt}</span>` : ""; ut.style.opacity = txt ? 1 : 0;
+    }
+    function spiel(P, name, fade = 0.45) {
+      const c = P.A[name] || P.A.idle_neutral_01; if (!c) return;
+      const a = P.mixer.clipAction(c); if (P.akt === a) return;
+      a.reset(); a.setLoop(T.LoopRepeat, Infinity); a.time = Math.random() * Math.min(2, c.duration * 0.3); a.play();
+      if (P.akt) a.crossFadeFrom(P.akt, fade, true); P.akt = a;
+    }
+    const morph = (P, n, v) => { const G = P.gesicht; if (!G) return; const i = G.morphTargetDictionary[n]; if (i !== undefined) G.morphTargetInfluences[i] = v; };
+    function bloecke() { const L = []; for (const c of world.creations || []) for (const i of c.instances || []) L.push([i.x, i.z]); return L; }
+    function buehne(ort, n) {
+      ort = clamp(ort, 0, S.felder.length - 1);
+      const B = bloecke(), stuetzen = [];
+      const tore = ((S.D && S.D.GATES) || []).map(g => g.at).concat([S.felder.length - 1]);
+      for (const gi of tore) { const g = S.felder[gi]; if (!g) continue; const gx = Math.cos(g[2]), gz = -Math.sin(g[2]); stuetzen.push([g[0] + gx * 3.3, g[1] + gz * 3.3], [g[0] - gx * 3.3, g[1] - gz * 3.3]); }
+      const alle = B.concat(stuetzen, stuetzen, stuetzen);
+      const sBasis = (() => { const f = S.felder[ort]; let bi = 0, bd = 1e9; for (let i = 0; i < S.route.length; i += 2) { const d = Math.hypot(S.route[i][0] - f[0], S.route[i][1] - f[1]); if (d < bd) { bd = d; bi = i; } } return S.len[bi]; })();
+      const minAbst = (x, z) => { let d = 99; for (const q of alle) { const e = Math.hypot(q[0] - x, q[1] - z); if (e < d) d = e; } return d; };
+      let best = null;
+      for (const off of [0, 6, -6, 11, -11]) for (const sg of [1, -1]) for (const ab of [7, 9]) {
+        const p = punktBei(sBasis + off), dx = Math.sin(p.yaw), dz = Math.cos(p.yaw), nx = dz, nz = -dx;
+        const cx = p.x + nx * sg * ab, cz = p.z + nz * sg * ab;
+        let d = minAbst(cx, cz); for (const q of S.felder) d = Math.min(d, Math.hypot(q[0] - cx, q[1] - cz) + 1);
+        let h = 0; for (const [ox, oz] of [[2.5, 0], [-2.5, 0], [0, 2.5], [0, -2.5]]) h = Math.max(h, Math.abs(groundAt(cx + ox, cz + oz) - groundAt(cx, cz)));
+        const nass = Gewaesser.spiegel(cx, cz) > groundAt(cx, cz) - 0.05 ? 50 : 0;
+        // freie Sicht von der Kamera (auf der Wegseite) zur Gruppe
+        let sicht = 9; for (let k = 0.15; k <= 1.0001; k += 0.08) { const x = cx - nx * sg * 11 * k, z = cz - nz * sg * 11 * k; sicht = Math.min(sicht, minAbst(x, z)); }
+        const wert = Math.min(d, 6) + Math.min(sicht, 3) * 1.6 - h * 3 - nass - Math.abs(off) * 0.12 - ab * 0.1;
+        if (!best || wert > best.wert) best = { wert, cx, cz, sg, nx, nz, dx, dz };
+      }
+      const { cx, cz, sg, nx, nz, dx, dz } = best, vx = cx - nx * sg * 6, vz = cz - nz * sg * 6, plaetze = [];
+      for (let i = 0; i < n; i++) {
+        const o = (i - (n - 1) / 2) * 1.25, tief = Math.abs(o) * 0.35;
+        const px = cx + dx * o + nx * sg * tief, pz = cz + dz * o + nz * sg * tief;
+        const zx = lerp(vx, cx + nx * sg * 1.5, 0.55), zz = lerp(vz, cz + nz * sg * 1.5, 0.55);
+        plaetze.push({ x: px, z: pz, y: groundAt(px, pz), r: Math.atan2(zx - px, zz - pz) });
+      }
+      return { cx, cz, vx, vz, plaetze };
+    }
+    async function start(D) {
+      stopp(true); F.aktiv = true; F.D = D; F.i = -1; F.tz = 0; F.laedt = true; F.schnitt = true; untertitel("", "Film wird geladen …");
+      try {
+        const P = await Promise.all(D.cast.map(person));
+        if (!F.aktiv || F.D !== D) return;
+        const B = buehne(D.ort, P.length); F.B = B; F.P = P;
+        P.forEach((p, i) => { const q = B.plaetze[i]; p.g.position.set(q.x, q.y, q.z); p.g.rotation.set(0, q.r, 0); scene.add(p.g); p.akt && p.akt.stop(); p.akt = null; spiel(p, "idle_neutral_01", 0); p.mixer.update(0.01); });
+        for (const fg of S.figuren) fg.g.visible = false;
+        F.laedt = false; untertitel("", ""); naechste();
+      } catch (e) { console.warn("Film fehlt", e); ende(); }
+    }
+    function naechste() {
+      F.i++; const z = F.D.zeilen[F.i]; if (!z) return ende();
+      F.tz = 0; F.dauer = z.d || clamp(1.4 + z.txt.length * 0.058, 2.6, 7.5);
+      F.P.forEach(p => { p.spricht = p.k === z.w; spiel(p, p.spricht ? (z.a || "gestic_talk_neutral_01") : (z.alle || (z.hoer && z.hoer[p.k]) || (Math.random() < 0.5 ? "gestic_listen_accept_01" : "idle_neutral_01"))); });
+      untertitel(z.w ? NAME[z.w] : "", z.txt); F.schuss = z.kam || (F.i === 0 ? "weit" : F.i % 3 === 2 ? "zwei" : "nah"); F.schnitt = true;
+    }
+    const _h = new T.Vector3(), _a = new T.Vector3();
+    function kopfPos(p, v) { if (p.kopf) p.kopf.getWorldPosition(v); else v.set(p.g.position.x, p.g.position.y + 1.65, p.g.position.z); return v; }
+    function kamera(dt) {
+      const B = F.B, z = F.D.zeilen[F.i] || {}, sp = F.P.find(p => p.k === z.w) || F.P[0];
+      if (F.schuss === "weit" || !sp) {
+        const gy = groundAt(B.cx, B.cz); F.zlook.set(B.cx, gy + 1.1, B.cz);
+        const hf = 2 * Math.atan(Math.tan(camera.fov * Math.PI / 360) * camera.aspect), breit = (F.P.length - 1) * 1.25 + 1.8;
+        const ab = Math.max(4.5, breit * 0.42 / Math.tan(hf / 2)), ux = (B.vx - B.cx) / 6, uz = (B.vz - B.cz) / 6;
+        F.zpos.set(B.cx + ux * ab, gy + 1.55 + ab * 0.05, B.cz + uz * ab);
+      } else {
+        kopfPos(sp, _h); const r = sp.g.rotation.y, fx = Math.sin(r), fz = Math.cos(r);
+        const nah = F.schuss === "nah", ab = nah ? 1.65 : 3.4, seit = nah ? 0.45 : 1.1;
+        F.zpos.set(_h.x + fx * ab + fz * seit, _h.y + (nah ? 0.02 : 0.25), _h.z + fz * ab - fx * seit);
+        F.zlook.set(_h.x - fz * (nah ? 0.05 : 0.6), _h.y - (nah ? 0.08 : 0.35), _h.z + fx * (nah ? 0.05 : 0.6));
+      }
+      if (F.schnitt) { F.kpos.copy(F.zpos); F.klook.copy(F.zlook); F.schnitt = false; }
+      else { const k = Math.min(1, dt * 0.9); F.kpos.lerp(F.zpos, k); F.klook.lerp(F.zlook, Math.min(1, dt * 2)); }
+      // langsame Kamerafahrt
+      _a.copy(F.kpos).sub(F.klook).multiplyScalar(-0.012 * F.tz).add(F.kpos);
+      camera.position.copy(_a); const boden = groundAt(_a.x, _a.z) + 0.4; if (camera.position.y < boden) camera.position.y = boden;
+      camera.lookAt(F.klook);
+    }
+    function takt(dt, t) {
+      if (F.laedt || !F.P.length) { return; }
+      F.tz += dt; if (F.tz >= F.dauer) naechste(); if (!F.aktiv) return;
+      for (const p of F.P) {
+        p.mixer.update(dt);
+        p.blink -= dt; if (p.blink < 0) { p.bz = 0.16; p.blink = 2 + Math.random() * 4; } p.bz = Math.max(0, p.bz - dt); morph(p, "AU_45_Blink", p.bz > 0 ? Math.sin((p.bz / 0.16) * Math.PI) : 0);
+        const ziel = p.spricht && F.tz < F.dauer - 0.5 ? (0.18 + 0.5 * Math.abs(Math.sin(t * 10.5 + p.ph)) * (0.6 + 0.4 * Math.sin(t * 3.1 + p.ph))) : 0;
+        p.mund = lerp(p.mund, ziel, Math.min(1, dt * 18)); morph(p, "AA_VI_10_aa", p.mund); morph(p, "AA_VI_13_O", p.spricht ? p.mund * 0.35 * (0.5 + 0.5 * Math.sin(t * 4 + p.ph)) : 0);
+        morph(p, "HB_07_MouthSmile", F.D.laecheln ? 0.35 : 0);
+      }
+      kamera(dt);
+    }
+    function ende() { stopp(); try { parent.postMessage({ t: "filmEnde" }, "*"); } catch (_) {} }
+    function stopp(still) {
+      for (const p of F.P) { scene.remove(p.g); if (p.akt) p.akt.stop(); p.akt = null; morph(p, "AA_VI_10_aa", 0); }
+      F.P = []; F.aktiv = false; F.laedt = false; untertitel("", ""); for (const fg of S.figuren) fg.g.visible = true; if (!still) { S.dreh = true; cam.frei = undefined; }
+    }
+    return { start, stopp, takt, vorladen: L => L.forEach(person), sprung: () => { F.tz = F.dauer; }, get aktiv() { return F.aktiv; } };
+  })();
   /* ---------- Bauen (nur mit #bauen): Werkzeuge für das Erzeugen der Welt ---------- */
   if (BAUEN) window.WB = {
     get world() { return world; }, av, create, addTerrain, rebuildTerrain, groundAt, Wege, Gewaesser, setGround, setEnv, save: () => JSON.stringify(world),
     setzen(x, z, yaw = 0) { av.x = x; av.z = z; av.yaw = yaw; },
   };
   function bild() { renderer.render(scene, camera); }
-  window.SPIEL_DEBUG = S; S.kam = () => [camera.position.toArray().map(v => +v.toFixed(1)), cam.look.toArray().map(v => +v.toFixed(1)), +cam.dist.toFixed(1), +cam.pitch.toFixed(2)];
+  window.SPIEL_DEBUG = S; S.film = FILM; S.kam = () => [camera.position.toArray().map(v => +v.toFixed(1)), cam.look.toArray().map(v => +v.toFixed(1)), +cam.dist.toFixed(1), +cam.pitch.toFixed(2)];
   return { bild, laden, ruhig, takt, routeVorbereiten, S, get aktiv() { return S.aktiv; }, FIG, FIG_NAME };
 })();
 

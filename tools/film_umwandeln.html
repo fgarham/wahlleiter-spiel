@@ -1,0 +1,45 @@
+<!doctype html><html><body>
+<script src="three.min.js"></script><script src="fflate.min.js"></script><script src="NURBSUtils.js"></script><script src="NURBSCurve.js"></script><script src="FBXLoader.js"></script><script src="GLTFExporter.js"></script>
+<script>
+const blank='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
+const mgr=new THREE.LoadingManager();mgr.setURLModifier(u=>/\.(tga|png|jpg|dds|bmp)$/i.test(u)&&!u.includes('/tex/')?blank:u);
+const ladeFBX=u=>new Promise((ok,no)=>new THREE.FBXLoader(mgr).load(u,ok,undefined,no));
+const ladeTex=u=>new Promise(ok=>new THREE.TextureLoader().load(u,t=>{ok(t)},undefined,()=>ok(null)));
+async function morphs(k){const o=await ladeFBX("fbx/"+k+".fbx");let r;o.traverse(m=>{if(m.morphTargetDictionary)r=Object.keys(m.morphTargetDictionary)});return r}
+async function info(k){const o=await ladeFBX('fbx/'+k+'.fbx');const r=[];o.traverse(m=>{if(m.isMesh)r.push([m.name,[].concat(m.material).map(x=>x.name),Object.keys(m.morphTargetDictionary||{}).length,m.geometry.attributes.position.count])});return {r,anims:o.animations.length,box:new THREE.Box3().setFromObject(o)}}
+async function avatar(k){
+  const o=await ladeFBX('fbx/'+k+'.fbx');
+  const T={};for(const n of ['body_color','body_normal','head_color','head_normal','opacity_color','glasses_opacity_color'])T[n]=await ladeTex('tex/'+k+'_'+n+(n.includes('opacity')?'.png':'.jpg'));
+  o.traverse(m=>{if(!m.isMesh)return;const mats=[].concat(m.material).map(x=>{const n=x.name.toLowerCase();let p;
+     if(n.includes('glass'))p=new THREE.MeshStandardMaterial({map:T.glasses_opacity_color||T.opacity_color,transparent:true,alphaTest:0.1,side:THREE.DoubleSide,roughness:0.3});
+     else if(n.includes('opacity'))p=new THREE.MeshStandardMaterial({map:T.opacity_color,transparent:true,alphaTest:0.1,side:THREE.DoubleSide,roughness:0.8});
+     else if(n.includes('head'))p=new THREE.MeshStandardMaterial({map:T.head_color,normalMap:T.head_normal,roughness:0.75});
+     else p=new THREE.MeshStandardMaterial({map:T.body_color,normalMap:T.body_normal,roughness:0.85});
+     p.name=x.name;if(m.morphTargetInfluences)p.morphTargets=true;p.skinning=true;return p});
+   m.material=Array.isArray(m.material)?mats:mats[0]});
+  const KEEP=['AA_VI_10_aa','AA_VI_13_O','AU_45_Blink','HB_07_MouthSmile'];
+  o.traverse(m=>{if(!m.isMesh)return;const g=m.geometry;g.deleteAttribute('color');if(!g.index){const n=g.attributes.position.count,ix=new (n>65535?Uint32Array:Uint16Array)(n);for(let i=0;i<n;i++)ix[i]=i;g.setIndex(new THREE.BufferAttribute(ix,1))}});
+  o.traverse(m=>{if(!m.isMesh||!m.morphTargetDictionary)return;const g=m.geometry,d=m.morphTargetDictionary,pa=g.morphAttributes.position,neu={},arr=[];
+    KEEP.forEach(k=>{const key=Object.keys(d).find(x=>x.endsWith(k));if(key!=null){const a=pa[d[key]];a.name=k;neu[k]=arr.length;arr.push(a)}});
+    g.morphAttributes={position:arr};m.morphTargetDictionary=neu;m.morphTargetInfluences=arr.map(()=>0)});
+  o.animations=[];
+  return exp(o,[]);
+}
+async function animSet(files){let basis=null;const clips=[];
+  for(const f of files){const o=await ladeFBX('anim/'+f);const c=o.animations[0];c.name=f.replace('.fbx','').replace(/^[fm]_/,'');
+    c.tracks=c.tracks.filter(t=>/^Bip01/.test(t.name)&&!/Eye|Mouth|Lip|Jaw|Tongue|Masseter|Caninus|Cheek|brow|Nose/i.test(t.name)&&((t.name.endsWith('.quaternion')&&!/Finger|Toe|Nub|Footsteps/i.test(t.name))||(/Pelvis/.test(t.name)&&t.name.endsWith('.position'))));
+    const MAX=Math.min(c.duration,/listen_accept|wave|clap/.test(c.name)?c.duration:10);
+    for(const t of c.tracks){const n=t.values.length/t.times.length,keep=[];let last=-1;for(let i=0;i<t.times.length;i++){if(t.times[i]>MAX+1e-4)break;if(t.times[i]-last>=1/12-1e-4){keep.push(i);last=t.times[i]}}
+      t.times=Float32Array.from(keep.map(i=>t.times[i]));const v=new Float32Array(keep.length*n);keep.forEach((i,j)=>{for(let q=0;q<n;q++)v[j*n+q]=t.values[i*n+q]});t.values=v}
+    c.duration=MAX;clips.push(c);if(!basis)basis=o}
+  basis.traverse(m=>{if(m.isMesh)m.visible=false});
+  const rm=[];basis.traverse(m=>{if(m.isMesh)rm.push(m)});rm.forEach(m=>m.parent.remove(m));
+  return exp(basis,clips,{clips:clips.map(c=>[c.name,c.tracks.length,+c.duration.toFixed(1)])});
+}
+function exp(o,anims,extra){return new Promise(ok=>new THREE.GLTFExporter().parse(o,buf=>{const b=new Uint8Array(buf);let s='';for(let i=0;i<b.length;i+=32768)s+=String.fromCharCode.apply(null,b.subarray(i,i+32768));ok({b64:btoa(s),extra})},{binary:true,animations:anims,onlyVisible:false,embedImages:true,maxTextureSize:1024}))}
+</script></body></html>
+<script>
+async function preview(k,flip){const o=await ladeFBX('fbx/'+k+'.fbx');const T={};for(const n of ['body_color','head_color','opacity_color'])T[n]=await new Promise(ok=>new THREE.TextureLoader().load('tex/'+k+'_'+n+(n.includes('opacity')?'.png':'.jpg'),t=>{t.flipY=flip;ok(t)}));
+ o.traverse(m=>{if(!m.isMesh)return;m.material=[].concat(m.material).map(x=>{const n=x.name.toLowerCase();return new THREE.MeshBasicMaterial({skinning:true,map:n.includes('opacity')?T.opacity_color:n.includes('head')?T.head_color:T.body_color,transparent:n.includes('opacity'),alphaTest:.1})})});
+ const r=new THREE.WebGLRenderer();r.setSize(400,600);document.body.appendChild(r.domElement);const s=new THREE.Scene();s.background=new THREE.Color(0x88aadd);s.add(o);const c=new THREE.PerspectiveCamera(30,400/600,1,2000);c.position.set(0,120,420);c.lookAt(0,95,0);r.render(s,c);return 1}
+</script>

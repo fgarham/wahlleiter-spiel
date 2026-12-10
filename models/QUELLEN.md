@@ -55,3 +55,23 @@ Bäume, Gras, Blumen, Wiesenboden und Baustoff-Fotos: Poly Haven (CC0). Tiere: M
 Fahrzeuge (CC BY 4.0): Traktor („Tractor“ von sheldon.bean), Oldtimer-Traktor („Tractor“ von le0tard), Sportwagen und Coupé („Saba V12 '95“ und „Tiara GT '83 Tuned“ von Daniel Zhabotinsky), Motorrad („Three Cylinder Naked Street Bike“ von Jamie Hamel-Smith), Custom-Motorrad („Motorcycle - Custom Bike JAWA“ von kreems), Fischerboot („Fisher boat“ von Batuhan13), Ruderboot („Rowing Boat“ von J.J.West).
 Löwe: 3D-Scan von noe-3d.at (CC0).
 Hinweis: Im Repository fehlen noch einige Texturen der Spielwelt; vollständig ist die Fassung im Claude-Artefakt.
+
+## Einspieler: Personen der Geschichte (`film/*.glb`)
+
+Die acht Personen der Löwenbacher Geschichte sind Figuren der **Microsoft Rocketbox Avatar Library** (MIT-Lizenz, Copyright (c) 2020 Microsoft Corporation), https://github.com/microsoft/Microsoft-Rocketbox:
+
+| Person | Rocketbox-Figur |
+|---|---|
+| Maria Seidl | Business_Female_03 |
+| Kathi Brunner | Female_Adult_13 |
+| Vroni Maier | Female_Adult_14 |
+| Dr. Gerda Lindner | Business_Female_02 |
+| Sepp Gruber | Male_Adult_05 |
+| Hans Wimmer | Male_Adult_13 |
+| Lukas Hofer | Male_Adult_16 |
+| Toni | Business_Male_04 |
+
+Die Bewegungen (`film/anim_f.glb`, `film/anim_m.glb`) sind Motion-Capture-Aufnahmen aus derselben Bibliothek (Gesten beim Sprechen und Zuhören, Leerlauf, Klatschen, Jubeln, Winken, Lachen).
+Für das Spiel umgewandelt: FBX → glTF, Texturen verkleinert, von den Gesichts-Blendshapes nur vier behalten (Mund offen, „O“, Blinzeln, Lächeln), Bewegungen gekürzt und auf 12 Bilder/s ausgedünnt.
+
+MIT-Lizenz: Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.

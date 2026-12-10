@@ -9,7 +9,7 @@ rep("const loaded = load();","SPIEL.ruhig(); const loaded = SPIEL.laden(); SPIEL
 rep("function updateAvatar(dt, t) {\n","function updateAvatar(dt, t) {\n  if (SPIEL.takt(dt, t)) return;\n")
 rep("function pick(cx, cy) {\n","function pick(cx, cy) {\n  if (!SPIEL.S.bauen) return;\n")
 rep("    spec, koerper, modell, platzieren, bereit, weg,","    laden, faerben, spec, koerper, modell, platzieren, bereit, weg,")
-rep("</head>","<style>body>*:not(#scene):not(script){display:none!important}#scene{position:fixed;inset:0;width:100%;height:100%}</style>\n</head>")
+rep("</head>","<style>body>*:not(#scene):not(script):not(#filmUT){display:none!important}#filmUT{position:fixed;left:50%;bottom:7%;transform:translateX(-50%);width:min(92vw,760px);text-align:center;font:600 19px/1.35 system-ui,sans-serif;color:#fff;text-shadow:0 2px 6px #000,0 0 2px #000;transition:opacity .3s;pointer-events:none;z-index:5}#filmUT b{display:block;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#ffd27a;margin-bottom:3px}#scene{position:fixed;inset:0;width:100%;height:100%}</style>\n</head>")
 rep("return { start, takt, vorRender,","return { modellLaden, start, takt, vorRender,")
 rep("  Palast.vorRender();\n  renderer.render(scene, camera);","  Palast.vorRender();\n  SPIEL.bild();")
 rep("</head>","<style>body.spiel #scene{pointer-events:none;touch-action:none}</style>\n</head>")
