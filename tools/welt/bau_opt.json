@@ -739,5 +739,25 @@
 }
 }
 }
+],
+"spuren": {
+"seg": [
+3,
+2,
+1,
+6,
+3,
+0
+],
+"rollen": 6,
+"abstand": 6.0,
+"wegArten": [
+"weg",
+"weg",
+"weg",
+"weg",
+"weg",
+"pflasterweg"
 ]
+}
 }

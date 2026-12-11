@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Das Wahlleiter-Spiel</title>
-<meta name="claude:search" content="Kooperatives digitales Brettspiel zur Ortshauptversammlung mit Neuwahlen. 1 bis 6 Spieler übernehmen Rollen wie Wahlleiter, Schriftführer oder Schatzmeister, würfeln reihum über ein Spielfeld von der Vorbereitung bis zur Niederschrift und lösen Quizfragen, Aufgaben und lustige Ereigniskarten. Ein Löwe namens Leo mit goldener Mähne begleitet das Team, mit Konfetti, Würfelanimation und Soundeffekten. 3D-Spielbrett als topografische Bayern-Karte mit Wahrzeichen wie Neuschwanstein, Zugspitze, Oktoberfest und Maibaum, Kamera folgt der Figur am Zug; Spielfiguren als Flugzeug, Raumschiff, Brezn, Maßkrug, Windrad und Kruzifix.">
+<meta name="claude:search" content="Kooperatives digitales Brettspiel zur Ortshauptversammlung mit Neuwahlen. 1 bis 6 Spieler übernehmen Rollen wie Wahlleiter, Schriftführer oder Schatzmeister, gehen reihum Stein für Stein ihren eigenen Weg von der Vorbereitung bis zur Niederschrift und lösen Quizfragen, Aufgaben und lustige Ereigniskarten. Ein Löwe namens Leo mit goldener Mähne begleitet das Team, mit Konfetti, Würfelanimation und Soundeffekten. 3D-Spielbrett als topografische Bayern-Karte mit Wahrzeichen wie Neuschwanstein, Zugspitze, Oktoberfest und Maibaum, Kamera folgt der Figur am Zug; Spielfiguren als Flugzeug, Raumschiff, Brezn, Maßkrug, Windrad und Kruzifix.">
 <style>
 @font-face{font-family:"CSU Schrift";src:url(fonts/csu-regular.woff) format("woff");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"CSU Schrift";src:url(fonts/csu-bold.woff) format("woff");font-weight:600 900;font-style:normal;font-display:swap}
@@ -146,7 +146,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .card h2{font-size:20px;margin-bottom:8px;color:var(--deep)}
 .turn{display:flex;align-items:center;gap:12px}
 .turn .who{font:800 22px "CSU Schrift",Arial,sans-serif}.turn .role{font-size:14px;color:var(--mute)}
-.die{width:64px;height:64px;border-radius:14px;background:radial-gradient(circle at 30% 25%,#fff,#e4ecf3 60%,#b7c7d4);border:0;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:9px;flex:none;box-shadow:0 6px 0 #6d8295,0 10px 16px rgba(0,0,0,.6)}
+.die{display:none!important;width:64px;height:64px;border-radius:14px;background:radial-gradient(circle at 30% 25%,#fff,#e4ecf3 60%,#b7c7d4);border:0;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:9px;flex:none;box-shadow:0 6px 0 #6d8295,0 10px 16px rgba(0,0,0,.6)}
 .die b{width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#2a9be0,#00446b);place-self:center;visibility:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.6)}
 .die.roll{animation:sp .7s cubic-bezier(.3,1.4,.6,1)}@keyframes sp{0%{transform:translateY(0) rotate(0)}35%{transform:translateY(-26px) rotate(200deg) scale(1.1)}70%{transform:translateY(0) rotate(340deg) scale(.9)}100%{transform:rotate(360deg)}}
 .leo{display:flex;gap:10px;align-items:flex-end;margin:12px 0}
@@ -177,7 +177,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     <div class="turn"><div class="die" id="die"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
       <div><div style="font-size:13px;color:var(--mute)">Am Zug</div><div class="who" id="who">–</div><div class="role" id="whoRole"></div></div></div>
     <div class="leo"><span id="leoSide"></span><div class="bub" id="leoSay">Servus! Ich bin Leo. Beratet euch als Team – die Person am Zug gibt die Antwort ein.</div></div>
-    <button class="btn" id="rollBtn" style="width:100%">Würfeln</button>
+    <button class="btn" id="rollBtn" style="width:100%">Zum nächsten Stein</button>
   </div>
   <div class="card" id="statCard">
     <h2>Team-Tafel</h2>
@@ -253,16 +253,16 @@ details{margin-top:14px;font-size:15px}summary{cursor:pointer;font-weight:700;co
 {
 const PH={V:["Vorbereitung","--p1"],E:["Eröffnung & Stimmrecht","--p2"],W:["Wahlausschuss","--p3"],B:["Berichte & Entlastung","--p6"],N:["Neuwahlen","--p4"],A:["Abschluss","--p5"]};
 const COLORS=["#2ea3ea","#e5413a","#2fbf71","#a56be0","#f0a020","#e8e8e8"];
-const LAY="S q t e q j q t g q e q t q g q e g q t e q j q q t e q q j g q e q t q e q g Z".split(" ");
-const phaseOf=i=>i<=8?"V":i<=14?"E":i<=17?"W":i<=23?"B":i<=34?"N":"A";
-const GATES=[{at:8,n:"Einladung fristgerecht versandt"},{at:14,n:"Versammlung ordnungsgemäß eröffnet"},{at:17,n:"Wahlausschuss berufen"},{at:30,n:"Ortsvorsitz gewählt"},{at:38,n:"Niederschrift & Meldung"}];
+const LAY="S q t q g q e g t g q j t q t q g q e t g Z".split(" "); // 22 Steine je Rolle, jeder Stein wird gespielt
+const phaseOf=i=>i<=4?"V":i<=7?"E":i<=9?"W":i<=12?"B":i<=17?"N":"A";
+const GATES=[{at:4,n:"Einladung fristgerecht versandt"},{at:7,n:"Versammlung ordnungsgemäß eröffnet"},{at:9,n:"Wahlausschuss berufen"},{at:16,n:"Ortsvorsitz gewählt"},{at:20,n:"Niederschrift & Meldung"}];
 const ROLES=[
- {n:"Wahlleiter/in",a:"Ruhe im Saal!",d:"Hilft dem ganzen Team: Ein Fehler an einem Meilenstein kostet kein Herz (2× pro Spiel)."},
- {n:"Schriftführer/in",a:"Alles im Protokoll",d:"Aufgabenfelder (§) bringen doppelte Punkte."},
- {n:"Vorsitz Wahlausschuss",a:"Nachgezählt",d:"Bei Fragen der Phase Neuwahlen streicht er automatisch eine falsche Antwort."},
- {n:"Schatzmeister/in",a:"Kasse stimmt",d:"Bonus-Ereignisse zählen doppelt, Pech-Ereignisse entfallen."},
- {n:"Digitalbeauftragte/r",a:"Guter Draht",d:"Joker-Felder bringen zwei Joker statt einem."},
- {n:"Ortsgeschäftsführer/in",a:"Gut organisiert",d:"Darf jeden Wurf einmal wiederholen."}
+ {n:"Wahlleiter/in",a:"Ruhe im Saal!",d:"Eigener Weg mit Schwerpunkt Versammlungsleitung: Ladung, Eröffnung, Beschlussfähigkeit, Ordnung im Saal.",k:/Wahlleit|Versammlungsleit|eröffn|Beschlussfähig|Ladung|Tagesordnung|Einwendung|Ausweis|Gäste|Presse|Wahlausschuss/i},
+ {n:"Schriftführer/in",a:"Alles im Protokoll",d:"Eigener Weg mit Schwerpunkt Protokoll: Anwesenheitsliste, Niederschrift, Aufbewahrung, Anfechtung.",k:/Niederschrift|Protokoll|Anwesenheitsliste|aufbewahr|Anfecht|unterschr|Schriftführ|Akten|Meldung/i},
+ {n:"Vorsitz Wahlausschuss",a:"Nachgezählt",d:"Eigener Weg mit Schwerpunkt Wahlgänge: Stimmzettel, Mehrheiten, ungültige Stimmen, Stichwahl und Los.",k:/Stimmzettel|Mehrheit|Stichwahl|\bLos|ungültig|Wahlgang|Sammelabstimmung|Einzelabstimmung|Blockwahl|Nein-Stimm|ausz[äa]hl|Wahlblende|geheim|Wahlausschuss/i},
+ {n:"Schatzmeister/in",a:"Kasse stimmt",d:"Eigener Weg mit Schwerpunkt Finanzen und Mitglieder: Kasse, Entlastung, Beiträge, Stimmrecht, Delegiertenschlüssel.",k:/Kass|Finanz|Rechenschaft|Entlast|Beitrag|Mitgliederzahl|Mitglieder|Delegierte|Stichtag|Schatzmeister|Stimmrecht|Karenz/i},
+ {n:"Digitalbeauftragte/r",a:"Guter Draht",d:"Eigener Weg mit Schwerpunkt Kommunikation: E-Mail-Ladung, Presse, Social Media, Technik, Öffentlichkeit.",k:/Digital|E-Mail|Textform|Social Media|Presse|Beamer|Internet|Instagram|Mitgliedercockpit|CSU-KI|Online|Video|Live|Redakteur|Gäste|bewerb/i},
+ {n:"Ortsgeschäftsführer/in",a:"Gut organisiert",d:"Eigener Weg mit Schwerpunkt Organisation: Termin, Raum, Fristen, Einladung, Unterlagen, Geschäftsstelle.",k:/Termin|Raum|Saal|Geschäftsstelle|Einladung|Stimmzettel|Vorbereit|Wahlkorridor|Frist|Versand|Tische|Unterlagen|Wirt/i}
 ];
 
 // Karten: [Phase, Typ, Frage, Optionen, Lösung, Erklärung, Quelle]
@@ -808,7 +808,7 @@ const say=(k,mood,popIt)=>{const a=SAY[k],t=a[Math.random()*a.length|0];$("leoSa
 
 const HEART='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.8 8.2 3 4.5 6.6 4.5c2.1 0 3.9 1.2 5.4 3 1.5-1.8 3.3-3 5.4-3 3.6 0 5.8 3.7 4.2 7.3C19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>';
 const $=id=>document.getElementById(id);
-const KEY="ohv-wahlleiter-v2";
+const KEY="ohv-wahlleiter-v3-wege";
 let S=null,busy=false,lostFx=false,snd=true;
 try{snd=localStorage.getItem("ohv-snd")!=="0"}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -843,6 +843,7 @@ const TOWNS=[["Aschaffenburg",9.15,49.97],["Miltenberg",9.26,49.70],["Lohr a. Ma
 ["Nördlingen",10.49,48.85],["Eichstätt",11.18,48.89],["Ingolstadt",11.42,48.76],["Amberg",11.86,49.44],["Weiden i. d. OPf.",12.16,49.68],["Cham",12.66,49.22],
 ["Regensburg",12.10,49.02],["Straubing",12.57,48.88],["Deggendorf",12.96,48.84],["Zwiesel",13.23,49.02],["Passau",13.43,48.57],["Landshut",12.15,48.54],["Altötting",12.68,48.23],["Berchtesgaden",13.00,47.63],["Rosenheim",12.13,47.86],["Garmisch-Partenkirchen",11.09,47.49],["Füssen",10.70,47.57],
 ["Lindau",9.68,47.55],["Kempten",10.31,47.73],["Memmingen",10.18,47.98],["Augsburg",10.90,48.37],["München",11.58,48.14]];
+{const T0=TOWNS.slice();TOWNS.splice(0,TOWNS.length,...LAY.map((_,i)=>T0[Math.round(i*(T0.length-1)/(LAY.length-1))]))}
 const FPOS=TOWNS.map(t=>proj(t[1],t[2]));
 // Wahrzeichen und bayerische Symbole: [Bild, Beschriftung, lon, lat, Größe]
 const MARKS=[["castle","Schloss Neuschwanstein",10.80,47.50,1.35],["snow_capped_mountain","Zugspitze",10.86,47.36,1.5],["snow_capped_mountain","Watzmann",12.90,47.50,1.25],["mountain_cableway","Wendelsteinbahn",12.00,47.66,1],["mountain","Großer Arber",13.13,49.11,1],
@@ -894,14 +895,14 @@ function render(hop){
     $("p"+p.pos).insertAdjacentHTML("beforeend",`<span style="--x:${x}%;--y:${y}%;z-index:${Math.round(y)};--c:${p.c}" class="pw ${i===S.cur?(hop?"hop":"act"):""}" title="${p.n} (${FIGS[p.f??i]})"><canvas class="f3d" width="150" height="200" data-f="${p.f??i}" data-c="${p.c}"></canvas>${fig(p.f??i)}</span>`)});
   GATES.forEach((g,i)=>$("f"+g.at).classList.toggle("open",S.open[i]));
   const p=S.pl[S.cur];$("f"+p.pos).classList.add("hot");cam(p.pos);window.B3D&&B3D.sync(S,hop);
-  $("who").textContent=p.n;$("who").style.color=p.c;$("whoRole").textContent=ROLES[p.r].n+" · „"+ROLES[p.r].a+"“";
+  $("who").textContent=p.n;$("who").style.color=p.c;$("whoRole").textContent=ROLES[p.r].n+" · Stein "+p.pos+" von "+(LAY.length-1);
   $("hearts").innerHTML=Array.from({length:S.max},(_,i)=>`<span class="${lostFx&&i===S.hearts?"lost":""}" style="color:${i<S.hearts?"var(--red)":"var(--line)"}">${HEART}</span>`).join("");lostFx=false;
   $("pts").textContent=S.pts;$("jok").textContent=S.jok+" × Geschäftsstelle";
-  $("team").innerHTML=S.pl.map((q,i)=>`<li class="${i===S.cur?"cur":""}"><span class="fi" style="--c:${q.c}"><canvas class="f3d" width="150" height="200" data-f="${q.f??i}" data-c="${q.c}"></canvas>${fig(q.f??i)}</span><b>${q.n} – ${ROLES[q.r].n}${q.done?" ✓":""}</b><span>${ROLES[q.r].d}${q.r===0?` Noch ${S.wl}×.`:""}</span></li>`).join("");
+  $("team").innerHTML=S.pl.map((q,i)=>`<li class="${i===S.cur?"cur":""}"><span class="fi" style="--c:${q.c}"><canvas class="f3d" width="150" height="200" data-f="${q.f??i}" data-c="${q.c}"></canvas>${fig(q.f??i)}</span><b>${q.n} – ${ROLES[q.r].n}${q.done?" ✓":""}</b><span>${ROLES[q.r].d}</span></li>`).join("");
   $("ms").innerHTML=GATES.map((g,i)=>`<li class="${S.open[i]?"ok":""}"><i></i>${g.n}</li>`).join("");
   $("log").innerHTML=S.log.map(l=>`<li>${l}</li>`).join("");
   const gi=GATES.findIndex(g=>g.at===p.pos);
-  $("rollBtn").textContent=gi>=0&&!S.open[gi]?"Meilenstein angehen":"Würfeln";
+  $("rollBtn").textContent=gi>=0&&!S.open[gi]?"Meilenstein erneut angehen":"Zum nächsten Stein";
   $("rollBtn").disabled=busy||S.over;
   $("sndBtn").textContent="Ton: "+(snd?"an":"aus");
 }
@@ -912,25 +913,23 @@ async function turn(){
   ac();if(busy||S.over)return;busy=true;render();
   const p=S.pl[S.cur],gi=GATES.findIndex(g=>g.at===p.pos);
   if(gi>=0&&!S.open[gi]){return gateCard(gi)}
-  let d=await rollDie();
-  if(p.r===5){d=await new Promise(res=>{open(`<span class="chip">Ortsgeschäftsführer/in · Gut organisiert</span><h3>Eine ${d} gewürfelt</h3><p class="q">Willst du ziehen oder einmal neu würfeln?</p><div class="acts"><button class="ghost" id="re">Neu würfeln</button><button class="btn" id="go">${d} Felder ziehen</button></div>`);
-    $("go").onclick=()=>{close();res(d)};$("re").onclick=async()=>{ac();close();const n=await rollDie();log(`${p.n} würfelt dank guter Organisation neu.`);res(n)}})}
-  log(`${p.n} würfelt eine ${d}.`);if(d===6)say("dice6","wow");else if(d===1)say("dice1","sad");
+  if(p.pos>=LAY.length-1){busy=false;return finishTurn()}
   $("stage").classList.add("moving");
-  for(let s=0;s<d&&p.pos<39;s++){p.pos++;render(true);SFX.step();await sleep(260);const g=GATES.findIndex(x=>x.at===p.pos);if(g>=0&&!S.open[g]){say("gateHere","wow");break}}
+  p.pos++;render(true);SFX.step();await sleep(900);
+  log(`${p.n} geht zum nächsten Stein (${p.pos}/${LAY.length-1}).`);
   $("stage").classList.remove("moving");
   window.B3D&&B3D.land(p.pos);
-  const f=$("f"+p.pos);f.classList.remove("land");void f.offsetWidth;f.classList.add("land");
+  const f=$("f"+p.pos);if(f){f.classList.remove("land");void f.offsetWidth;f.classList.add("land")}
   await sleep(250);land(p);
 }
 function land(p){
   const k=LAY[p.pos],ph=phaseOf(p.pos);
   S.kap=S.kap||{};if(k!=="Z"&&!S.kap[ph]){S.kap[ph]=1;save();return kapitel(ph,()=>land(p))}
   if(k==="Z"){p.done=true;log(`${p.n} hat das Ziel erreicht.`);pop(`${p.n} ist im Ziel – brüllend gut!`,"wow");burst(80);SFX.gate();toast(`${p.n} ist im Ziel!`);return finishTurn()}
-  if(k==="g"){const gi=GATES.findIndex(g=>g.at===p.pos);if(!S.open[gi])return gateCard(gi);return finishTurn()}
-  if(k==="j"){const n=p.r===4?2:1;S.jok+=n;log(`${p.n}: Die Geschäftsstelle ist erreichbar – ${n} Joker mehr.`);SFX.bonus();say("joker","wow");return info("Geschäftsstelle erreichbar",`Ihr habt die Durchwahl eurer Bezirks- bzw. BWK-Geschäftsstelle parat. Das Team erhält ${n===2?"zwei Joker (Digitalbeauftragte/r: Guter Draht!)":"einen Joker"}. Ein Joker streicht bei einer Frage zwei falsche Antworten.`,"Joker",finishTurn,"wow")}
+  if(k==="g"){const gi=GATES.findIndex(g=>g.at===p.pos);return gateCard(gi)}
+  if(k==="j"){const n=1;S.jok+=n;log(`${p.n}: Die Geschäftsstelle ist erreichbar – ${n} Joker mehr.`);SFX.bonus();say("joker","wow");return info("Geschäftsstelle erreichbar",`Ihr habt die Durchwahl eurer Bezirks- bzw. BWK-Geschäftsstelle parat. Das Team erhält einen Joker. Ein Joker streicht bei einer Frage zwei falsche Antworten.`,"Joker",finishTurn,"wow")}
   if(k==="e"){const ev=EV[draw("EV",EV.length)];
-    if(ev.b){let pts=ev.pts||0,note="";if(p.r===3){if(pts>0){pts*=2;note=" Schatzmeister/in: doppelt verbucht!"}else if(pts<0){pts=0;note=" Schatzmeister/in: Kasse stimmt – kein Verlust!"}}
+    if(ev.b){let pts=ev.pts||0,note="";
       S.pts+=pts;S.jok+=ev.jok||0;log(`Ereignis: ${ev.ti}`);
       const good=pts>0||ev.jok;if(good){SFX.bonus();burst(40)}else if(pts<0){SFX.bad();shake($("stage"))}
       floatPts(pts);render();pop(good?"Das läuft ja wie geschmiert!":pts<0?"Hoppla … das kostet Punkte.":"Weiter geht’s!",good?"wow":pts<0?"sad":"happy");
@@ -938,9 +937,11 @@ function land(p){
     say("e","wow");return card({t:ev.t,q:ev.q,o:ev.o,a:ev.a,e:ev.e,s:ev.s,ti:ev.ti,chip:"Ereigniskarte",pts:2,ph})}
   say(k==="t"?"t":"q","happy");
   const pool=C.map((c,i)=>i).filter(i=>C[i][0]===ph),want=k==="t"?pool.filter(i=>C[i][1]!=="mc"):pool.filter(i=>C[i][1]==="mc");
-  const list=want.length?want:pool,c=C[pick("C"+ph+k,list)];
+  const rk=ROLES[p.r].k,passt=i=>rk.test(C[i][2]+" "+C[i][3].join(" ")+" "+C[i][5]),offen=L=>L.filter(i=>!(S.used["C"+ph+k]||[]).includes(i));
+  // zuerst Karten zur Rolle, dann die übrigen der Phase
+  const rolle=want.filter(passt),list=offen(rolle).length?rolle:offen(want).length?want:pool.filter(passt).length?pool.filter(passt):pool,c=C[pick("C"+ph+k,list)];
   const sz=SZENE[ph]?SZENE[ph][pick("SZ"+ph,[...SZENE[ph].keys()])]:"";
-  card({sz,t:c[1],q:c[2],o:c[3],a:c[4],e:c[5],s:c[6],chip:(k==="t"?"Aufgabe · ":"Quiz · ")+PH[ph][0],pts:k==="t"?(p.r===1?6:3):2,dbl:k==="t"&&p.r===1,ph});
+  card({sz,t:c[1],q:c[2],o:c[3],a:c[4],e:c[5],s:c[6],chip:(k==="t"?"Aufgabe · ":"Quiz · ")+PH[ph][0]+" · "+ROLES[p.r].n,pts:k==="t"?3:2,ph});
 }
 function kapitel(ph,next){const K=STORY.kap[ph];SFX.gate&&SFX.gate();
   open(`<span class="chip">Neues Kapitel · ${PH[ph][0]}</span><h3>${K.ti}</h3><div class="fb story" style="margin:0 0 4px">${leo("wow")}<p>${K.txt}</p></div><div class="acts"><button class="btn" id="go">Los geht’s</button></div>`,`var(${PH[ph][1]})`);
@@ -967,8 +968,8 @@ function info(ti,txt,chip,next,mood){open(`<span class="chip">${chip}</span><h3>
 function card(c){
   const opts=shuffle(c.o.map((t,i)=>({t,i}))); // Antworten immer gemischt
   const multi=c.t==="multi",p=S.pl[S.cur];let sel=[],seq=[];
-  const strike=c.ph==="N"&&p.r===2&&c.t!=="order";
-  const notes=[];if(strike)notes.push("Vorsitz Wahlausschuss: Nachgezählt – eine falsche Antwort ist schon gestrichen.");if(c.dbl)notes.push("Schriftführer/in: Alles im Protokoll – doppelte Punkte!");if(c.gate!=null&&S.wl>0&&S.pl.some(q=>q.r===0))notes.push(`Wahlleiter/in im Team: Ein Fehler hier kostet kein Herz (noch ${S.wl}×).`);
+  const strike=false;
+  const notes=[];if(strike)notes.push("Vorsitz Wahlausschuss: Nachgezählt – eine falsche Antwort ist schon gestrichen.");
   open(`<span class="chip">${c.chip}</span><h3>${c.ti||(c.t==="order"?"Reihenfolge":c.t==="multi"?"Mehrfachauswahl":"Frage")}</h3>${c.sz?`<p class="scene">${c.sz}</p>`:""}${notes.map(n=>`<p class="note">${n}</p>`).join("")}<p class="q">${c.q}</p>
    ${c.t==="order"?'<div class="seq" id="seq"></div>':""}<div class="opts" id="opts">${opts.map(o=>`<button class="opt" data-i="${o.i}">${c.t==="mc"?"":`<span class="k">${multi?"":"+"}</span>`}<span>${o.t}</span></button>`).join("")}</div>
    <div id="fb"></div><div class="acts" id="acts">${c.t!=="order"&&S.jok>0?'<button class="ghost" id="jk">Joker: Geschäftsstelle anrufen</button>':""}${c.t==="order"?'<button class="ghost" id="rs">Zurücksetzen</button>':""}${c.t!=="mc"?'<button class="btn" id="ck" disabled>Prüfen</button>':""}</div>`,c.tc);
@@ -993,19 +994,19 @@ function card(c){
       else{log(`${p.n} löst die Karte richtig (+${c.pts}).`);SFX.ok();const r=$("dlg").getBoundingClientRect();burst(45,r.left+r.width/2,r.top+60);say("ok","happy")}}
     else{
       S.miss.push({q:c.q,e:c.e,s:c.s,r:c.t==="order"?c.o.join(" → "):multi?c.a.map(i=>c.o[i]).join("; "):c.o[c.a]});
-      if(c.gate!=null&&S.wl>0&&S.pl.some(q=>q.r===0)){S.wl--;extra=`<p class="note" style="margin:10px 0 0">„Ruhe im Saal!“ – die Wahlleitung rettet die Lage: kein Herz verloren. Versucht den Meilenstein im nächsten Zug erneut.</p>`;log("Wahlleitung verhindert den Herzverlust.");SFX.bonus()}
+      if(false){S.wl--;extra=`<p class="note" style="margin:10px 0 0">„Ruhe im Saal!“ – die Wahlleitung rettet die Lage: kein Herz verloren. Versucht den Meilenstein im nächsten Zug erneut.</p>`;log("Wahlleitung verhindert den Herzverlust.");SFX.bonus()}
       else{S.hearts--;lostFx=true;log(`${p.n}: Fehler – ein Herz Satzungstreue weniger.`)}
       SFX.bad();shake($("dlg"));shake($("stage"));say("bad","sad")}
     $("fb").innerHTML=`<div class="fb" style="border-left:5px solid ${ok?"var(--ok)":"var(--red)"}">${leo(ok?(c.gate!=null?"wow":"happy"):"sad")}<div><strong style="color:${ok?"var(--ok)":"var(--red)"}">${ok?(c.gate!=null?"Meilenstein geschafft!":"Richtig!"):"Leider nicht korrekt."}</strong>${ok&&c.gate!=null?`<em style="display:block;margin:4px 0">${STORY.tor[c.gate]}</em>`:""}${c.t==="order"&&!ok?"Richtige Reihenfolge siehe oben. ":""}${c.e}<span class="src">Grundlage: ${c.s}</span></div></div>${extra}`;
     $("acts").innerHTML='<button class="btn" id="go">Weiter</button>';$("go").focus();
-    $("go").onclick=()=>{ac();close();if(ok&&c.gate!=null)film("tor"+c.gate,finishTurn);else finishTurn()};render();save();
+    $("go").onclick=()=>{ac();close();if(ok&&c.gate!=null&&!(S.torFilm=S.torFilm||{})[c.gate]){S.torFilm[c.gate]=1;save();film("tor"+c.gate,finishTurn)}else finishTurn()};render();save();
   }
 }
 function finishTurn(){
   if(S.hearts<=0){S.over=true;busy=false;save();return end(false)}
   if(S.pl.every(p=>p.done)){S.over=true;busy=false;save();return end(true)}
   let n=S.cur;do{n=(n+1)%S.pl.length}while(S.pl[n].done);S.cur=n;busy=false;render();save();
-  const p=S.pl[n],gi=GATES.findIndex(g=>g.at===p.pos);if(gi>=0&&!S.open[gi])say("gateHere","wow");else{say("roll","happy",false);pop([`${p.n}, du bist dran!`,`Auf geht’s, ${p.n}!`,`${p.n}, der Würfel wartet!`,`Jetzt zeig, was du kannst, ${p.n}!`][Math.random()*4|0],"happy")}
+  const p=S.pl[n],gi=GATES.findIndex(g=>g.at===p.pos);if(gi>=0&&!S.open[gi])say("gateHere","wow");else{say("roll","happy",false);pop([`${p.n}, du bist dran!`,`Auf geht’s, ${p.n}!`,`${p.n}, der nächste Stein wartet!`,`Jetzt zeig, was du kannst, ${p.n}!`][Math.random()*4|0],"happy")}
 }
 function end(win){
   if(!S.filmEnde){S.filmEnde=1;save();return film(win?"sieg":"niederlage",()=>end(win))}
@@ -1023,17 +1024,17 @@ function end(win){
 function setup(){
   busy=false;
   open(`<div class="fb" style="margin:0 0 10px">${leo("happy")}<div><span class="chip" style="margin:0 0 6px">Neues Spiel</span><h3 style="margin:0">Wer leitet mit?</h3></div></div>
-  <p class="q">Ihr spielt als Team: Jede Figur muss vom Start bis zur Niederschrift kommen. Falsche Antworten kosten gemeinsame Satzungstreue. Jede Person übernimmt eine Rolle mit eigener Fähigkeit.</p>
+  <p class="q">Ihr spielt als Team: Jede Figur muss vom Start bis zur Niederschrift kommen. Falsche Antworten kosten gemeinsame Satzungstreue. Jede Rolle hat ihren eigenen Weg mit eigenen Aufgaben; an den Meilensteinen treffen sich alle Wege.</p>
   <form class="setup" id="sf"><label for="np">Anzahl Spielerinnen und Spieler</label><select id="np">${[1,2,3,4,5,6].map(n=>`<option ${n===3?"selected":""}>${n}</option>`).join("")}</select>
   <label>Namen, Rollen und Spielfiguren</label><div class="names" id="nm"></div>
   <label for="lv">Schwierigkeit</label><select id="lv"><option value="8">Einsteiger – 8 Herzen, 3 Joker</option><option value="6" selected>Ortsvorsitz – 6 Herzen, 2 Joker</option><option value="4">Geschäftsstelle – 4 Herzen, 1 Joker</option></select>
   <details><summary>Die Rollen</summary><ul class="roles">${ROLES.map(r=>`<li><b>${r.n}</b> („${r.a}“): ${r.d}</li>`).join("")}</ul></details>
   <details><summary>Spielregeln</summary><ul>
   <li>Jede Person wählt einen Löwen als Spielfigur: Blau, Rot, Grün, Lila, Gold oder Weiß.</li>
-  <li>Ihr erlebt die Ortshauptversammlung des (erfundenen) Ortsverbands Löwenbach: Maria Seidl hört als Vorsitzende auf, Sepp Gruber und Kathi Brunner wollen ihr nachfolgen. Ihr seid die Wahlleitung. Der Weg führt in 40 Feldern vom Gruberhof bis zum Löwen-Denkmal; jede Phase beginnt mit einem neuen Kapitel.</li>
-  <li>Reihum würfeln und die eigene Figur vorziehen. Das Feld bestimmt die Karte: <b>?</b> Quiz, <b>§</b> Aufgabe (Mehrfachauswahl oder Reihenfolge), <b>!</b> Ereignis, <b>☎</b> Joker.</li>
-  <li>Die Fragen passen zur Phase des Feldes – von der Vorbereitung über Eröffnung, Wahlausschuss und Berichte bis zu Neuwahlen und Abschluss.</li>
-  <li><b>✓ Meilensteine</b> sind Pflichtstopps. Wer dort ankommt, bleibt stehen, bis das Team die Meilenstein-Aufgabe löst. Danach ist der Weg für alle frei.</li>
+  <li>Ihr erlebt die Ortshauptversammlung des (erfundenen) Ortsverbands Löwenbach: Maria Seidl hört als Vorsitzende auf, Sepp Gruber und Kathi Brunner wollen ihr nachfolgen. Ihr seid die Wahlleitung. Jede Rolle hat ihren eigenen Weg mit 22 Steinen vom Gruberhof bis zum Löwen-Denkmal; die Wege treffen sich an den Meilensteinen. Jede Phase beginnt mit einem neuen Kapitel.</li>
+  <li>Es wird nicht gewürfelt: Reihum geht jede Person genau einen Stein weiter, und jeder Stein wird gespielt. Der Stein bestimmt die Karte: <b>?</b> Quiz, <b>§</b> Aufgabe (Mehrfachauswahl oder Reihenfolge), <b>!</b> Ereignis, <b>☎</b> Joker.</li>
+  <li>Die Fragen passen zur eigenen Rolle und zur Phase des Steins – von der Vorbereitung über Eröffnung, Wahlausschuss und Berichte bis zu Neuwahlen und Abschluss.</li>
+  <li><b>✓ Meilensteine</b> liegen auf allen Wegen. Wer ankommt, löst die Meilenstein-Aufgabe; bei einem Fehler bleibt die Figur stehen und versucht es im nächsten Zug erneut. Ist der Meilenstein schon geschafft, spielt man trotzdem eine Meilenstein-Karte, darf aber auch bei einem Fehler weiter.</li>
   <li>Richtig: Punkte (Quiz 2, Aufgabe 3, Meilenstein 5). Falsch: ein Herz Satzungstreue weniger. Bei null Herzen ist die Wahl angefochten.</li>
   <li>Ein Joker („Geschäftsstelle anrufen“) streicht zwei falsche Antworten.</li>
   <li>Beratet euch vor jeder Antwort – das Spiel ist gewonnen, wenn alle Figuren im Ziel sind.</li></ul></details>
@@ -1070,7 +1071,7 @@ if(S){render()}else{setup()}
   const senden=m=>{try{if(bereit&&m)fr.contentWindow.postMessage(m,"*")}catch(_){}};
   addEventListener("message",e=>{if(e.source!==fr.contentWindow||!e.data)return;if(e.data.t==="weltBereit"&&!bereit){bereit=true;senden({t:"daten",D:daten()});senden({t:"filmVorladen",cast:["maria","sepp","kathi","lukas"]});if(modus)senden(modus);senden(zuletzt)}});
   window.B3D={
-    sync(S){if(!S)return;zuletzt={t:"sync",pl:S.pl.map((p,i)=>({pos:p.pos,f:p.f??i,c:p.c})),cur:S.cur,open:(S.open||[]).slice()};senden(zuletzt)},
+    sync(S){if(!S)return;zuletzt={t:"sync",pl:S.pl.map((p,i)=>({pos:p.pos,f:p.f??i,c:p.c,r:p.r})),cur:S.cur,open:(S.open||[]).slice()};senden(zuletzt)},
     mode(m){modus={t:"modus",m};senden(modus)},
     film(F,fertig){if(!bereit)return fertig();let aus=false;const sk=document.createElement("button");sk.id="filmSkip";sk.textContent="Überspringen ⏭";document.body.appendChild(sk);document.documentElement.classList.add("filmlauf");
       // Vorfahren dürfen das Vollbild nicht einsperren (perspective/transform/overflow machen "fixed" relativ zu ihnen)

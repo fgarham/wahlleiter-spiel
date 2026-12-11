@@ -17,7 +17,7 @@ const SPIEL = (() => {
     try {
       const x = new XMLHttpRequest(); x.open("GET", "welt.json", false); x.send();
       const w = JSON.parse(x.responseText); world = Object.assign(world, w); world.terrain = w.terrain || []; world.echtzeit = { an: false }; world.menschen = { an: false, gemieden: [], p: {} };
-      if (w.spiel) { S.route = w.spiel.route; S.felder = w.spiel.felder; }
+      if (w.spiel) { S.route = w.spiel.route; S.felder = w.spiel.felder; S.spuren = w.spiel.spuren || [{ route: w.spiel.route, felder: w.spiel.felder }]; }
       return true;
     } catch (e) { console.error("Welt fehlt", e); return false; }
   }
@@ -34,8 +34,15 @@ const SPIEL = (() => {
   /* ---------- Weg-Geometrie ---------- */
   function routeVorbereiten() {
     if (!S.route) return;
-    S.len = [0]; for (let i = 1; i < S.route.length; i++) S.len.push(S.len[i - 1] + Math.hypot(S.route[i][0] - S.route[i - 1][0], S.route[i][1] - S.route[i - 1][1]));
+    const laenge = R => { const L = [0]; for (let i = 1; i < R.length; i++) L.push(L[i - 1] + Math.hypot(R[i][0] - R[i - 1][0], R[i][1] - R[i - 1][1])); return L; };
+    S.len = laenge(S.route);
+    for (const sp of S.spuren) { sp.len = laenge(sp.route); sp.fs = sp.felder.map(([x, z]) => { let b = 0, bd = 1e12; for (let k = 0; k < sp.route.length; k++) { const d = (sp.route[k][0] - x) ** 2 + (sp.route[k][1] - z) ** 2; if (d < bd) { bd = d; b = k; } } return sp.len[b]; }); }
+    S.wegPunkte = []; for (const sp of S.spuren) for (let i = 0; i < sp.route.length; i += 3) S.wegPunkte.push(sp.route[i]);
+    S.alleSteine = []; const gesehen = {}; for (const sp of S.spuren) for (const f of sp.felder) { const k = Math.round(f[0]) + "," + Math.round(f[1]); if (!gesehen[k]) { gesehen[k] = 1; S.alleSteine.push(f); } }
   }
+  function punktSp(sp, s) { const L = sp.len, R = sp.route; s = clamp(s, 0, L[L.length - 1]);
+    let lo = 0, hi = L.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (L[m] <= s) lo = m; else hi = m; }
+    const t = (s - L[lo]) / Math.max(1e-6, L[hi] - L[lo]); return { x: lerp(R[lo][0], R[hi][0], t), z: lerp(R[lo][1], R[hi][1], t), yaw: Math.atan2(R[hi][0] - R[lo][0], R[hi][1] - R[lo][1]) }; }
   function punktBei(s) { // Position und Richtung auf dem Weg nach Bogenlänge s
     const L = S.len, R = S.route; s = clamp(s, 0, L[L.length - 1]);
     let lo = 0, hi = L.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (L[m] <= s) lo = m; else hi = m; }
@@ -54,15 +61,17 @@ const SPIEL = (() => {
   }
   function felderZeigen(D) {
     if (!S.felder.length || S.decals.length) return;
-    D.LAY.forEach((k, i) => {
-      const [x, z, yaw] = S.felder[i], gi = D.GATES.findIndex(g => g.at === i), big = gi >= 0 || k === "S" || k === "Z";
+    const gezeigt = {};
+    S.spuren.forEach(sp => D.LAY.forEach((k, i) => {
+      const [x, z, yaw] = sp.felder[i], schl = Math.round(x) + "," + Math.round(z); if (gezeigt[schl]) return; gezeigt[schl] = 1;
+      const gi = D.GATES.findIndex(g => g.at === i), big = gi >= 0 || k === "S" || k === "Z";
       const sym = { S: "▶", q: "?", t: "§", e: "!", j: "☎", g: "✓", Z: "★" }[k];
       const col = k === "S" || k === "Z" ? "#e8a33c" : gi >= 0 ? "#1f8ee0" : PHC[D.phasen[i]];
       const r = big ? 2.3 : 1.9;
       const m = new T.Mesh(new T.CircleGeometry(r, 48), new T.MeshStandardMaterial({ map: symbolBild(sym, col, k === "S" || k === "Z"), transparent: true, roughness: 0.75, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 }));
       m.rotation.x = -Math.PI / 2; m.rotation.z = -yaw + Math.PI; m.position.set(x, groundAt(x, z) + 0.255, z); m.renderOrder = 2; m.receiveShadow = true;
       scene.add(m); S.decals.push(m);
-    });
+    }));
     // Schlusssteine der Torbögen leuchten blau, nach dem Meilenstein grün
     D.GATES.forEach((g, gi) => {
       const [x, z, yaw] = S.felder[g.at], st = new T.Mesh(new T.BoxGeometry(0.5, 0.62, 0.62), new T.MeshStandardMaterial({ color: 0x5cc4ff, emissive: 0x0080c9, emissiveIntensity: 0.8, roughness: 0.4 }));
@@ -90,20 +99,20 @@ const SPIEL = (() => {
       const key = FIG[(p.f ?? i) % FIG.length];
       if (!S.figuren[i] || S.figuren[i].key !== key) {
         if (S.figuren[i]) scene.remove(S.figuren[i].g);
-        const F = figurBauen(i, key); F.s = F.ziel = feldS(p.pos); S.figuren[i] = F;
+        const F = figurBauen(i, key); S.figuren[i] = F;
       }
+      const F = S.figuren[i], sp = S.spuren[(p.r || 0) % S.spuren.length];
+      if (F.sp !== sp) { F.sp = sp; F.s = F.ziel = sp.fs[Math.min(p.pos, sp.fs.length - 1)]; }
     });
     while (S.figuren.length > pl.length) scene.remove(S.figuren.pop().g);
   }
-  const feldS = i => { if (!S.felder.length) return 0; const [x, z] = S.felder[Math.min(i, S.felder.length - 1)]; let b = 0, bd = 1e12; for (let k = 0; k < S.route.length; k++) { const d = (S.route[k][0] - x) ** 2 + (S.route[k][1] - z) ** 2; if (d < bd) { bd = d; b = k; } } return S.len[b]; };
-  let FS = null;
   function sync(st) {
     if (!S.route) return;
-    if (!FS) FS = S.felder.map((_, i) => feldS(i));
     if (!S.figuren.length) S.dreh = true;
     figurenAbgleichen(st.pl);
-    const auf = {}, n = {}; st.pl.forEach(p => n[p.pos] = (n[p.pos] || 0) + 1);
-    st.pl.forEach((p, i) => { const F = S.figuren[i], k = auf[p.pos] = (auf[p.pos] || 0) + 1; F.ziel = FS[Math.min(p.pos, FS.length - 1)]; if (st.sofort) F.s = F.ziel; F.seiteZiel = n[p.pos] > 1 ? (k - 1 - (n[p.pos] - 1) / 2) * 2.6 : 0; });
+    const ort = p => { const f = S.spuren[(p.r || 0) % S.spuren.length].felder[Math.min(p.pos, 21)] || [0, 0]; return Math.round(f[0]) + "," + Math.round(f[1]); };
+    const auf = {}, n = {}; st.pl.forEach(p => n[ort(p)] = (n[ort(p)] || 0) + 1);
+    st.pl.forEach((p, i) => { const F = S.figuren[i], o = ort(p), k = auf[o] = (auf[o] || 0) + 1; F.ziel = F.sp.fs[Math.min(p.pos, F.sp.fs.length - 1)]; if (st.sofort) F.s = F.ziel; F.seiteZiel = n[o] > 1 ? (k - 1 - (n[o] - 1) / 2) * 2.6 : 0; });
     if (st.cur !== S.cur || st.sofort) { S.cur = st.cur; S.dreh = true; }
     (st.open || []).forEach((o, gi) => { const b = S.boegen[gi]; if (b) { b.material.color.set(o ? 0x8ff0c2 : 0x5cc4ff); b.material.emissive.set(o ? 0x1d7a4a : 0x0080c9); } });
   }
@@ -127,12 +136,13 @@ const SPIEL = (() => {
       const want = Math.sign(d) * Math.min(vmax, Math.sqrt(2 * a * Math.abs(d)));
       F.v = lerp(F.v, want, Math.min(1, dt * 3)); if (Math.abs(d) < 0.05 && Math.abs(F.v) < 0.3) { F.v = 0; F.s = F.ziel; }
       F.s += F.v * dt; F.seite = lerp(F.seite || 0, F.seiteZiel || 0, Math.min(1, dt * 2));
-      const p = punktBei(F.s), q = punktBei(F.s + 2.2);
+      if (!F.sp) continue;
+      const p = punktSp(F.sp, F.s), q = punktSp(F.sp, F.s + 2.2);
       let yaw = Math.atan2(q.x - p.x, q.z - p.z); if (F.v < -0.2) yaw += 0; F.yaw = F.yaw === undefined ? yaw : F.yaw + Math.atan2(Math.sin(yaw - F.yaw), Math.cos(yaw - F.yaw)) * Math.min(1, dt * 6);
       const nx = Math.cos(F.yaw), nz = -Math.sin(F.yaw);
       F.x = p.x + nx * F.seite; F.z = p.z + nz * F.seite;
       const y = groundAt(F.x, F.z), yv = groundAt(F.x + Math.sin(F.yaw) * 1.5, F.z + Math.cos(F.yaw) * 1.5), yh = groundAt(F.x - Math.sin(F.yaw) * 1.5, F.z - Math.cos(F.yaw) * 1.5);
-      let auf = 0; for (const q of S.felder) if (Math.hypot(q[0] - F.x, q[1] - F.z) < 2.3) { auf = 0.24; break; }
+      let auf = 0; for (const q of S.alleSteine) if (Math.hypot(q[0] - F.x, q[1] - F.z) < 2.3) { auf = 0.24; break; }
       F.g.position.set(F.x, y + auf + 0.02, F.z); F.g.rotation.set(0, 0, 0); F.g.rotateY(F.yaw); F.g.rotateX(-Math.atan2(yv - yh, 3));
       if (F.kipp) { const h = Math.abs(F.v) > 0.3 ? Math.abs(Math.sin(t * 9 + F.wipp)) * 0.35 : 0; F.kipp.position.y = lerp(F.kipp.position.y, h, Math.min(1, dt * 12)); }
     }
@@ -201,15 +211,15 @@ const SPIEL = (() => {
       const sBasis = (() => { const f = S.felder[ort]; let bi = 0, bd = 1e9; for (let i = 0; i < S.route.length; i += 2) { const d = Math.hypot(S.route[i][0] - f[0], S.route[i][1] - f[1]); if (d < bd) { bd = d; bi = i; } } return S.len[bi]; })();
       const minAbst = (x, z) => { let d = 99; for (const q of alle) { const e = Math.hypot(q[0] - x, q[1] - z); if (e < d) d = e; } return d; };
       let best = null;
-      for (const off of [0, 6, -6, 11, -11]) for (const sg of [1, -1]) for (const ab of [7, 9]) {
+      for (const off of [0, 6, -6, 11, -11]) for (const sg of [1, -1]) for (const ab of [7, 10, 14, 19, 24]) {
         const p = punktBei(sBasis + off), dx = Math.sin(p.yaw), dz = Math.cos(p.yaw), nx = dz, nz = -dx;
         const cx = p.x + nx * sg * ab, cz = p.z + nz * sg * ab;
-        let d = minAbst(cx, cz); for (const q of S.felder) d = Math.min(d, Math.hypot(q[0] - cx, q[1] - cz) + 1);
+        let d = minAbst(cx, cz); for (const q of S.alleSteine) d = Math.min(d, Math.hypot(q[0] - cx, q[1] - cz) - 1.5); for (const q of S.wegPunkte) d = Math.min(d, Math.hypot(q[0] - cx, q[1] - cz) - 1.2);
         let h = 0; for (const [ox, oz] of [[2.5, 0], [-2.5, 0], [0, 2.5], [0, -2.5]]) h = Math.max(h, Math.abs(groundAt(cx + ox, cz + oz) - groundAt(cx, cz)));
         const nass = Gewaesser.spiegel(cx, cz) > groundAt(cx, cz) - 0.05 ? 50 : 0;
         // freie Sicht von der Kamera (auf der Wegseite) zur Gruppe
         let sicht = 9; for (let k = 0.15; k <= 1.0001; k += 0.08) { const x = cx - nx * sg * 11 * k, z = cz - nz * sg * 11 * k; sicht = Math.min(sicht, minAbst(x, z)); }
-        const wert = Math.min(d, 6) + Math.min(sicht, 3) * 1.6 - h * 3 - nass - Math.abs(off) * 0.12 - ab * 0.1;
+        const wert = Math.min(d, 6) + Math.min(sicht, 3) * 1.6 - h * 3 - nass - Math.abs(off) * 0.12 - ab * 0.05;
         if (!best || wert > best.wert) best = { wert, cx, cz, sg, nx, nz, dx, dz };
       }
       const { cx, cz, sg, nx, nz, dx, dz } = best, vx = cx - nx * sg * 6, vz = cz - nz * sg * 6, plaetze = [];
