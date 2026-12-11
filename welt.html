@@ -14889,7 +14889,7 @@ const SPIEL = (() => {
       const col = k === "S" || k === "Z" ? "#e8a33c" : gi >= 0 ? "#1f8ee0" : PHC[D.phasen[i]];
       const r = big ? 2.3 : 1.9;
       const m = new T.Mesh(new T.CircleGeometry(r, 48), new T.MeshStandardMaterial({ map: symbolBild(sym, col, k === "S" || k === "Z"), transparent: true, roughness: 0.75, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 }));
-      m.rotation.x = -Math.PI / 2; m.rotation.z = -yaw + Math.PI; m.position.set(x, groundAt(x, z) + 0.255, z); m.renderOrder = 2; m.receiveShadow = true;
+      m.rotation.x = -Math.PI / 2; m.rotation.z = -yaw + Math.PI; m.position.set(x, groundAt(x, z) + 0.395, z); m.renderOrder = 2; m.receiveShadow = true;
       scene.add(m); S.decals.push(m);
     }));
     // Schlusssteine der Torbögen leuchten blau, nach dem Meilenstein grün
@@ -14962,7 +14962,7 @@ const SPIEL = (() => {
       const nx = Math.cos(F.yaw), nz = -Math.sin(F.yaw);
       F.x = p.x + nx * F.seite; F.z = p.z + nz * F.seite;
       const y = groundAt(F.x, F.z), yv = groundAt(F.x + Math.sin(F.yaw) * 1.5, F.z + Math.cos(F.yaw) * 1.5), yh = groundAt(F.x - Math.sin(F.yaw) * 1.5, F.z - Math.cos(F.yaw) * 1.5);
-      let auf = 0; for (const q of S.alleSteine) if (Math.hypot(q[0] - F.x, q[1] - F.z) < 2.3) { auf = 0.24; break; }
+      let auf = 0; for (const q of S.alleSteine) if (Math.hypot(q[0] - F.x, q[1] - F.z) < 2.3) { auf = 0.38; break; }
       F.g.position.set(F.x, y + auf + 0.02, F.z); F.g.rotation.set(0, 0, 0); F.g.rotateY(F.yaw); F.g.rotateX(-Math.atan2(yv - yh, 3));
       if (F.kipp) { const h = Math.abs(F.v) > 0.3 ? Math.abs(Math.sin(t * 9 + F.wipp)) * 0.35 : 0; F.kipp.position.y = lerp(F.kipp.position.y, h, Math.min(1, dt * 12)); }
     }

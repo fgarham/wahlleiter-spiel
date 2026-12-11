@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Das Wahlleiter-Spiel</title>
-<meta name="claude:search" content="Kooperatives digitales Brettspiel zur Ortshauptversammlung mit Neuwahlen. 1 bis 6 Spieler übernehmen Rollen wie Wahlleiter, Schriftführer oder Schatzmeister, gehen reihum Stein für Stein ihren eigenen Weg von der Vorbereitung bis zur Niederschrift und lösen Quizfragen, Aufgaben und lustige Ereigniskarten. Ein Löwe namens Leo mit goldener Mähne begleitet das Team, mit Konfetti, Würfelanimation und Soundeffekten. 3D-Spielbrett als topografische Bayern-Karte mit Wahrzeichen wie Neuschwanstein, Zugspitze, Oktoberfest und Maibaum, Kamera folgt der Figur am Zug; Spielfiguren als Flugzeug, Raumschiff, Brezn, Maßkrug, Windrad und Kruzifix.">
+<meta name="claude:search" content="Kooperatives digitales Brettspiel zur Ortshauptversammlung mit Neuwahlen. 1 bis 6 Spieler übernehmen Rollen wie Wahlleiter, Schriftführer oder Schatzmeister, gehen reihum Stein für Stein denselben Weg von der Vorbereitung bis zur Niederschrift und lösen Quizfragen, Aufgaben und lustige Ereigniskarten. Ein Löwe namens Leo mit goldener Mähne begleitet das Team, mit Konfetti, Würfelanimation und Soundeffekten. 3D-Spielbrett als topografische Bayern-Karte mit Wahrzeichen wie Neuschwanstein, Zugspitze, Oktoberfest und Maibaum, Kamera folgt der Figur am Zug; Spielfiguren als Flugzeug, Raumschiff, Brezn, Maßkrug, Windrad und Kruzifix.">
 <style>
 @font-face{font-family:"CSU Schrift";src:url(fonts/csu-regular.woff) format("woff");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"CSU Schrift";src:url(fonts/csu-bold.woff) format("woff");font-weight:600 900;font-style:normal;font-display:swap}
@@ -257,12 +257,12 @@ const LAY="S q t q g q e g t g q j t q t q g q e t g Z".split(" "); // 22 Steine
 const phaseOf=i=>i<=4?"V":i<=7?"E":i<=9?"W":i<=12?"B":i<=17?"N":"A";
 const GATES=[{at:4,n:"Einladung fristgerecht versandt"},{at:7,n:"Versammlung ordnungsgemäß eröffnet"},{at:9,n:"Wahlausschuss berufen"},{at:16,n:"Ortsvorsitz gewählt"},{at:20,n:"Niederschrift & Meldung"}];
 const ROLES=[
- {n:"Wahlleiter/in",a:"Ruhe im Saal!",d:"Eigener Weg mit Schwerpunkt Versammlungsleitung: Ladung, Eröffnung, Beschlussfähigkeit, Ordnung im Saal.",k:/Wahlleit|Versammlungsleit|eröffn|Beschlussfähig|Ladung|Tagesordnung|Einwendung|Ausweis|Gäste|Presse|Wahlausschuss/i},
- {n:"Schriftführer/in",a:"Alles im Protokoll",d:"Eigener Weg mit Schwerpunkt Protokoll: Anwesenheitsliste, Niederschrift, Aufbewahrung, Anfechtung.",k:/Niederschrift|Protokoll|Anwesenheitsliste|aufbewahr|Anfecht|unterschr|Schriftführ|Akten|Meldung/i},
- {n:"Vorsitz Wahlausschuss",a:"Nachgezählt",d:"Eigener Weg mit Schwerpunkt Wahlgänge: Stimmzettel, Mehrheiten, ungültige Stimmen, Stichwahl und Los.",k:/Stimmzettel|Mehrheit|Stichwahl|\bLos|ungültig|Wahlgang|Sammelabstimmung|Einzelabstimmung|Blockwahl|Nein-Stimm|ausz[äa]hl|Wahlblende|geheim|Wahlausschuss/i},
- {n:"Schatzmeister/in",a:"Kasse stimmt",d:"Eigener Weg mit Schwerpunkt Finanzen und Mitglieder: Kasse, Entlastung, Beiträge, Stimmrecht, Delegiertenschlüssel.",k:/Kass|Finanz|Rechenschaft|Entlast|Beitrag|Mitgliederzahl|Mitglieder|Delegierte|Stichtag|Schatzmeister|Stimmrecht|Karenz/i},
- {n:"Digitalbeauftragte/r",a:"Guter Draht",d:"Eigener Weg mit Schwerpunkt Kommunikation: E-Mail-Ladung, Presse, Social Media, Technik, Öffentlichkeit.",k:/Digital|E-Mail|Textform|Social Media|Presse|Beamer|Internet|Instagram|Mitgliedercockpit|CSU-KI|Online|Video|Live|Redakteur|Gäste|bewerb/i},
- {n:"Ortsgeschäftsführer/in",a:"Gut organisiert",d:"Eigener Weg mit Schwerpunkt Organisation: Termin, Raum, Fristen, Einladung, Unterlagen, Geschäftsstelle.",k:/Termin|Raum|Saal|Geschäftsstelle|Einladung|Stimmzettel|Vorbereit|Wahlkorridor|Frist|Versand|Tische|Unterlagen|Wirt/i}
+ {n:"Wahlleiter/in",a:"Ruhe im Saal!",d:"Karten mit Schwerpunkt Versammlungsleitung: Ladung, Eröffnung, Beschlussfähigkeit, Ordnung im Saal.",k:/Wahlleit|Versammlungsleit|eröffn|Beschlussfähig|Ladung|Tagesordnung|Einwendung|Ausweis|Gäste|Presse|Wahlausschuss/i},
+ {n:"Schriftführer/in",a:"Alles im Protokoll",d:"Karten mit Schwerpunkt Protokoll: Anwesenheitsliste, Niederschrift, Aufbewahrung, Anfechtung.",k:/Niederschrift|Protokoll|Anwesenheitsliste|aufbewahr|Anfecht|unterschr|Schriftführ|Akten|Meldung/i},
+ {n:"Vorsitz Wahlausschuss",a:"Nachgezählt",d:"Karten mit Schwerpunkt Wahlgänge: Stimmzettel, Mehrheiten, ungültige Stimmen, Stichwahl und Los.",k:/Stimmzettel|Mehrheit|Stichwahl|\bLos|ungültig|Wahlgang|Sammelabstimmung|Einzelabstimmung|Blockwahl|Nein-Stimm|ausz[äa]hl|Wahlblende|geheim|Wahlausschuss/i},
+ {n:"Schatzmeister/in",a:"Kasse stimmt",d:"Karten mit Schwerpunkt Finanzen und Mitglieder: Kasse, Entlastung, Beiträge, Stimmrecht, Delegiertenschlüssel.",k:/Kass|Finanz|Rechenschaft|Entlast|Beitrag|Mitgliederzahl|Mitglieder|Delegierte|Stichtag|Schatzmeister|Stimmrecht|Karenz/i},
+ {n:"Digitalbeauftragte/r",a:"Guter Draht",d:"Karten mit Schwerpunkt Kommunikation: E-Mail-Ladung, Presse, Social Media, Technik, Öffentlichkeit.",k:/Digital|E-Mail|Textform|Social Media|Presse|Beamer|Internet|Instagram|Mitgliedercockpit|CSU-KI|Online|Video|Live|Redakteur|Gäste|bewerb/i},
+ {n:"Ortsgeschäftsführer/in",a:"Gut organisiert",d:"Karten mit Schwerpunkt Organisation: Termin, Raum, Fristen, Einladung, Unterlagen, Geschäftsstelle.",k:/Termin|Raum|Saal|Geschäftsstelle|Einladung|Stimmzettel|Vorbereit|Wahlkorridor|Frist|Versand|Tische|Unterlagen|Wirt/i}
 ];
 
 // Karten: [Phase, Typ, Frage, Optionen, Lösung, Erklärung, Quelle]
@@ -680,7 +680,7 @@ const EV2=[
 EV.push(...EV2);
 
 // ===================== Einspieler (3D-Szenen in der Spielwelt) =====================
-function filmDaten(id){
+function filmDaten(id,ort){
   const k=!!(S&&S.sieger),W=k?"kathi":"sepp",V=k?"sepp":"kathi",wN=k?"Kathi Brunner":"Sepp Gruber";
   const T="gestic_talk_neutral_01",X="gestic_talk_excited_01",SA=g=>g==="f"?"gestic_talk_self-assured_01":"gestic_talk_relaxed_01";
   const F={
@@ -691,40 +691,107 @@ function filmDaten(id){
      {w:"maria",txt:"Dann gibt es eine echte Wahl. Umso wichtiger: Alles muss genau nach Satzung laufen.",a:SA("f")},
      {w:"maria",txt:"Ihr übernehmt die Wahlleitung. Sorgt dafür, dass niemand die Wahl anfechten kann.",a:T,kam:"zwei"},
      {w:"lukas",txt:"Ich helf mit! Wo fangen wir an?",a:"wave_01",alle:"gestic_laugh_low",kam:"weit"}]},
-   tor0:{ort:8,cast:["hans","vroni","sepp"],zeilen:[
+   tor0:{ort:4,cast:["hans","vroni","sepp"],zeilen:[
      {w:"vroni",txt:"Sechsundvierzig Einladungen – jede mit der kompletten Tagesordnung.",a:T,kam:"weit"},
      {w:"hans",txt:"Heute geht alles zur Post. Der Poststempel zählt – zehn Tage Frist, das passt.",a:"gestic_talk_relaxed_01"},
      {w:"sepp",txt:"Gut. Dann kann hinterher keiner sagen, er hätt’ von nix gewusst.",a:"gestic_talk_relaxed_01",alle:"gestic_listen_accept_01"}]},
-   tor1:{ort:14,cast:["kathi","maria","sepp"],zeilen:[
+   tor1:{ort:7,cast:["kathi","maria","sepp"],zeilen:[
      {w:"maria",txt:"Ich stelle fest: Es wurde form- und fristgerecht geladen.",a:SA("f"),kam:"weit"},
      {w:"maria",txt:"Die Versammlung ist beschlussfähig. Hiermit eröffne ich die Ortshauptversammlung.",a:T},
      {w:"kathi",txt:"Jetzt geht’s los!",a:"claphands_01",alle:"claphands_01",kam:"weit",d:3.2}]},
-   tor2:{ort:17,cast:["maria","gerda","lukas"],zeilen:[
+   tor2:{ort:9,cast:["maria","gerda","lukas"],zeilen:[
      {w:"maria",txt:"Der Wahlausschuss ist in offener Abstimmung berufen. Gerda, ab jetzt leitest du.",a:T,kam:"weit"},
      {w:"gerda",txt:"Danke. Ich bitte um Ruhe – und darum, beim Ausfüllen die Wahlblenden zu benutzen.",a:SA("f")},
      {w:"lukas",txt:"Ich zähle mit. Versprochen: ganz genau.",a:"gestic_talk_excited_01"}]},
-   tor3:{ort:30,cast:[V,"gerda",W],zeilen:[
+   tor3:{ort:16,cast:[V,"gerda",W],zeilen:[
      {w:"gerda",txt:"Das Ergebnis der Wahl zum Ortsvorsitz liegt vor.",a:T,kam:"weit",alle:"idle_nervous_01"},
      {w:"gerda",txt:`Gewählt ist ${wN}. Nehmen Sie die Wahl an?`,a:SA("f"),hoer:{[W]:"idle_nervous_01",[V]:"gestic_listen_sad_01"}},
      {w:W,txt:"Ja, ich nehme die Wahl an. Danke für euer Vertrauen!",a:X,hoer:{gerda:"claphands_01",[V]:"claphands_01"}},
      {w:V,txt:k?"Herzlichen Glückwunsch, Kathi. Ich bin dabei – als dein Stellvertreter, wenn ihr mich wollt.":"Herzlichen Glückwunsch, Sepp. Ich bin dabei – als deine Stellvertreterin, wenn ihr mich wollt.",a:"gestic_talk_relaxed_01".replace("relaxed",k?"relaxed":"neutral"),kam:"zwei"}]},
-   tor4:{ort:38,cast:["hans","vroni","gerda"],zeilen:[
+   tor4:{ort:20,cast:["hans","vroni","gerda"],zeilen:[
      {w:"vroni",txt:"Die Niederschrift ist fertig. Bitte hier unterschreiben.",a:T,kam:"weit"},
      {w:"gerda",txt:"Unterschrieben. Morgen geht die Abschrift an die Geschäftsstelle.",a:SA("f")},
      {w:"hans",txt:"Und die Stimmzettel heben wir auf, bis die Anfechtungsfrist vorbei ist.",a:"gestic_talk_relaxed_01",alle:"gestic_listen_accept_01"}]},
-   sieg:{ort:39,laecheln:1,cast:["lukas",W,"maria",V,"toni"],zeilen:[
+   sieg:{ort:21,laecheln:1,cast:["lukas",W,"maria",V,"toni"],zeilen:[
      {w:"toni",txt:"Auf die neue Vorstandschaft – eine Runde Spezi für alle!",a:X,kam:"weit",alle:"claphands_01"},
      {w:W,txt:"Danke euch allen. Und danke an die Wahlleitung – sauberer geht’s nicht.",a:SA(W==="kathi"?"f":"m")},
      {w:"maria",txt:"Genau so hab ich mir das gewünscht.",a:"gestic_laugh_low"},
      {w:"lukas",txt:"Foto am Löwen-Denkmal! Alle zusammen!",a:"cheer_01",alle:"cheer_01",kam:"weit",d:4}]},
-   niederlage:{ort:39,cast:["sepp","maria","kathi"],zeilen:[
+   niederlage:{ort:21,cast:["sepp","maria","kathi"],zeilen:[
      {w:"maria",txt:"Der Kreisvorstand hat der Anfechtung stattgegeben. Die Wahlen sind aufgehoben.",a:"gestic_talk_sad_01".replace("talk_sad","listen_sad"),alle:"gestic_listen_sad_01",kam:"weit"},
      {w:"sepp",txt:"Dann machen wir das Ganze eben noch einmal.",a:"gestic_talk_relaxed_01",alle:"gestic_listen_sad_01"},
      {w:"kathi",txt:"Und diesmal ohne Fehler. Wir haben daraus gelernt.",a:"gestic_talk_self-assured_01",alle:"gestic_listen_accept_01"}]}
   };
-  return F[id];
+  const R="gestic_talk_relaxed_01",L="gestic_listen_accept_01",SAD="gestic_listen_sad_01",N="idle_nervous_01";
+  Object.assign(F,{
+   kapV:{cast:["hans","sepp","kathi"],zeilen:[
+     {w:"sepp",txt:"Toni hat im „Goldenen Löwen“ nur noch den 26. Februar frei. Nehmen wir den?",a:R,kam:"weit"},
+     {w:"hans",txt:"Der liegt im Wahlkorridor. Dann muss die Einladung rechtzeitig zur Post – zehn Tage Frist.",a:R},
+     {w:"kathi",txt:"Ich sag der Geschäftsstelle Bescheid und frag nach den Mitgliederzahlen.",a:SA("f")}]},
+   kapE:{cast:["lukas","vroni","toni"],zeilen:[
+     {w:"vroni",txt:"Bitte zuerst eintragen und unterschreiben – dann gibt’s die Stimmzettel.",a:T,kam:"weit"},
+     {w:"lukas",txt:"Ich bin erst seit drei Wochen dabei. Darf ich heute schon mitwählen?",a:X,hoer:{vroni:N}},
+     {w:"vroni",txt:"Das schauen wir gleich in der Liste nach.",a:R.replace("relaxed","neutral")},
+     {w:"toni",txt:"Erste Runde kommt gleich. Spezi oder Bier?",a:X,alle:"gestic_laugh_low",kam:"weit"}]},
+   kapW:{cast:["sepp","maria","gerda"],zeilen:[
+     {w:"maria",txt:"Wir brauchen einen Wahlausschuss. Ich schlage Dr. Gerda Lindner vor.",a:T,kam:"weit"},
+     {w:"gerda",txt:"Gern. Aber nur mit Helfern, denen beide Seiten vertrauen.",a:SA("f")},
+     {w:"sepp",txt:"Einverstanden. So kann hinterher keiner meckern.",a:R,alle:L}]},
+   kapB:{cast:["lukas","maria","hans"],zeilen:[
+     {w:"maria",txt:"Acht Jahre, viele Feste, viele Anträge – das ist mein letzter Arbeitsbericht.",a:T,kam:"weit"},
+     {w:"hans",txt:"Und hier die Kasse. Die Kassenprüfer haben alles durchgesehen.",a:R},
+     {w:"lukas",txt:"Eine Frage hätte ich: Warum war die Bühne fürs Sommerfest so teuer?",a:X,hoer:{hans:N,maria:L}}]},
+   kapN:{cast:["sepp","gerda","kathi"],zeilen:[
+     {w:"gerda",txt:"Wir kommen zu den Neuwahlen. Bitte benutzen Sie die Wahlblenden.",a:SA("f"),kam:"weit",alle:N},
+     {w:"sepp",txt:"Jetzt wird’s ernst.",a:R,hoer:{kathi:N}},
+     {w:"kathi",txt:"Möge die Bessere – oder der Bessere – gewinnen.",a:"gestic_laugh_low",hoer:{sepp:"gestic_laugh_low"}}]},
+   kapA:{cast:["hans","vroni","gerda"],zeilen:[
+     {w:"vroni",txt:"Jetzt noch die Niederschrift. Jede Zahl muss stimmen.",a:T,kam:"weit"},
+     {w:"hans",txt:"Die Stimmzettel kommen in den Karton. Weggeworfen wird nichts.",a:R},
+     {w:"gerda",txt:"Gute Arbeit. Morgen geht alles an die Geschäftsstelle.",a:SA("f"),alle:L}]},
+   "ev:Sepps Stammtisch":{cast:["sepp","lukas"],zeilen:[
+     {w:"sepp",txt:"Meine Stammtischbrüder haben da schon mal was vorbereitet …",a:R,kam:"weit"},
+     {w:"lukas",txt:"Vorausgefüllte Stimmzettel? Sepp, das geht so nicht!",a:X}]},
+   "ev:Kathis Live-Stream":{cast:["kathi","gerda"],zeilen:[
+     {w:"kathi",txt:"Ich streame alles live – auch die Stimmabgabe. Für die Transparenz!",a:X,kam:"weit"},
+     {w:"gerda",txt:"Moment, Kathi. Darüber müssen wir kurz reden.",a:SA("f")}]},
+   "ev:Toni will mitzählen":{cast:["toni","gerda"],zeilen:[
+     {w:"toni",txt:"Ich kann super rechnen. Soll ich beim Zählen helfen?",a:X,kam:"weit"},
+     {w:"gerda",txt:"Nett von dir, Toni. Lass mich kurz überlegen.",a:T}]},
+   "ev:Marias Zwischenruf":{cast:["maria","gerda"],zeilen:[
+     {w:"maria",txt:"Ich bin noch Vorsitzende – ich übernehme jetzt wieder die Leitung!",a:X,kam:"weit",hoer:{gerda:N}},
+     {w:"gerda",txt:"Maria, bitte. Das klären wir gleich.",a:SA("f")}]},
+   "ev:Lukas und die Kandidatur":{cast:["hans","lukas"],zeilen:[
+     {w:"hans",txt:"Der Lukas als Beisitzer? Der darf ja noch nicht mal wählen!",a:R,kam:"weit"},
+     {w:"lukas",txt:"Wählen vielleicht nicht – aber kandidieren?",a:X}]},
+   "ev:Hans’ Rechenfehler":{cast:["hans","vroni"],zeilen:[
+     {w:"hans",txt:"Oh nein – da fehlt eine ganze Spalte.",a:SAD,kam:"weit"},
+     {w:"vroni",txt:"Gut, dass die Kassenprüfer das gefunden haben.",a:T}]},
+   "ev:Gerdas Ruhe":{cast:["gerda"],zeilen:[{w:"gerda",txt:"Meine Damen und Herren.",a:SA("f"),kam:"nah",d:3}]},
+   "ev:Versöhnung am Tresen":{laecheln:1,cast:["sepp","toni","kathi"],zeilen:[
+     {w:"toni",txt:"Zwei Spezi – für die Kandidaten.",a:X,kam:"weit"},
+     {w:"sepp",txt:"Auf einen fairen Abend, Kathi.",a:R},
+     {w:"kathi",txt:"Auf einen fairen Abend, Sepp.",a:"gestic_laugh_low"}]},
+   "ev:Lukas bringt Verstärkung":{laecheln:1,cast:["lukas"],zeilen:[{w:"lukas",txt:"Schaut mal, ich hab Verstärkung aus der JU mitgebracht!",a:"wave_01",kam:"weit"}]},
+   "ev:Maria hat vorgesorgt":{cast:["maria"],zeilen:[{w:"maria",txt:"Ich hab im Dezember schon mal eine Checkliste gemacht.",a:T,kam:"nah"}]},
+   "ev:Freibier-Angebot":{cast:["toni","sepp"],zeilen:[
+     {w:"toni",txt:"Psst … wer den Sepp wählt, kriegt eine Maß aufs Haus.",a:R,kam:"weit",hoer:{sepp:N}},
+     {w:"sepp",txt:"Toni! Das will ich so aber nicht.",a:X}]},
+   "ev:Hand hoch!":{cast:["sepp","gerda"],zeilen:[
+     {w:"sepp",txt:"Lasst uns die Beisitzer per Handzeichen wählen – der Schweinsbraten wird kalt!",a:X,kam:"weit"},
+     {w:"gerda",txt:"Das schauen wir uns genau an.",a:SA("f")}]},
+   "ev:Applaus, Applaus":{cast:["lukas","gerda"],zeilen:[
+     {w:"lukas",txt:"Wählen wir ihn doch einfach per Akklamation!",a:"claphands_01",kam:"weit"},
+     {w:"gerda",txt:"Einen Moment bitte. So einfach ist das nicht.",a:SA("f")}]},
+   "ev:Die Lokalzeitung ist da":{laecheln:1,cast:["kathi","maria"],zeilen:[
+     {w:"kathi",txt:"Der Redakteur von der Lokalzeitung ist gekommen!",a:X,kam:"weit"},
+     {w:"maria",txt:"Siehst du – Pressearbeit lohnt sich.",a:T}]},
+   "ev:Selfie mit Folgen":{laecheln:1,cast:["lukas","kathi","sepp"],zeilen:[
+     {w:"lukas",txt:"Alle zusammen – Selfie!",a:"cheer_01",alle:"cheer_01",kam:"weit",d:3.5}]}
+  });
+  const D=F[id];if(!D)return null;if(D.ort==null)D.ort=ort??0;return D;
 }
-function film(id,next){const D=filmDaten(id);if(!D||!window.B3D||!B3D.film)return next();B3D.film(D,next)}
+function film(id,next,ort){const D=filmDaten(id,ort);if(!D||!window.B3D||!B3D.film)return next();B3D.film(D,next)}
 
 // Löwenkopf-Generator: style "nat" (naturalistisch), "line" (Kupferstich), "flat" (modern flach); mood "happy" | "sad" | "wow"
 let LID=0;
@@ -928,7 +995,8 @@ function land(p){
   if(k==="Z"){p.done=true;log(`${p.n} hat das Ziel erreicht.`);pop(`${p.n} ist im Ziel – brüllend gut!`,"wow");burst(80);SFX.gate();toast(`${p.n} ist im Ziel!`);return finishTurn()}
   if(k==="g"){const gi=GATES.findIndex(g=>g.at===p.pos);return gateCard(gi)}
   if(k==="j"){const n=1;S.jok+=n;log(`${p.n}: Die Geschäftsstelle ist erreichbar – ${n} Joker mehr.`);SFX.bonus();say("joker","wow");return info("Geschäftsstelle erreichbar",`Ihr habt die Durchwahl eurer Bezirks- bzw. BWK-Geschäftsstelle parat. Das Team erhält einen Joker. Ein Joker streicht bei einer Frage zwei falsche Antworten.`,"Joker",finishTurn,"wow")}
-  if(k==="e"){const ev=EV[draw("EV",EV.length)];
+  if(k==="e"){const gefilmt=!!p._evFilm,ev=p._evFilm||EV[draw("EV",EV.length)];delete p._evFilm;
+    if(!gefilmt&&filmDaten("ev:"+ev.ti)){p._evFilm=ev;return film("ev:"+ev.ti,()=>land(p),p.pos)}
     if(ev.b){let pts=ev.pts||0,note="";
       S.pts+=pts;S.jok+=ev.jok||0;log(`Ereignis: ${ev.ti}`);
       const good=pts>0||ev.jok;if(good){SFX.bonus();burst(40)}else if(pts<0){SFX.bad();shake($("stage"))}
@@ -943,7 +1011,7 @@ function land(p){
   const sz=SZENE[ph]?SZENE[ph][pick("SZ"+ph,[...SZENE[ph].keys()])]:"";
   card({sz,t:c[1],q:c[2],o:c[3],a:c[4],e:c[5],s:c[6],chip:(k==="t"?"Aufgabe · ":"Quiz · ")+PH[ph][0]+" · "+ROLES[p.r].n,pts:k==="t"?3:2,ph});
 }
-function kapitel(ph,next){const K=STORY.kap[ph];SFX.gate&&SFX.gate();
+function kapitel(ph,next,ohneFilm){if(!ohneFilm)return film("kap"+ph,()=>kapitel(ph,next,true),LAY.findIndex((_,i)=>phaseOf(i)===ph));const K=STORY.kap[ph];SFX.gate&&SFX.gate();
   open(`<span class="chip">Neues Kapitel · ${PH[ph][0]}</span><h3>${K.ti}</h3><div class="fb story" style="margin:0 0 4px">${leo("wow")}<p>${K.txt}</p></div><div class="acts"><button class="btn" id="go">Los geht’s</button></div>`,`var(${PH[ph][1]})`);
   log(K.ti);$("go").onclick=()=>{ac();close();next()}}
 function prolog(next){const P=STORY.prolog;
@@ -1024,14 +1092,14 @@ function end(win){
 function setup(){
   busy=false;
   open(`<div class="fb" style="margin:0 0 10px">${leo("happy")}<div><span class="chip" style="margin:0 0 6px">Neues Spiel</span><h3 style="margin:0">Wer leitet mit?</h3></div></div>
-  <p class="q">Ihr spielt als Team: Jede Figur muss vom Start bis zur Niederschrift kommen. Falsche Antworten kosten gemeinsame Satzungstreue. Jede Rolle hat ihren eigenen Weg mit eigenen Aufgaben; an den Meilensteinen treffen sich alle Wege.</p>
+  <p class="q">Ihr spielt als Team: Jede Figur muss vom Start bis zur Niederschrift kommen. Falsche Antworten kosten gemeinsame Satzungstreue. Alle gehen denselben Weg; jede Rolle bekommt dabei Karten zu ihren eigenen Aufgaben.</p>
   <form class="setup" id="sf"><label for="np">Anzahl Spielerinnen und Spieler</label><select id="np">${[1,2,3,4,5,6].map(n=>`<option ${n===3?"selected":""}>${n}</option>`).join("")}</select>
   <label>Namen, Rollen und Spielfiguren</label><div class="names" id="nm"></div>
   <label for="lv">Schwierigkeit</label><select id="lv"><option value="8">Einsteiger – 8 Herzen, 3 Joker</option><option value="6" selected>Ortsvorsitz – 6 Herzen, 2 Joker</option><option value="4">Geschäftsstelle – 4 Herzen, 1 Joker</option></select>
   <details><summary>Die Rollen</summary><ul class="roles">${ROLES.map(r=>`<li><b>${r.n}</b> („${r.a}“): ${r.d}</li>`).join("")}</ul></details>
   <details><summary>Spielregeln</summary><ul>
   <li>Jede Person wählt einen Löwen als Spielfigur: Blau, Rot, Grün, Lila, Gold oder Weiß.</li>
-  <li>Ihr erlebt die Ortshauptversammlung des (erfundenen) Ortsverbands Löwenbach: Maria Seidl hört als Vorsitzende auf, Sepp Gruber und Kathi Brunner wollen ihr nachfolgen. Ihr seid die Wahlleitung. Jede Rolle hat ihren eigenen Weg mit 22 Steinen vom Gruberhof bis zum Löwen-Denkmal; die Wege treffen sich an den Meilensteinen. Jede Phase beginnt mit einem neuen Kapitel.</li>
+  <li>Ihr erlebt die Ortshauptversammlung des (erfundenen) Ortsverbands Löwenbach: Maria Seidl hört als Vorsitzende auf, Sepp Gruber und Kathi Brunner wollen ihr nachfolgen. Ihr seid die Wahlleitung. Alle gehen denselben Weg mit 22 Steinen vom Gruberhof bis zum Löwen-Denkmal. Jede Phase beginnt mit einem neuen Kapitel und einem kurzen Film.</li>
   <li>Es wird nicht gewürfelt: Reihum geht jede Person genau einen Stein weiter, und jeder Stein wird gespielt. Der Stein bestimmt die Karte: <b>?</b> Quiz, <b>§</b> Aufgabe (Mehrfachauswahl oder Reihenfolge), <b>!</b> Ereignis, <b>☎</b> Joker.</li>
   <li>Die Fragen passen zur eigenen Rolle und zur Phase des Steins – von der Vorbereitung über Eröffnung, Wahlausschuss und Berichte bis zu Neuwahlen und Abschluss.</li>
   <li><b>✓ Meilensteine</b> liegen auf allen Wegen. Wer ankommt, löst die Meilenstein-Aufgabe; bei einem Fehler bleibt die Figur stehen und versucht es im nächsten Zug erneut. Ist der Meilenstein schon geschafft, spielt man trotzdem eine Meilenstein-Karte, darf aber auch bei einem Fehler weiter.</li>
