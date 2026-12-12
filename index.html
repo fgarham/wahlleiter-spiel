@@ -1137,7 +1137,7 @@ if(S){render()}else{setup()}
   let bereit=false, zuletzt=null, modus=null;
   const daten=()=>{const O=window.OHVDATA;return O?{LAY:O.LAY,GATES:O.GATES.map(g=>({at:g.at})),phasen:O.LAY.map((_,i)=>O.phaseOf(i))}:null};
   const senden=m=>{try{if(bereit&&m)fr.contentWindow.postMessage(m,"*")}catch(_){}};
-  addEventListener("message",e=>{if(e.source!==fr.contentWindow||!e.data)return;if(e.data.t==="weltBereit"&&!bereit){bereit=true;senden({t:"daten",D:daten()});senden({t:"filmVorladen",cast:["maria","sepp","kathi","lukas"]});if(modus)senden(modus);senden(zuletzt)}});
+  addEventListener("message",e=>{if(e.source!==fr.contentWindow||!e.data)return;if(e.data.t==="weltBereit"&&!bereit){bereit=true;senden({t:"daten",D:daten()});if(modus)senden(modus);senden(zuletzt)}});
   window.B3D={
     sync(S){if(!S)return;zuletzt={t:"sync",pl:S.pl.map((p,i)=>({pos:p.pos,f:p.f??i,c:p.c,r:p.r})),cur:S.cur,open:(S.open||[]).slice()};senden(zuletzt)},
     mode(m){modus={t:"modus",m};senden(modus)},

@@ -2356,7 +2356,8 @@ function makeSculptMesh(data, sc) {
 }
 
 /* ======================= Grafikqualität ======================= */
-const quality = { mode: "auto", pr: Math.min(window.devicePixelRatio || 1, 2), frames: 0, acc: 0, fps: 60, lastAdjust: 0, shadow: 0 };
+const HANDY = matchMedia("(pointer: coarse)").matches, PRMAX = HANDY ? 1.5 : 2, PRMIN = HANDY ? 1 : 1.5;
+const quality = { mode: "auto", pr: Math.min(window.devicePixelRatio || 1, PRMAX), frames: 0, acc: 0, fps: 60, lastAdjust: 0, shadow: 0 };
 const sculptRes = () => quality.mode === "low" ? 70 : quality.mode === "high" ? 130 : 100;
 
 /* ======================= Echte Tiere =======================
@@ -4357,10 +4358,10 @@ function updateEnv(dt, now) {
   }
 }
 function applyQuality() {
-  const max = Math.min(window.devicePixelRatio || 1, 2);
+  const max = Math.min(window.devicePixelRatio || 1, PRMAX);
   if (quality.mode === "low") quality.pr = Math.min(1, max) * 0.75;
   if (quality.mode === "high") quality.pr = max;
-  quality.pr = clamp(quality.pr, Math.min(max, 1.5), max);
+  quality.pr = clamp(quality.pr, Math.min(max, PRMIN), max);
   renderer.setPixelRatio(quality.pr);
   resize();
   const size = quality.mode === "low" ? 1024 : 2048;
@@ -4371,8 +4372,8 @@ function measure(dt, now) {
   if (quality.acc >= 1) {
     quality.fps = quality.frames / quality.acc; quality.frames = 0; quality.acc = 0;
     if (quality.mode === "auto" && now - quality.lastAdjust > 2.5) {
-      const max = Math.min(window.devicePixelRatio || 1, 2);
-      if (quality.fps < 24 && quality.pr > Math.min(max, 1.5) + 0.01) { quality.pr -= 0.15; quality.lastAdjust = now; applyQuality(); }
+      const max = Math.min(window.devicePixelRatio || 1, PRMAX);
+      if (quality.fps < 24 && quality.pr > Math.min(max, PRMIN) + 0.01) { quality.pr -= 0.15; quality.lastAdjust = now; applyQuality(); }
       else if (quality.fps > 57 && quality.pr < max - 0.01) { quality.pr = Math.min(max, quality.pr + 0.1); quality.lastAdjust = now; applyQuality(); }
     }
     fpsNote();
@@ -14998,7 +14999,11 @@ const SPIEL = (() => {
     const PFAD = "film/", GESCHL = { maria: "f", kathi: "f", vroni: "f", gerda: "f", sepp: "m", hans: "m", lukas: "m", toni: "m" };
     const NAME = { maria: "Maria", kathi: "Kathi", vroni: "Vroni", gerda: "Gerda", sepp: "Sepp", hans: "Hans", lukas: "Lukas", toni: "Toni" };
     const cache = {}, animC = {};
-    const ld = u => new Promise((ok, no) => new T.GLTFLoader().load(PFAD + u, ok, undefined, no));
+    // Figuren liegen als {glb: base64} in .json (Bilder als eigene Dateien) – ohne data:-Adressen, die manche Umgebungen sperren
+    const ld = u => new Promise((ok, no) => {
+      const x = new XMLHttpRequest(); x.open("GET", PFAD + u); x.responseType = "text";
+      x.onload = () => { try { if (x.status >= 400) throw new Error("HTTP " + x.status); const b = atob(JSON.parse(x.responseText).glb), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); new T.GLTFLoader().parse(a.buffer, PFAD, ok, no); } catch (e) { no(e); } };
+      x.onerror = () => no(new Error("Netz")); x.send(); });
     const animSet = g => animC[g] || (animC[g] = ld("anim_" + g + ".json").then(G => { const m = {}; for (const c of G.animations) { c.tracks = c.tracks.filter(t => t.name.indexOf("Bip01") === 0); m[c.name] = c; } return m; }));
     function person(k) {
       return cache[k] || (cache[k] = Promise.all([ld(k + ".json"), animSet(GESCHL[k])]).then(([G, A]) => {
@@ -15104,7 +15109,8 @@ const SPIEL = (() => {
     }
     function ende() { stopp(); try { parent.postMessage({ t: "filmEnde" }, "*"); } catch (_) {} }
     function stopp(still) {
-      for (const p of F.P) { scene.remove(p.g); if (p.akt) p.akt.stop(); p.akt = null; morph(p, "AA_VI_10_aa", 0); }
+      for (const p of F.P) { try { scene.remove(p.g); p.mixer.stopAllAction(); p.akt = null;
+        p.g.traverse(o => { if (o.isMesh) { o.geometry.dispose(); for (const st of [].concat(o.material)) { for (const k of ["map", "normalMap", "alphaMap"]) if (st[k]) st[k].dispose(); st.dispose(); } } }); } catch (e) { console.warn(e); } delete cache[p.k]; }
       F.P = []; F.aktiv = false; F.laedt = false; untertitel("", ""); for (const fg of S.figuren) fg.g.visible = true; if (!still) { S.dreh = true; cam.frei = undefined; }
     }
     return { start, stopp, takt, vorladen: L => L.forEach(person), sprung: () => { F.tz = F.dauer; }, get aktiv() { return F.aktiv; } };

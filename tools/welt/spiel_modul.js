@@ -178,7 +178,11 @@ const SPIEL = (() => {
     const PFAD = "film/", GESCHL = { maria: "f", kathi: "f", vroni: "f", gerda: "f", sepp: "m", hans: "m", lukas: "m", toni: "m" };
     const NAME = { maria: "Maria", kathi: "Kathi", vroni: "Vroni", gerda: "Gerda", sepp: "Sepp", hans: "Hans", lukas: "Lukas", toni: "Toni" };
     const cache = {}, animC = {};
-    const ld = u => new Promise((ok, no) => new T.GLTFLoader().load(PFAD + u, ok, undefined, no));
+    // Figuren liegen als {glb: base64} in .json (Bilder als eigene Dateien) – ohne data:-Adressen, die manche Umgebungen sperren
+    const ld = u => new Promise((ok, no) => {
+      const x = new XMLHttpRequest(); x.open("GET", PFAD + u); x.responseType = "text";
+      x.onload = () => { try { if (x.status >= 400) throw new Error("HTTP " + x.status); const b = atob(JSON.parse(x.responseText).glb), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); new T.GLTFLoader().parse(a.buffer, PFAD, ok, no); } catch (e) { no(e); } };
+      x.onerror = () => no(new Error("Netz")); x.send(); });
     const animSet = g => animC[g] || (animC[g] = ld("anim_" + g + ".json").then(G => { const m = {}; for (const c of G.animations) { c.tracks = c.tracks.filter(t => t.name.indexOf("Bip01") === 0); m[c.name] = c; } return m; }));
     function person(k) {
       return cache[k] || (cache[k] = Promise.all([ld(k + ".json"), animSet(GESCHL[k])]).then(([G, A]) => {
@@ -284,7 +288,8 @@ const SPIEL = (() => {
     }
     function ende() { stopp(); try { parent.postMessage({ t: "filmEnde" }, "*"); } catch (_) {} }
     function stopp(still) {
-      for (const p of F.P) { scene.remove(p.g); if (p.akt) p.akt.stop(); p.akt = null; morph(p, "AA_VI_10_aa", 0); }
+      for (const p of F.P) { try { scene.remove(p.g); p.mixer.stopAllAction(); p.akt = null;
+        p.g.traverse(o => { if (o.isMesh) { o.geometry.dispose(); for (const st of [].concat(o.material)) { for (const k of ["map", "normalMap", "alphaMap"]) if (st[k]) st[k].dispose(); st.dispose(); } } }); } catch (e) { console.warn(e); } delete cache[p.k]; }
       F.P = []; F.aktiv = false; F.laedt = false; untertitel("", ""); for (const fg of S.figuren) fg.g.visible = true; if (!still) { S.dreh = true; cam.frei = undefined; }
     }
     return { start, stopp, takt, vorladen: L => L.forEach(person), sprung: () => { F.tz = F.dauer; }, get aktiv() { return F.aktiv; } };
