@@ -23,6 +23,7 @@ const SPIEL = (() => {
       const WEGE = new Set(["pfad", "weg", "waldweg", "feldweg", "schotterweg", "pflasterweg", "gehweg", "strasse", "dorfstrasse"]);
       world.terrain = world.terrain.filter(t => !WEGE.has(t.type));
       world.creations = (world.creations || []).filter(c => { const P = (c.spec || c).parts; return !(Array.isArray(P) && P.length && P.every(p => p && p.shape === "grass")); });
+      world.creations = world.creations.filter(c => !(c.spec || c).fahrzeug); // keine Boote
       for (const c of world.creations) { const sp = c.spec || c; if (sp.animation === "sway") sp.animation = "none"; }
       return true;
     } catch (e) { console.error("Welt fehlt", e); return false; }
