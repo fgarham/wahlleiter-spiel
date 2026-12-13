@@ -20,6 +20,7 @@ rep("</head>","<style>body.spiel #scene{pointer-events:none;touch-action:none}</
 rep("SPIEL.ruhig(); const loaded","if (!SPIEL.S.bauen) document.body.classList.add('spiel'); SPIEL.ruhig(); const loaded")
 rep('Sound.init = function () {\n  if (this.ctx || !this.on) return;','Sound.init = function () {\n  if (this.ctx || !this.on || !SPIEL.S.bauen) return; // im Spiel keine Umgebungsgeräusche')
 rep_all('const max = Math.min(window.devicePixelRatio || 1, 2);','const max = Math.min(window.devicePixelRatio || 1, PRMAX);')
+rep('if (life > 0.2) updateCreature(w, u, dt, t);','if (life > 0.2 && (SPIEL.S.bauen || t - u.born < 2.5)) updateCreature(w, u, dt, t); // im Spiel stehen die Tiere still')
 # Schärfe: im Spiel nie unter die volle Auflösung (max. 2) fallen, Absenken erst bei sehr wenig Bildern
 rep('const quality = { mode: "auto", pr: Math.min(window.devicePixelRatio || 1, 1.5),','const HANDY = matchMedia("(pointer: coarse)").matches, PRMAX = HANDY ? 1.5 : 2, PRMIN = HANDY ? 1 : 1.5;\nconst quality = { mode: "auto", pr: Math.min(window.devicePixelRatio || 1, PRMAX),')
 rep('if (quality.fps < 42 && quality.pr > 0.55) {','if (quality.fps < 24 && quality.pr > Math.min(max, PRMIN) + 0.01) {')

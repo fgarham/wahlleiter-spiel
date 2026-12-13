@@ -5181,7 +5181,7 @@ function updateThings(t, dt) {
     const s = inst.s * Math.max(0.001, u.wachsDauer ? life * life * (3 - 2 * life) : easeOut(life)); // Gepflanztes wächst gleichmäßig aus dem Boden
     if (spec.behavior) {
       inner.scale.setScalar(s); inner.rotation.set(0, 0, 0);
-      if (life > 0.2) updateCreature(w, u, dt, t);
+      if (life > 0.2 && (SPIEL.S.bauen || t - u.born < 2.5)) updateCreature(w, u, dt, t); // im Spiel stehen die Tiere still
       else { w.position.y = spec.behavior.move === "swim" ? baseY(spec, inst, w.position.x, w.position.z) : standOrFall(w, u, dt, 0.3); w.rotation.y = u.heading - Math.PI / 2; }
       // Kontaktschatten; das Hauptlicht wirft Schatten nur im Umkreis von 40 m
       if (u.tier && u.tier.posed && u.camD < 220 && nBodies < MAX_BODIES && !(spec.behavior.move === "swim") && !u.airborne && !VogelFlug.inDerLuft(u)) {
@@ -14839,10 +14839,48 @@ const SPIEL = (() => {
       const x = new XMLHttpRequest(); x.open("GET", "welt.json", false); x.send();
       const w = JSON.parse(x.responseText); world = Object.assign(world, w); world.terrain = w.terrain || []; world.echtzeit = { an: false }; world.menschen = { an: false, gemieden: [], p: {} };
       if (w.spiel) { S.route = w.spiel.route; S.felder = w.spiel.felder; S.spuren = w.spiel.spuren || [{ route: w.spiel.route, felder: w.spiel.felder }]; }
+      // Schlichtes Spielbrett: schwarzer Boden statt Wiese, keine Wege (eine weiße Linie zeigt den Weg), kein Gras, nichts bewegt sich
+      world.ground = "earth";
+      const WEGE = new Set(["pfad", "weg", "waldweg", "feldweg", "schotterweg", "pflasterweg", "gehweg", "strasse", "dorfstrasse"]);
+      world.terrain = world.terrain.filter(t => !WEGE.has(t.type));
+      world.creations = (world.creations || []).filter(c => { const P = (c.spec || c).parts; return !(Array.isArray(P) && P.length && P.every(p => p && p.shape === "grass")); });
+      for (const c of world.creations) { const sp = c.spec || c; if (sp.animation === "sway") sp.animation = "none"; }
       return true;
     } catch (e) { console.error("Welt fehlt", e); return false; }
   }
   // Abschalten, was nicht zur Spielwelt gehört: Palast, Leute, Marc Aurel, Echtzeit-Wetter
+  const SCHWARZ = lin("#0b0b0c");
+  function schlicht() {
+    groundTarget.color.copy(SCHWARZ); groundMat.color.copy(SCHWARZ); coarseMat.color.copy(SCHWARZ);
+    groundMat.roughness = coarseMat.roughness = 1; groundMat.metalness = coarseMat.metalness = 0;
+    JAHR.wind.value = 0;
+  }
+  function linieBauen() {
+    if (S.linie || !S.route || S.route.length < 2) return;
+    // Linie vom Start- bis zum Zielstein
+    const R = S.route, fs = S.spuren[0].fs || [], s0 = fs[0] || 0, s1 = fs.length ? fs[fs.length - 1] : S.len[S.len.length - 1];
+    const pos = [], idx = [], b = 0.22;
+    for (let s = s0, k = 0; s <= s1 + 0.01; s += 0.8, k++) {
+      const p = punktSp(S.spuren[0], s), nx = Math.cos(p.yaw), nz = -Math.sin(p.yaw), y = groundAt(p.x, p.z) + 0.06;
+      pos.push(p.x - nx * b, y, p.z - nz * b, p.x + nx * b, y, p.z + nz * b);
+      if (k) { const i = k * 2; idx.push(i - 2, i - 1, i, i - 1, i + 1, i); }
+    }
+    const g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
+    const m = new T.Mesh(g, new T.MeshBasicMaterial({ color: 0xffffff, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }));
+    m.renderOrder = 3; m.frustumCulled = false; scene.add(m); S.linie = m;
+  }
+  // Bäume zwischen Kamera und Figur ausblenden, damit die Sicht frei bleibt
+  let baeume = null, baumT = 0;
+  function sichtFrei(ziel) {
+    if (!baeume || baumT++ % 120 === 0) { baeume = []; for (const w of root.children) { const sp = w.userData && w.userData.spec; if (sp && Array.isArray(sp.parts) && sp.parts.some(p => p && p.shape === "tree")) baeume.push(w); } }
+    if (!ziel) { for (const w of baeume) w.visible = true; return; }
+    const cx = camera.position.x, cz = camera.position.z, dx = ziel.x - cx, dz = ziel.z - cz, L2 = dx * dx + dz * dz || 1;
+    for (const w of baeume) {
+      const px = w.position.x - cx, pz = w.position.z - cz, u = (px * dx + pz * dz) / L2;
+      let weg = false; if (u > -0.15 && u < 0.92) { const qx = px - u * dx, qz = pz - u * dz; weg = qx * qx + qz * qz < 30; }
+      w.visible = !weg;
+    }
+  }
   function loeweSetzen() {
     const L = world.spiel && world.spiel.loewe; if (!L || S.loewe) return; S.loewe = true;
     Palast.modellLaden("loewe").then(M => { const m = new T.Mesh(M.haupt, M.stoff); m.castShadow = m.receiveShadow = true; m.position.set(L.x, groundAt(L.x, L.z) + L.y, L.z); m.rotation.y = L.yaw; m.scale.setScalar(L.s || 1); scene.add(m); S.loeweMesh = m; }).catch(e => console.warn("Löwe fehlt", e));
@@ -14950,7 +14988,7 @@ const SPIEL = (() => {
   const _v = new T.Vector3();
   function takt(dt, t) {
     if (BAUEN) return false;
-    loeweSetzen();
+    loeweSetzen(); schlicht(); linieBauen();
     avatar.visible = false;
     for (const F of S.figuren) {
       const d = F.ziel - F.s, vmax = 11, a = 6;
@@ -14967,7 +15005,8 @@ const SPIEL = (() => {
       F.g.position.set(F.x, y + auf + 0.02, F.z); F.g.rotation.set(0, 0, 0); F.g.rotateY(F.yaw); F.g.rotateX(-Math.atan2(yv - yh, 3));
       if (F.kipp) { const h = Math.abs(F.v) > 0.3 ? Math.abs(Math.sin(t * 9 + F.wipp)) * 0.35 : 0; F.kipp.position.y = lerp(F.kipp.position.y, h, Math.min(1, dt * 12)); }
     }
-    if (FILM.aktiv) { FILM.takt(dt, t); return true; }
+    if (FILM.aktiv) { sichtFrei(null); FILM.takt(dt, t); return true; }
+    { const Fa = S.figuren[S.cur]; sichtFrei(S.modus === "all" ? null : Fa ? { x: Fa.x, z: Fa.z } : null); }
     // Kamera: wie die Grundeinstellung von Wolferlschlag, hinter der Figur am Zug
     const F = S.figuren[S.cur];
     if (!F) { const f0 = S.felder[0] || [0, 0, 0]; cam.look.set(f0[0], groundAt(f0[0], f0[1]) + 1.6, f0[1]); cam.dist = 26; cam.pitch = 0.62; cam.yaw = f0[2] + Math.PI; }
